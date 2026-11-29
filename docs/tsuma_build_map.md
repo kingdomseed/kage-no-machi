@@ -58,7 +58,7 @@ Instead of generating 305 separate meshes, repeated architectural forms share a 
 | Build Order | Group | Map Placements | Planned Unique Models | Default Tripo Path | Target Face Budget | Status |
 | --- | --- | ---: | ---: | --- | --- | --- |
 | **1** | **G01 — Open Bridges (No Roofs)** (`#001`–`#008`) | 8 | **3 archetypes** (1 monolithic v2 + 5 modular components) | Path B (`HD v3.1` -> `Remesh` -> Delit PBR + Blender assembly) | 12k–44k tris | **Verified & committed (8/8 live in Metal)** |
-| **2** | **G02 — Covered Bridges & Waterwheel** (`#009`–`#013`) | 5 | **4 archetypes** (8 new modular components + 3 reused G01 components) | Path B (`HD v3.1` -> `Remesh` -> Delit PBR + Blender assembly) | 18k–48k tris | **Stage 1 — 2D Concept Art** |
+| **2** | **G02 — Covered Bridges & Waterwheel** (`#009`–`#013`) | 5 | **4 enclosed archetypes** (+ 3 archived open-pavilion variants; 15 modular components) | Path B (`HD v3.1` -> `Remesh` -> 2K Delit PBR + Blender assembly) | 55k–88k tris | **Verified (13/13 Tsuma bridges live in Metal; 4 enclosed archetypes + 3 kept open-pavilion variants)** |
 | **3** | **G03 — Docks, Wooden Piers & Stone Quays** (`#014`–`#024`) | 11 | **3 modular kits** | Path B + Blender snap-joints | 2.5k–6k tris/module | Queued |
 | **4** | **G04 — River & Harbor Boats** (`#025`–`#031`) | 7 | **3 craft types** | Path B (`HD v3.1` -> `Remesh`) | 4k–10k tris | Queued |
 | **5** | **G05 — Torii, Estate Gates & City Gates** (`#032`–`#048`) | 17 | **6 archetypes** | Path A (`P2 symmetry`) / Path B | 4k–14k tris | Queued |
@@ -85,16 +85,23 @@ Verified 2D concept art and orthographic views for all committed Tsuma assets (h
    - Assembled in headless Blender from 3 standalone Tripo components: **`B2-A`** (reused stone bank abutments, `2x`), **`B3-A`** (Rail-Free Low Harbor Timber Plank Trestle Deck & X-Braced Pilings, `7k` tris), and **`B3-B`** (Modular `4.5 m` Harbor Guardrail & Iron-Capped Mooring Bollard Bay with rope coil, `2.5k` tris, arrayed `5` bays/side).
    - Mounted on `#008` **East Inner Basin Mid Bridge** (`25.9 m × 5.2 m`).
 
-### G02 — Covered Bridges (With Roofs & Waterwheel) — 5 Placements, 4 Componentized Archetypes (Stage 1: 2D Concept Art)
-Reuses verified G01 components (`B2-A`, `B2-B`, `B2-C`) plus 8 standalone G02 components (`C1-A`, `C1-B`, `C2-A`, `C3-A`, `C3-B`, `C4-A`, `C4-B`, `C4-W`) assembled in headless Blender so every covered gallery portal, stone arch vault, and waterwheel spoke stays cleanly open:
-1. **`B-COV-1` — Twin Tiered-Roof Covered Bridge** (`#009` master, mirrored/shared for `#010`):
-   - `#009` **SW Twin Upper Covered Bridge** (`25.7 m × 5.5 m`) & `#010` **SW Twin Lower Covered Bridge** (`26.5 m × 5.5 m`) — assembled from `2x B2-A` + `B2-B` (reused from G01) + **`C1-A`** (Central *Irimoya* Pavilion Gallery) + `2x` **`C1-B`** (Flanking Lower Gabled Approach Canopy) to form the signature three-step tiled roof silhouette.
-2. **`B-COV-2` — Grand Central Covered Pavilion Bridge** (`#011` bespoke):
-   - `#011` **Central Covered Bridge** (`26.0 m × 6.2 m`) — assembled from `2x B2-A` + `B2-B` + `4x B2-C` (reused from G01 for exposed railed approach landings) + **`C2-A`** (Grand Central Crane *Irimoya* Bridge Pavilion).
-3. **`B-COV-3` — East Gorge Tall Covered Arch Bridge** (`#012` bespoke):
-   - `#012` **East Covered Arch Bridge** (`27.0 m × 6.4 m`) — assembled from **`C3-A`** (High-Arch Stone Gorge Bridge Substructure, rail-free) + **`C3-B`** (Tall Full-Span Gabled *Kawara* Gallery Superstructure).
-4. **`B-COV-4` — Covered Waterwheel Mill Bridge** (`#013` bespoke):
-   - `#013` **Covered Waterwheel Bridge** (`30.5 m × 7.2 m`) — assembled from **`C4-A`** (Heavy Harbor Mill-Bridge Stone & Timber Substructure, rail-free) + **`C4-B`** (Covered Mill-House Gallery Roof & Walls) + **`C4-W`** (Standalone Undershot Wooden Waterwheel & Axle Housing mounted on the east harbor flank).
+### G02 — Covered Bridges (With Roofs & Waterwheel) — 5 Placements, 4 Enclosed Archetypes + 3 Open-Pavilion Variants (Verified, 13/13 Tsuma Map Bridges Live in Metal)
+Assembled in headless Blender 5.3.0 from **15 sculpted 2K Delit PBR modular Tripo components** (**11 enclosed primary components:** `C1-S`, `C1-A-E`, `C1-B-E`, `C2-P`, `C2-A-E`, `C2-E v2`, `C3-A v2`, `C3-B v2`, `C4-A`, `C4-B-E`, `C4-W`; plus **4 kept open-pavilion variant components:** `C1-A`, `C1-B`, `C2-A`, `C4-B`). Every assembled bridge enforces the permanent **`22°` auto-smooth + Face-Area `WEIGHTED_NORMAL` + flat-deck loop-normal assertion (`dot >= 0.995`)** and strictly shared PBR materials (`3`–`4` per bridge):
+1. **`B-COV-1` Enclosed — Twin Tiered-Roof Covered Bridge (`assets/models/tsuma_009_bridge_twin_covered.glb`, 4 shared 2K PBR materials, 88.4k tris)** (`#009` & `#010`):
+   - `#009` **SW Twin Upper Covered Bridge** (`25.7 m × 5.5 m`) & `#010` **SW Twin Lower Covered Bridge** (`26.5 m × 5.5 m`) — assembled from **`C1-S`** (Deep-Arch Cedar Truss & Granite Substructure) + **`C1-A-E`** (Enclosed Central *Irimoya* Bridge-House) + `2x` **`C1-B-E`** (Enclosed Flanking Bridge-House Wings) + `4x` **`C2-P`** (Solid Gap-Free Granite & Cedar Parapets) + gentle 4-step running-bond dressed-granite approach stairs (`8 mm` rainwater pitch, sloped curbs, battered plinths).
+2. **`B-COV-2` Enclosed — Grand Central Covered Crane Bridge (`assets/models/tsuma_011_bridge_central_covered.glb`, 4 shared 2K PBR materials, 69.2k tris)** (`#011`):
+   - `#011` **Central Covered Bridge** (`26.0 m × 6.2 m`) — assembled from **`C1-S`** + **`C2-A-E`** (Enclosed Grand Crane *Karahafu* Bridge-House) + `4x` **`C2-P`** + `2x` **`C2-E v2`** (Modest Flared Granite Approach Stairs with recessed curved-contour foundation plinths).
+3. **`B-COV-3` Enclosed — East Gorge Wide-Arch Covered Bridge (`assets/models/tsuma_012_bridge_east_covered_arch.glb`, 3 shared 2K PBR materials, 55.0k tris)** (`#012`):
+   - `#012` **East Covered Arch Bridge** (`27.0 m × 6.4 m`) — assembled from **`C3-A v2`** (Wide Semicircular Stone Gorge Arch Substructure) + **`C3-B v2`** (Tall 5-Bay Enclosed Bridge-House Gallery, `6.85 m` ridge for generous walkthrough portal clearance) + `4x` **`C2-P`** solid approach parapets.
+4. **`B-COV-4` Enclosed — Harbor Covered Waterwheel Mill Bridge (`assets/models/tsuma_013_bridge_waterwheel.glb`, 4 shared 2K PBR materials, 60.0k tris)** (`#013`):
+   - `#013` **Covered Waterwheel Bridge** (`30.5 m × 7.2 m`) — assembled from **`C4-A`** (Heavy Multi-Pier Harbor Stone & Timber Substructure) + **`C4-B-E`** (Enclosed 2-Story Mill-House) + `2x` **`C2-P`** (NW approach parapets) + **`C4-W`** (Standalone `6.2 m` Timber Waterwheel mounted on the **SE end gable face facing outward**, anchored via a beveled horizontal cedar drive shaft with its bottom third dipping cleanly into open harbor water).
+5. **Archived Open-Pavilion Option A+ Variants (`tools/asset_pipeline/work/variants_g02/`, excluded from runtime app bundle):**
+   - `tsuma_009_bridge_twin_open_variant.glb` (`C1-S + C1-A + 2x C1-B + 4x C2-P`), `tsuma_011_bridge_central_open_variant.glb` (`C1-S + C2-A + 4x C2-P + 2x C2-E`), and `tsuma_013_bridge_waterwheel_open_variant.glb` (`C4-A + C4-B + C4-W + 2x C2-P`).
+   - Verified G02 aligned orthographic concept art archived in `assets/concept_art/g02_covered_bridges/` (`60` PNGs).
+
+#### Future Craftsmanship Backlog Notes (from Jason — Post-G02 Polish)
+1. **Real interior visibility behind windows:** Give *koshi* lattice windows and open shutters real recessed interior depth/rooms visible inside the bridge-house rather than shallow exterior cutouts.
+2. **Wider interior corridor space inside covered bridges:** Keep enclosed bridge walls strictly on the exterior perimeter so the walkable interior corridor feels spacious left-to-right rather than narrowed by thick inner tunnel walls.
 
 ### G03 — Docks, Wooden Piers & Stone Quays — 11 Placements, 3 Modular Kits
 1. **`D-PIER-1` — Heavy Timber Harbor Wharf Pier Kit** (`#014`, `#015`, `#017`, `#018`, `#019`, `#020`):

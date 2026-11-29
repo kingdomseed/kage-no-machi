@@ -281,13 +281,108 @@
           "dims": "Span 25.7 m \u00d7 5.5 m",
           "u": 0.143,
           "v": 0.725,
-          "status": "concept_art",
+          "status": "verified",
           "archetype": "B-COV-1",
           "buildRole": "master",
-          "tripoPath": "Componentized Blender Assembly (2x B2-A + B2-B reused from G01 + C1-A central irimoya pavilion + 2x C1-B flanking gabled canopies)",
-          "faceBudget": "12k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Componentized Blender Assembly (C1-S + C1-A-E + 2x C1-B-E + 4x C2-P + 4-step granite approach stairs, 4 shared 2K Delit PBR materials)",
+          "faceBudget": "88.4k tris (assembled)",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_009_bridge_twin_covered.glb",
+          "triangles": 88444,
+          "bboxMeters": [
+            29.76,
+            7.1,
+            11.99
+          ],
+          "pbrGlbBytes": 31782224,
+          "openVariantArchivePath": "tools/asset_pipeline/work/variants_g02/tsuma_009_bridge_twin_open_variant.glb",
+          "components": {
+            "C1-S": {
+              "role": "C1-S Deep-Arch Cedar Truss & Granite Substructure",
+              "hdModelId": "01a228cb-13d8-77aa-976c-454a6e2764e5",
+              "remeshModelId": "01a228ce-3f55-7c1d-b91b-14bcfa83cd44",
+              "texturedModelId": "01a228d8-48d5-7bde-ad42-bac6e8b506db",
+              "pbrModelId": "01a228da-e0a2-73a6-846e-b899fd57a326",
+              "triangles": 8500,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c1s_deep_arch_substructure/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c1s_deep_arch_substructure/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c1s_deep_arch_substructure/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c1s_deep_arch_substructure/right.png"
+              ]
+            },
+            "C1-A-E": {
+              "role": "C1-A-E Enclosed Central Irimoya Bridge-House",
+              "hdModelId": "01a228cb-5f11-7f01-ae04-c78a86cdf9c2",
+              "remeshModelId": "01a228d4-31bd-77eb-903e-f500c8bc901c",
+              "texturedModelId": "01a228d8-62a9-778d-a2ec-41adf269a5fe",
+              "pbrModelId": "01a228da-fc9f-73f1-aff3-039f160921c9",
+              "triangles": 28000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c1ae_twin_center_house/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c1ae_twin_center_house/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c1ae_twin_center_house/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c1ae_twin_center_house/right.png"
+              ]
+            },
+            "C1-B-E": {
+              "role": "C1-B-E Enclosed Flanking Bridge-House Wing",
+              "hdModelId": "01a228cd-68f8-7e28-92a8-cc663c7b914e",
+              "remeshModelId": "01a228d4-3ec6-725e-8b9f-8cf2458f6609",
+              "texturedModelId": "01a228da-1f5b-772d-b79c-4d8dd34a634a",
+              "pbrModelId": "01a228dc-04b8-7391-8033-ebb21dfbc8e3",
+              "triangles": 18000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c1be_twin_flank_wing/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c1be_twin_flank_wing/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c1be_twin_flank_wing/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c1be_twin_flank_wing/right.png"
+              ]
+            },
+            "C2-P": {
+              "role": "C2-P Solid Gap-Free Granite & Cedar Approach Parapet",
+              "hdModelId": "01a228cc-c4bb-7316-bbf6-07a85b94c5a6",
+              "remeshModelId": "01a228cf-4a17-7ab4-ae05-af066ef15ec0",
+              "texturedModelId": "01a228d9-eed9-75d3-bb24-52e8ec3608f7",
+              "pbrModelId": "01a228db-fcce-7279-8df9-5bfc9f28cba4",
+              "triangles": 3500,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/right.png"
+              ]
+            },
+            "C1-A (Open Variant)": {
+              "role": "C1-A Open-Pavilion Central Roof",
+              "hdModelId": "01a2293c-e579-708f-bbaf-ad7da2db8675",
+              "remeshModelId": "01a2293e-af8e-7975-b6d7-a338163d106b",
+              "texturedModelId": "01a22948-3919-75cc-baa2-de9e3be8ac82",
+              "pbrModelId": "01a22949-64a5-7a57-a45d-6fcc35db76dd",
+              "triangles": 26000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c1a_twin_open_pavilion/front.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c1a_twin_open_pavilion/back.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c1a_twin_open_pavilion/left.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c1a_twin_open_pavilion/right.png"
+              ]
+            },
+            "C1-B (Open Variant)": {
+              "role": "C1-B Open-Pavilion Flanking Canopy",
+              "hdModelId": "01a2293f-8a7f-7cf5-ae72-85a466ac4064",
+              "remeshModelId": "01a22940-6051-7b82-aa42-2fb28128c14a",
+              "texturedModelId": "01a22948-21da-7bac-a48c-4607b8bfd922",
+              "pbrModelId": "01a22949-84d2-75ae-9d39-7580dbbdd3a5",
+              "triangles": 18000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c1b_twin_open_flank/front.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c1b_twin_open_flank/back.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c1b_twin_open_flank/left.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c1b_twin_open_flank/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#010",
@@ -297,13 +392,14 @@
           "dims": "Span 26.5 m \u00d7 5.5 m",
           "u": 0.168,
           "v": 0.752,
-          "status": "concept_art",
+          "status": "verified",
           "archetype": "B-COV-1",
           "buildRole": "instance_of_#009",
-          "tripoPath": "Reuse B-COV-1 (mirrored/scaled twin of #009)",
-          "faceBudget": "12k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Reuse B-COV-1 Enclosed (shared twin of #009)",
+          "faceBudget": "88.4k tris (shared asset)",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_009_bridge_twin_covered.glb"
         },
         {
           "number": "#011",
@@ -313,13 +409,94 @@
           "dims": "Span 26.0 m \u00d7 6.2 m",
           "u": 0.467,
           "v": 0.577,
-          "status": "concept_art",
+          "status": "verified",
           "archetype": "B-COV-2",
           "buildRole": "unique_hero",
-          "tripoPath": "Componentized Blender Assembly (2x B2-A + B2-B + 4x B2-C reused from G01 + C2-A grand central Crane irimoya bridge pavilion)",
-          "faceBudget": "14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Componentized Blender Assembly (C1-S + C2-A-E + 4x C2-P + 2x C2-E v2 flared granite stairs, 4 shared 2K Delit PBR materials)",
+          "faceBudget": "69.2k tris (assembled)",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_011_bridge_central_covered.glb",
+          "triangles": 69196,
+          "bboxMeters": [
+            33.7,
+            7.6,
+            12.34
+          ],
+          "pbrGlbBytes": 40294868,
+          "openVariantArchivePath": "tools/asset_pipeline/work/variants_g02/tsuma_011_bridge_central_open_variant.glb",
+          "components": {
+            "C1-S": {
+              "role": "C1-S Deep-Arch Cedar Truss & Granite Substructure",
+              "hdModelId": "01a228cb-13d8-77aa-976c-454a6e2764e5",
+              "remeshModelId": "01a228ce-3f55-7c1d-b91b-14bcfa83cd44",
+              "texturedModelId": "01a228d8-48d5-7bde-ad42-bac6e8b506db",
+              "pbrModelId": "01a228da-e0a2-73a6-846e-b899fd57a326",
+              "triangles": 8500,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c1s_deep_arch_substructure/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c1s_deep_arch_substructure/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c1s_deep_arch_substructure/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c1s_deep_arch_substructure/right.png"
+              ]
+            },
+            "C2-A-E": {
+              "role": "C2-A-E Enclosed Grand Crane Bridge-House",
+              "hdModelId": "01a22920-ecb7-79bd-a08d-2cfbf08a1142",
+              "remeshModelId": "01a22921-826e-72d7-884e-7407e46939cd",
+              "texturedModelId": "01a2292e-994b-74a3-b1ab-1ad46888e77d",
+              "pbrModelId": "01a2292f-f821-7824-8db3-a7a39cb19972",
+              "triangles": 28000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c2ae_central_crane_house/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c2ae_central_crane_house/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c2ae_central_crane_house/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c2ae_central_crane_house/right.png"
+              ]
+            },
+            "C2-P": {
+              "role": "C2-P Solid Gap-Free Granite & Cedar Approach Parapet",
+              "hdModelId": "01a228cc-c4bb-7316-bbf6-07a85b94c5a6",
+              "remeshModelId": "01a228cf-4a17-7ab4-ae05-af066ef15ec0",
+              "texturedModelId": "01a228d9-eed9-75d3-bb24-52e8ec3608f7",
+              "pbrModelId": "01a228db-fcce-7279-8df9-5bfc9f28cba4",
+              "triangles": 3500,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/right.png"
+              ]
+            },
+            "C2-E v2": {
+              "role": "C2-E v2 Modest Flared Approach Stairs",
+              "hdModelId": "01a2292e-efac-7adf-900e-a95fc302295f",
+              "remeshModelId": "01a2292f-e2cf-7e32-81ea-9f55acbc8a82",
+              "texturedModelId": "01a2293a-6aaa-7d5b-beef-62f87150eb29",
+              "pbrModelId": "01a2293c-213f-72db-b7c0-52e0ec9dff66",
+              "triangles": 9500,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c2e_flared_approach_stairs/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c2e_flared_approach_stairs/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c2e_flared_approach_stairs/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c2e_flared_approach_stairs/right.png"
+              ]
+            },
+            "C2-A (Open Variant)": {
+              "role": "C2-A Open-Pavilion Grand Crane Roof",
+              "hdModelId": "01a22940-6075-7c2f-9815-c96d59cd00d7",
+              "remeshModelId": "01a22941-6cd7-7792-b372-44f230bd0f32",
+              "texturedModelId": "01a2294b-0620-7228-815c-79a8735961a4",
+              "pbrModelId": "01a2294b-cb1b-7c6d-b413-1d9078a7f3f6",
+              "triangles": 28000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c2a_central_open_pavilion/front.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c2a_central_open_pavilion/back.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c2a_central_open_pavilion/left.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c2a_central_open_pavilion/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#012",
@@ -329,13 +506,65 @@
           "dims": "Span 27.0 m \u00d7 6.4 m",
           "u": 0.659,
           "v": 0.665,
-          "status": "concept_art",
+          "status": "verified",
           "archetype": "B-COV-3",
           "buildRole": "unique_hero",
-          "tripoPath": "Componentized Blender Assembly (C3-A high-arch stone gorge substructure + C3-B tall full-span gabled kawara gallery)",
-          "faceBudget": "14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Componentized Blender Assembly (C3-A v2 wide semicircular arch + C3-B v2 6.85m 5-bay enclosed bridge-house + 4x C2-P, 3 shared 2K Delit PBR materials)",
+          "faceBudget": "55.0k tris (assembled)",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_012_bridge_east_covered_arch.glb",
+          "triangles": 55000,
+          "bboxMeters": [
+            27.0,
+            7.2,
+            12.99
+          ],
+          "pbrGlbBytes": 22404216,
+          "components": {
+            "C3-A v2": {
+              "role": "C3-A v2 Wide-Arch Stone Gorge Substructure",
+              "hdModelId": "01a22924-5f26-7f0a-a17d-fe06d0ef4f6b",
+              "remeshModelId": "01a22925-bb6d-7195-a3fe-fae063a0ef1a",
+              "texturedModelId": "01a22931-c7be-7056-bfb1-538edcc671be",
+              "pbrModelId": "01a22933-215e-78cd-a971-73240a37de0b",
+              "triangles": 11000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c3a_east_gorge_arch/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c3a_east_gorge_arch/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c3a_east_gorge_arch/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c3a_east_gorge_arch/right.png"
+              ]
+            },
+            "C3-B v2": {
+              "role": "C3-B v2 Tall Enclosed Bridge-House Gallery",
+              "hdModelId": "01a22924-a35d-72d0-85eb-b693f84d9e7c",
+              "remeshModelId": "01a22925-b470-7794-bac3-e7e5a923b363",
+              "texturedModelId": "01a22931-7466-72ee-8d0b-f7964c20796c",
+              "pbrModelId": "01a22932-e6e0-7cf0-8bac-50baf5cfac63",
+              "triangles": 30000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c3b_east_gorge_house/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c3b_east_gorge_house/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c3b_east_gorge_house/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c3b_east_gorge_house/right.png"
+              ]
+            },
+            "C2-P": {
+              "role": "C2-P Solid Gap-Free Granite & Cedar Approach Parapet",
+              "hdModelId": "01a228cc-c4bb-7316-bbf6-07a85b94c5a6",
+              "remeshModelId": "01a228cf-4a17-7ab4-ae05-af066ef15ec0",
+              "texturedModelId": "01a228d9-eed9-75d3-bb24-52e8ec3608f7",
+              "pbrModelId": "01a228db-fcce-7279-8df9-5bfc9f28cba4",
+              "triangles": 3500,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#013",
@@ -345,13 +574,94 @@
           "dims": "Span 30.5 m \u00d7 7.2 m",
           "u": 0.474,
           "v": 0.82,
-          "status": "concept_art",
+          "status": "verified",
           "archetype": "B-COV-4",
           "buildRole": "unique_hero",
-          "tripoPath": "Componentized Blender Assembly (C4-A harbor mill-bridge stone & timber substructure + C4-B covered mill-house gallery + C4-W standalone undershot waterwheel)",
-          "faceBudget": "16k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Componentized Blender Assembly (C4-A multi-pier harbor bridge + C4-B-E 2-story enclosed mill-house + 2x C2-P + C4-W 6.2m SE end-facing waterwheel, 4 shared 2K Delit PBR materials)",
+          "faceBudget": "60.0k tris (assembled)",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_013_bridge_waterwheel.glb",
+          "triangles": 60044,
+          "bboxMeters": [
+            32.42,
+            8.2,
+            14.29
+          ],
+          "pbrGlbBytes": 68842084,
+          "openVariantArchivePath": "tools/asset_pipeline/work/variants_g02/tsuma_013_bridge_waterwheel_open_variant.glb",
+          "components": {
+            "C4-A": {
+              "role": "C4-A Heavy Mill-Bridge Stone Arch Substructure",
+              "hdModelId": "01a22927-833f-7017-8cce-944ab49969b9",
+              "remeshModelId": "01a22928-4b9e-76dc-880e-ce368f464d42",
+              "texturedModelId": "01a22934-524b-73ef-a946-4287336feb51",
+              "pbrModelId": "01a22935-77b5-7bb9-9ce2-d84f3de287af",
+              "triangles": 11000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c4a_waterwheel_substructure/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c4a_waterwheel_substructure/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c4a_waterwheel_substructure/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c4a_waterwheel_substructure/right.png"
+              ]
+            },
+            "C4-B-E": {
+              "role": "C4-B-E Enclosed 2-Story Mill-House",
+              "hdModelId": "01a22927-be02-7e98-b163-5fa5273b32e0",
+              "remeshModelId": "01a22928-670c-79e7-b398-2681d70ddbe1",
+              "texturedModelId": "01a22934-632a-714c-a0cd-3aa8ce8085d8",
+              "pbrModelId": "01a22935-7a67-7d4f-a613-d48ba448495a",
+              "triangles": 32000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c4be_waterwheel_mill_house/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c4be_waterwheel_mill_house/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c4be_waterwheel_mill_house/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c4be_waterwheel_mill_house/right.png"
+              ]
+            },
+            "C4-W": {
+              "role": "C4-W Standalone Oversized Timber Waterwheel",
+              "hdModelId": "01a22929-e82f-73bd-b700-e43015ff9bde",
+              "remeshModelId": "01a2292a-6f7f-768f-b0f9-86d3ef776fbe",
+              "texturedModelId": "01a22936-c82d-77cf-ace9-1b6cc46b1a0e",
+              "pbrModelId": "01a22939-fb42-7a72-a4b9-8f4d0ca8d9d9",
+              "triangles": 10000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c4w_timber_waterwheel/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c4w_timber_waterwheel/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c4w_timber_waterwheel/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c4w_timber_waterwheel/right.png"
+              ]
+            },
+            "C2-P": {
+              "role": "C2-P Solid Gap-Free Granite & Cedar Approach Parapet",
+              "hdModelId": "01a228cc-c4bb-7316-bbf6-07a85b94c5a6",
+              "remeshModelId": "01a228cf-4a17-7ab4-ae05-af066ef15ec0",
+              "texturedModelId": "01a228d9-eed9-75d3-bb24-52e8ec3608f7",
+              "pbrModelId": "01a228db-fcce-7279-8df9-5bfc9f28cba4",
+              "triangles": 3500,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/front.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/back.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/left.png",
+                "assets/concept_art/g02_covered_bridges/components/c2p_approach_parapet/right.png"
+              ]
+            },
+            "C4-B (Open Variant)": {
+              "role": "C4-B Open-Pavilion Mill-House",
+              "hdModelId": "01a22941-a3a7-7ed9-8859-b6729ac38499",
+              "remeshModelId": "01a22942-c5c1-7a4d-b3fa-a386c6f8cd22",
+              "texturedModelId": "01a2294a-e8f5-7831-a0ac-94dbef24d8ea",
+              "pbrModelId": "01a2294b-dc9a-7366-9e8a-3f822f563075",
+              "triangles": 30000,
+              "conceptArt": [
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c4b_waterwheel_open_mill/front.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c4b_waterwheel_open_mill/back.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c4b_waterwheel_open_mill/left.png",
+                "assets/concept_art/g02_covered_bridges/variants_open_pavilion/c4b_waterwheel_open_mill/right.png"
+              ]
+            }
+          }
         }
       ]
     },
