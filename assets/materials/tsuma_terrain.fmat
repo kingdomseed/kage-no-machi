@@ -1,0 +1,176 @@
+material {
+  name: "TsumaTerrain",
+  shading_model: lit,
+  blending: opaque,
+  culling: back,
+  parameters: [
+    { type: float, name: time_sec, default: 0.0 },
+    { type: float, name: night_mix, default: 0.0 }
+  ]
+}
+
+fragment {
+  float TsumaHash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+
+  float TsumaVal2(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = TsumaHash21(i);
+    float b = TsumaHash21(i + vec2(1.0, 0.0));
+    float c = TsumaHash21(i + vec2(0.0, 1.0));
+    float d = TsumaHash21(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+
+  float TsumaFbm4(vec2 p) {
+    float v = 0.0;
+    float a = 0.52;
+    mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 4; i++) {
+      v += a * TsumaVal2(p);
+      p = rot * p * 2.06 + vec2(13.7, 7.3);
+      a *= 0.49;
+    }
+    return v;
+  }
+
+  float TsumaRidged3(vec2 p) {
+    float v = 0.0;
+    float a = 0.55;
+    mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+    for (int i = 0; i < 3; i++) {
+      float n = 1.0 - abs(TsumaVal2(p) * 2.0 - 1.0);
+      v += n * n * a;
+      p = rot * p * 2.14 + vec2(9.1, 17.3);
+      a *= 0.48;
+    }
+    return v;
+  }
+
+  void Surface(inout MaterialInputs material) {
+    vec3 wp = GetWorldPosition();
+    vec3 n = normalize(GetWorldNormal());
+    vec4 vcol = GetVertexColor();
+    float night = clamp(material_params.night_mix, 0.0, 1.0);
+    float slope = clamp(1.0 - n.y, 0.0, 1.0);
+    float y = wp.y;
+
+    // Multi-scale anti-tiled gouache brush washes (zero grid repetition)
+    float macroWash = TsumaFbm4(wp.xz * 0.020 + vec2(4.2, -2.1));
+    float midWash = TsumaFbm4(wp.xz * 0.085 - vec2(1.9, 6.4));
+    float fineBrush = TsumaFbm4(wp.xz * 0.42 + vec2(midWash * 1.8, macroWash * 1.8));
+    float microTooth = TsumaVal2(wp.xz * 2.10);
+
+    // 1. Rich hand-painted Crane Valley meadow palette (earthy sage, sunlit chartreuse, warm parchment)
+    vec3 deepMoss = vec3(0.085, 0.165, 0.075);
+    vec3 sageMeadow = vec3(0.165, 0.255, 0.105);
+    vec3 sunlitGrass = vec3(0.305, 0.365, 0.145);
+    vec3 warmOchre = vec3(0.385, 0.335, 0.195);
+    vec3 meadow = mix(deepMoss, sageMeadow, smoothstep(0.24, 0.62, macroWash));
+    meadow = mix(meadow, sunlitGrass, smoothstep(0.46, 0.78, macroWash * 0.6 + midWash * 0.4));
+    meadow = mix(meadow, warmOchre, smoothstep(0.56, 0.84, midWash) * 0.52);
+    // Crisp gouache brushstroke variation so ground never looks like flat clay
+    meadow *= (0.78 + 0.36 * fineBrush) * (0.92 + 0.14 * microTooth);
+
+    // 2. Painted Edo packed-earth avenues & flagstone plazas (vcol.r = road, vcol.g = stone plaza)
+    float roadMask = clamp(vcol.r, 0.0, 1.0) * smoothstep(0.18, 0.72, y);
+    float stoneMask = clamp(vcol.g, 0.0, 1.0) * smoothstep(0.18, 0.72, y);
+    float roadEdgeNoise = (fineBrush - 0.5) * 0.28 + (midWash - 0.5) * 0.14;
+    float roadBlend = smoothstep(0.18, 0.72, roadMask + roadEdgeNoise * roadMask);
+    float stoneBlend = smoothstep(0.24, 0.76, stoneMask + roadEdgeNoise * stoneMask);
+    // Warm sun-baked packed Edo earth & gravel road palette
+    vec3 packedEarth = mix(vec3(0.46, 0.39, 0.28), vec3(0.58, 0.50, 0.37), fineBrush);
+    packedEarth *= (0.86 + 0.22 * microTooth);
+    // Crisp coursed limestone flagstones on plazas, quays, and temple approaches
+    vec2 flagCell = fract(wp.xz * 0.42);
+    float mortar = smoothstep(0.04, 0.10, min(flagCell.x, flagCell.y))
+                 * smoothstep(0.04, 0.10, min(1.0 - flagCell.x, 1.0 - flagCell.y));
+    vec3 flagstone = mix(vec3(0.44, 0.43, 0.39), vec3(0.62, 0.60, 0.54), fineBrush * 0.6 + microTooth * 0.4);
+    flagstone *= mix(0.76, 1.04, mortar);
+    vec3 streetCol = mix(packedEarth, flagstone, stoneBlend);
+
+    // 3. Damp mossy bank collar -> warm pebbled sandy shoreline -> deep teal riverbed
+    float mossBank = smoothstep(2.10, 0.65, y) * smoothstep(0.08, 0.72, y);
+    vec3 baseCol = mix(meadow, vec3(0.075, 0.175, 0.085), mossBank * (0.45 + 0.40 * midWash));
+    baseCol = mix(baseCol, streetCol, roadBlend * 0.92);
+    float sandBand = smoothstep(0.95, 0.05, y);
+    vec3 shoreSand = mix(vec3(0.34, 0.30, 0.20), vec3(0.24, 0.22, 0.15), fineBrush);
+    baseCol = mix(baseCol, shoreSand, sandBand * 0.78);
+    float subWater = smoothstep(0.05, -0.95, y);
+    vec3 riverBed = mix(vec3(0.045, 0.135, 0.135), vec3(0.095, 0.195, 0.165), midWash);
+    baseCol = mix(baseCol, riverBed, subWater);
+
+    // 3. Organic vertically striated sumi-e Crane granite spires (matching tsuma_granite_crag.glb!)
+    float rockWarp = TsumaFbm4(wp.xz * 0.032 + vec2(3.7, -5.1));
+    vec2 rockUV = vec2(
+      (wp.x * 0.075 - wp.z * 0.055) + rockWarp * 4.2,
+      wp.y * 0.022 + rockWarp * 1.1
+    );
+    float verticalCrevice = TsumaRidged3(rockUV);
+    float fluteFine = TsumaFbm4(vec2(
+      (wp.x * 0.16 + wp.z * 0.12) - rockWarp * 3.6,
+      wp.y * 0.040
+    ));
+    float strataStep = TsumaFbm4(vec2(
+      wp.x * 0.04 + wp.z * 0.04,
+      wp.y * 0.11 + verticalCrevice * 1.8
+    ));
+    vec3 sumiInk = vec3(0.075, 0.105, 0.145);
+    vec3 slateBlue = vec3(0.195, 0.255, 0.315);
+    vec3 graniteSilver = vec3(0.42, 0.47, 0.50);
+    vec3 paleLimestone = vec3(0.64, 0.67, 0.66);
+
+    vec3 graniteCol = mix(sumiInk, slateBlue, smoothstep(0.18, 0.52, verticalCrevice));
+    graniteCol = mix(graniteCol, graniteSilver, smoothstep(0.45, 0.78, fluteFine));
+    graniteCol = mix(graniteCol, paleLimestone, smoothstep(0.66, 0.90, verticalCrevice * 0.65 + strataStep * 0.35) * 0.72);
+    graniteCol *= (0.78 + 0.34 * strataStep);
+
+    // Rock mask: steep slopes OR upper alpine cliffs (keeps Temple plateau grassy!)
+    float rockFromSlope = smoothstep(0.24, 0.48, slope);
+    float rockFromHeight = smoothstep(18.0, 42.0, y);
+    float rockMask = clamp(max(rockFromSlope, rockFromHeight * 0.94), 0.0, 1.0);
+    // Alpine pine-moss ledges tucked cleanly into mountain crevices
+    float highMoss = smoothstep(0.36, 0.12, slope) * smoothstep(14.0, 28.0, y) * (1.0 - smoothstep(42.0, 74.0, y));
+    vec3 cliffCol = mix(graniteCol, vec3(0.11, 0.19, 0.10), highMoss * 0.62);
+    baseCol = mix(baseCol, cliffCol, rockMask);
+
+    // 4. NW Snowy mountain shoulder & pale sumi-e peak veil (vcol.a)
+    float snowFactor = clamp(vcol.a, 0.0, 1.0);
+    vec3 snowMist = mix(vec3(0.60, 0.64, 0.65), vec3(0.80, 0.81, 0.79), smoothstep(0.28, 0.76, macroWash));
+    baseCol = mix(baseCol, snowMist, snowFactor * (0.68 + 0.22 * (1.0 - slope)));
+
+    // Subtle sumi-e ink mist pooling in lower mountain ravines
+    float ravineVeil = smoothstep(9.0, 22.0, y) * (1.0 - smoothstep(30.0, 58.0, y)) * smoothstep(0.44, 0.78, macroWash) * 0.28;
+    baseCol = mix(baseCol, vec3(0.56, 0.61, 0.63), ravineVeil * (1.0 - night * 0.68));
+
+    float inTown = clamp(vcol.b, 0.0, 1.0);
+    baseCol *= mix(vec3(0.94, 0.96, 0.92), vec3(1.04, 1.02, 0.97), inTown * 0.65);
+
+    // 5. Outer valley aerial perspective dissolution (calibrated for 760m x 660m city)
+    float edgeDist = max(abs(wp.x) - 370.0, max(wp.z - 360.0, -wp.z - 310.0));
+    float outerFade = smoothstep(0.0, 125.0, edgeDist);
+    vec3 horizonHaze = mix(vec3(0.48, 0.54, 0.56), vec3(0.06, 0.10, 0.18), night);
+    baseCol = mix(baseCol, horizonHaze, outerFade * 0.62);
+
+    // Strong sculpted normal perturbation on granite vertical flutes + soft brush tooth on meadows
+    float nAmp = mix(0.09, 0.32, rockMask);
+    vec3 pert = vec3(
+      (verticalCrevice - 0.5) * nAmp + (fineBrush - 0.5) * 0.06,
+      0.0,
+      (fluteFine - 0.5) * nAmp * 0.75 + (microTooth - 0.5) * 0.04
+    );
+    material.normal = normalize(n + pert);
+    material.base_color = vec4(clamp(baseCol, 0.02, 0.94), 1.0);
+    material.roughness = mix(0.90, 0.72, rockMask * 0.55 + sandBand * 0.22);
+    material.metallic = 0.0;
+    material.specular = 0.24;
+    material.occlusion = mix(0.88 + 0.12 * fineBrush, 0.62 + 0.38 * verticalCrevice, rockMask);
+
+    PrepareMaterial(material);
+  }
+}

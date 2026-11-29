@@ -75,11 +75,12 @@ class _ShukubaPageState extends State<ShukubaPage> {
   void initState() {
     super.initState();
     _activeRealm = ShowcaseRealm.fromId(kShukubaRealm);
-    _cameraRig = TacticalCameraRig(initialPreset: _activeRealm.defaultPreset);
+    _cameraRig = TacticalCameraRig(initialPreset: _activeRealm.defaultPreset)
+      ..configureForRealm(_activeRealm);
     _controller = ShukubaController(
       look: widget.lookDriver ?? EdoLookDriver(),
       world: widget.worldDriver ?? EdoWorldDriver(initialRealm: _activeRealm),
-      audio: widget.audioDriver ?? EdoAudioDriver(),
+      audio: widget.audioDriver ?? EdoAudioDriver(initiallyMuted: true),
       initialTimeOfDay: _activeRealm.defaultPreset.timeOfDay,
     );
 
@@ -152,7 +153,9 @@ class _ShukubaPageState extends State<ShukubaPage> {
       _teardownActiveScene();
     }
     _activeRealm = realm;
-    _cameraRig.applyPreset(realm.defaultPreset);
+    _cameraRig
+      ..configureForRealm(realm)
+      ..applyPreset(realm.defaultPreset);
     setState(() {
       _shellMode = ShukubaShellMode.loadingValley;
       _completedBootTimings.clear();
@@ -173,7 +176,9 @@ class _ShukubaPageState extends State<ShukubaPage> {
     setState(() {
       _activeRealm = nextRealm;
     });
-    _cameraRig.applyPreset(nextRealm.defaultPreset);
+    _cameraRig
+      ..configureForRealm(nextRealm)
+      ..applyPreset(nextRealm.defaultPreset);
     await _controller.switchRealm(nextRealm);
     if (!mounted) {
       return;
@@ -387,11 +392,16 @@ class _ShukubaPageState extends State<ShukubaPage> {
       }
       final presets = kShukubaAudit360
           ? ShukubaFrameHarness.buildAudit360Presets(_activeRealm)
-          : (_activeRealm == ShowcaseRealm.minatoJo
-                ? CameraPreset.minatoVerificationPresets
-                : CameraPreset.verificationPresets);
+          : switch (_activeRealm) {
+              ShowcaseRealm.minatoJo => CameraPreset.minatoVerificationPresets,
+              ShowcaseRealm.tsuma => const [
+                ...CameraPreset.tsumaVerificationPresets,
+                ...CameraPreset.tsumaTacticalScalePresets,
+              ],
+              ShowcaseRealm.shukubaValley => CameraPreset.verificationPresets,
+            };
       final horizonPresets =
-          kShukubaAudit360 || _activeRealm == ShowcaseRealm.minatoJo
+          kShukubaAudit360 || _activeRealm != ShowcaseRealm.shukubaValley
           ? const <CameraPreset>[]
           : ShukubaFrameHarness.atmospherePresets;
       await harness.runCaptureSuite(
@@ -670,10 +680,7 @@ class _ShukubaPageState extends State<ShukubaPage> {
       return KeyEventResult.handled;
     }
     if (key == LogicalKeyboardKey.keyM) {
-      final nextRealm = _activeRealm == ShowcaseRealm.shukubaValley
-          ? ShowcaseRealm.minatoJo
-          : ShowcaseRealm.shukubaValley;
-      unawaited(_switchRealm(nextRealm));
+      unawaited(_switchRealm(_activeRealm.nextRealm));
       return KeyEventResult.handled;
     }
     final presets = _activeRealm.hudPresets;

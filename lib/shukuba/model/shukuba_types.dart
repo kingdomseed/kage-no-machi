@@ -112,6 +112,12 @@ extension Vector3ShukubaX on Vector3 {
 }
 
 enum ShowcaseRealm {
+  tsuma(
+    id: 'tsuma',
+    displayName: 'Tsuma',
+    kanji: '津間',
+    subtitle: 'Crane Clan River Delta',
+  ),
   shukubaValley(
     id: 'shukuba',
     displayName: 'Shukuba Valley',
@@ -134,6 +140,9 @@ enum ShowcaseRealm {
 
   static ShowcaseRealm fromId(String raw) {
     final normalized = raw.trim().toLowerCase();
+    if (normalized == 'tsuma') {
+      return ShowcaseRealm.tsuma;
+    }
     if (normalized == 'minato' ||
         normalized == 'minato_jo' ||
         normalized == 'minato-jo') {
@@ -147,12 +156,23 @@ enum ShowcaseRealm {
   final String kanji;
   final String subtitle;
 
+  ShowcaseRealm get nextRealm => switch (this) {
+    ShowcaseRealm.tsuma => ShowcaseRealm.shukubaValley,
+    ShowcaseRealm.shukubaValley => ShowcaseRealm.minatoJo,
+    ShowcaseRealm.minatoJo => ShowcaseRealm.tsuma,
+  };
+
   CameraPreset get defaultPreset => switch (this) {
+    ShowcaseRealm.tsuma => CameraPreset.tsumaMapOverview,
     ShowcaseRealm.shukubaValley => CameraPreset.duskOverview,
     ShowcaseRealm.minatoJo => CameraPreset.minatoCitadelOverview,
   };
 
   List<CameraPreset> get hudPresets => switch (this) {
+    ShowcaseRealm.tsuma => const [
+      ...CameraPreset.tsumaVerificationPresets,
+      ...CameraPreset.tsumaTacticalScalePresets,
+    ],
     ShowcaseRealm.shukubaValley => const [
       CameraPreset.duskOverview,
       CameraPreset.nightMarket,
@@ -2533,6 +2553,252 @@ class CameraPreset {
     minatoBayHorizon,
   ];
 
+  static const CameraPreset tsumaMapOverview = CameraPreset(
+    id: 'tsuma_map_overview',
+    label: 'Tsuma Map Overview',
+    eye: Vec3(-8, 420, -575),
+    target: Vec3(-4, 8, -28),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 33,
+    nearMeters: 12,
+    farMeters: 2400,
+  );
+
+  static const CameraPreset tsumaWestApproach = CameraPreset(
+    id: 'tsuma_west_approach',
+    label: 'West Approach',
+    eye: Vec3(-285, 118, -125),
+    target: Vec3(-245, 3, 28),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 34,
+    nearMeters: 4,
+    farMeters: 1800,
+  );
+
+  static const CameraPreset tsumaCentralDelta = CameraPreset(
+    id: 'tsuma_central_delta',
+    label: 'Harbor & Pagoda Peninsula',
+    eye: Vec3(-102, 138, -352),
+    target: Vec3(-102, 2, -172),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 34,
+    nearMeters: 4,
+    farMeters: 1800,
+  );
+
+  static const CameraPreset tsumaNorthSpires = CameraPreset(
+    id: 'tsuma_north_spires',
+    label: 'Crane Spires',
+    eye: Vec3(-24, 96, -155),
+    target: Vec3(-16, 52, 235),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 34,
+    nearMeters: 5,
+    farMeters: 2000,
+  );
+
+  static const CameraPreset tsumaEastAcademyIsland = CameraPreset(
+    id: 'tsuma_east_academy_island',
+    label: 'East Harbor & Academy',
+    eye: Vec3(145, 195, -265),
+    target: Vec3(155, 4, -35),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 34,
+    nearMeters: 4,
+    farMeters: 1800,
+  );
+
+  static const CameraPreset tsumaPlanNorthwest = CameraPreset(
+    id: 'tsuma_plan_northwest',
+    label: 'City Plan — NW Estates, Temple & Gate of Tsuma',
+    eye: Vec3(-175, 175, -145),
+    target: Vec3(-172, 4, 48),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 34,
+    nearMeters: 4,
+    farMeters: 1800,
+  );
+
+  static const CameraPreset tsumaPlanCentralMarket = CameraPreset(
+    id: 'tsuma_plan_central_market',
+    label: 'City Plan — Central Canal, Shrine & Market',
+    eye: Vec3(-12, 178, -190),
+    target: Vec3(-12, 4, 10),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 34,
+    nearMeters: 4,
+    farMeters: 1800,
+  );
+
+  static const CameraPreset tsumaGateOfTsuma1to1 = CameraPreset(
+    id: 'tsuma_gate_of_tsuma_1to1',
+    label: '1:1 Plan — Gate of Tsuma & West Quarter',
+    eye: Vec3(-247, 132, -82),
+    target: Vec3(-247, 2, 33),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 34,
+    nearMeters: 3,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaMagistrateKakita1to1 = CameraPreset(
+    id: 'tsuma_magistrate_kakita_1to1',
+    label: '1:1 Plan — Magistrate & Kakita Estates',
+    eye: Vec3(-198, 175, -72),
+    target: Vec3(-198, 3, 78),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 34,
+    nearMeters: 4,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaWestSouth1to1 = CameraPreset(
+    id: 'tsuma_west_south_1to1',
+    label: '1:1 Plan — Red Lotus, Brewery & West South',
+    eye: Vec3(-220, 165, -158),
+    target: Vec3(-220, 2, -32),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 34,
+    nearMeters: 4,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaSwOuterAndKhanbulak1to1 = CameraPreset(
+    id: 'tsuma_sw_outer_khanbulak_1to1',
+    label: '1:1 Plan — SW Outer Bank, Twin Bridges & Little Khanbulak',
+    eye: Vec3(-218, 168, -298),
+    target: Vec3(-218, 2, -138),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 34,
+    nearMeters: 4,
+    farMeters: 1800,
+  );
+
+  static const CameraPreset tsumaBlueHourDelta = CameraPreset(
+    id: 'tsuma_blue_hour_delta',
+    label: 'Blue-Hour Delta',
+    eye: Vec3(-102, 138, -352),
+    target: Vec3(-102, 2, -172),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 34,
+    nearMeters: 4,
+    farMeters: 1800,
+  );
+
+  static const CameraPreset tsumaTacticalPeninsula = CameraPreset(
+    id: 'tsuma_tactical_peninsula',
+    label: 'Tactical Isometric — Pagoda Peninsula Quay (30 m)',
+    eye: Vec3(-121, 21.8, -198.5),
+    target: Vec3(-133.8, 1.8, -178.2),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalHarborWide = CameraPreset(
+    id: 'tsuma_tactical_harbor_wide',
+    label: 'Tactical Isometric — Harbor Basin & Barge Wide (58 m)',
+    eye: Vec3(-106, 40.5, -236),
+    target: Vec3(-126, 2, -176),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 28,
+    nearMeters: 2,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalNorthQuay = CameraPreset(
+    id: 'tsuma_tactical_north_quay',
+    label: 'Tactical Isometric — North Harbor Quay (34 m)',
+    eye: Vec3(-112.2, 23.2, -168.5),
+    target: Vec3(-94.2, 1.8, -146.5),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalWestBridge = CameraPreset(
+    id: 'tsuma_tactical_west_bridge',
+    label: 'Tactical Isometric — Gate of Tsuma Bridge (36 m)',
+    eye: Vec3(-278, 25, -20),
+    target: Vec3(-254, 2.2, 7),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalWestBridgeNight = CameraPreset(
+    id: 'tsuma_tactical_west_bridge_night',
+    label: 'Tactical Isometric — Gate of Tsuma Bridge Blue-Hour Night (36 m)',
+    eye: Vec3(-278, 25, -20),
+    target: Vec3(-254, 2.2, 7),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalCanalBridge = CameraPreset(
+    id: 'tsuma_tactical_canal_bridge',
+    label: 'Tactical Isometric — Little Khanbulak Canal Arch Bridge (36 m)',
+    eye: Vec3(-145, 20, -124),
+    target: Vec3(-121, 2.8, -103),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalEastBridge = CameraPreset(
+    id: 'tsuma_tactical_east_bridge',
+    label: 'Tactical Isometric — East Basin Harbor Footbridge (36 m)',
+    eye: Vec3(48, 22, -120),
+    target: Vec3(70.7, 2.2, -97),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaHeroMasakoCloseup = CameraPreset(
+    id: 'tsuma_hero_masako_closeup',
+    label: 'Hero Character Close-Up — Rokugan Warrior (4.8 m)',
+    eye: Vec3(-131.6, 2.8, -182.4),
+    target: Vec3(-133.8, 2.3, -178.2),
+    timeOfDay: TimeOfDayRig(0.18),
+    verticalFovDegrees: 26,
+    nearMeters: 0.4,
+    farMeters: 1200,
+  );
+
+  static const List<CameraPreset> tsumaTacticalScalePresets = [
+    tsumaTacticalPeninsula,
+    tsumaTacticalHarborWide,
+    tsumaTacticalNorthQuay,
+    tsumaTacticalWestBridge,
+    tsumaTacticalWestBridgeNight,
+    tsumaTacticalCanalBridge,
+    tsumaTacticalEastBridge,
+    tsumaHeroMasakoCloseup,
+  ];
+
+  static const List<CameraPreset> tsumaVerificationPresets = [
+    tsumaMapOverview,
+    tsumaGateOfTsuma1to1,
+    tsumaMagistrateKakita1to1,
+    tsumaWestSouth1to1,
+    tsumaSwOuterAndKhanbulak1to1,
+    tsumaPlanNorthwest,
+    tsumaPlanCentralMarket,
+    tsumaWestApproach,
+    tsumaCentralDelta,
+    tsumaNorthSpires,
+    tsumaEastAcademyIsland,
+    tsumaBlueHourDelta,
+  ];
+
   final String id;
   final String label;
   final Vec3 eye;
@@ -2690,6 +2956,16 @@ enum ShukubaSurfaceRole {
     depthLayer: 1,
     defaultRoughness: 0.08,
     previewColor: Color(0xFF1D495C),
+  ),
+  tsumaWater(
+    depthLayer: 1,
+    defaultRoughness: 0.09,
+    previewColor: Color(0xFF215E66),
+  ),
+  tsumaTerrain(
+    depthLayer: 0,
+    defaultRoughness: 0.88,
+    previewColor: Color(0xFF6A8052),
   ),
   riverMist(
     depthLayer: 3,

@@ -34,9 +34,25 @@ class EdoLookDriver implements ShukubaLookDriver {
   SkyEnvironment? _skyEnvironment;
   EnvironmentSettings? _duskSettings;
   EnvironmentSettings? _nightSettings;
+  ShowcaseRealm _realm = ShowcaseRealm.shukubaValley;
 
   double _lastSkyTimeValue = -1;
   int _attachEpoch = 0;
+
+  void configureForRealm(ShowcaseRealm realm) {
+    if (_realm == realm) {
+      return;
+    }
+    _realm = realm;
+    final key = _keyLight;
+    if (key != null) {
+      key.shadowMaxDistance = realm == ShowcaseRealm.tsuma ? 980 : 145;
+    }
+    final scene = _scene;
+    if (scene != null) {
+      _rebuildEnvironmentPresets(scene);
+    }
+  }
 
   DirectionalLight? get keyLight => _keyLight;
 
@@ -452,6 +468,8 @@ class EdoLookDriver implements ShukubaLookDriver {
       case ShukubaSurfaceRole.livingMeadow:
       case ShukubaSurfaceRole.riverWater:
       case ShukubaSurfaceRole.harborWater:
+      case ShukubaSurfaceRole.tsumaWater:
+      case ShukubaSurfaceRole.tsumaTerrain:
       case ShukubaSurfaceRole.ghostPreview:
       case ShukubaSurfaceRole.riverMist:
       case ShukubaSurfaceRole.lanternHaze:
@@ -549,7 +567,7 @@ class EdoLookDriver implements ShukubaLookDriver {
       priority: 10,
       angularRadius: 0.052,
       shadowSoftness: 0.28,
-      shadowMaxDistance: 145,
+      shadowMaxDistance: _realm == ShowcaseRealm.tsuma ? 980 : 145,
       shadowCascadeSplitLambda: 0.65,
       cascadeOverlap: 0.08,
       shadowMapResolution: kIsWeb ? 1536 : 2048,
@@ -611,6 +629,25 @@ class EdoLookDriver implements ShukubaLookDriver {
             : AntiAliasingMode.msaa;
     } on Object catch (_) {
       if (!allowHeadlessFallback) rethrow;
+    }
+
+    _rebuildEnvironmentPresets(scene);
+  }
+
+  void _rebuildEnvironmentPresets(Scene scene) {
+    final skyboxInstance = scene.skybox;
+    final skyEnvInstance = _skyEnvironment;
+    if (_realm == ShowcaseRealm.tsuma) {
+      final (tsumaDusk, tsumaNight) = _buildTsumaEnvironmentPresets(
+        skyboxInstance: skyboxInstance,
+        skyEnvInstance: skyEnvInstance,
+      );
+      _applyWebEnvironmentProfile(tsumaDusk);
+      _applyWebEnvironmentProfile(tsumaNight);
+      _duskSettings = tsumaDusk;
+      _nightSettings = tsumaNight;
+      scene.environmentSettings = tsumaDusk;
+      return;
     }
 
     final dusk = EnvironmentSettings(
@@ -717,6 +754,97 @@ class EdoLookDriver implements ShukubaLookDriver {
     scene.environmentSettings = dusk;
   }
 
+  (EnvironmentSettings, EnvironmentSettings) _buildTsumaEnvironmentPresets({
+    required Skybox? skyboxInstance,
+    required SkyEnvironment? skyEnvInstance,
+  }) {
+    final dusk = EnvironmentSettings(
+      skybox: skyboxInstance,
+      skyEnvironment: skyEnvInstance,
+      toneMapping: ToneMappingMode.aces,
+      environmentIntensity: 2.75,
+      exposure: 1.08,
+      colorGradingEnabled: true,
+      saturation: 1.15,
+      contrast: 1.06,
+      temperature: 0.06,
+      lift: Vector3(0.012, 0.020, 0.028),
+      bloomEnabled: true,
+      bloomThreshold: 1.15,
+      bloomIntensity: 0.12,
+      bloomScatter: 0.56,
+      ambientOcclusionEnabled: true,
+      ambientOcclusionMethod: AmbientOcclusionMethod.groundTruth,
+      ambientOcclusionBentNormals: true,
+      ambientOcclusionSpecularMode: SpecularAmbientOcclusionMode.bentCone,
+      ambientOcclusionIntensity: 0.95,
+      ambientOcclusionRadius: 2.2,
+      ambientOcclusionPower: 1.48,
+      ambientOcclusionMultiBounce: 0.62,
+      ambientOcclusionDirectLightAffect: 0.08,
+      screenSpaceReflectionsEnabled: true,
+      screenSpaceReflectionsIntensity: 0.72,
+      screenSpaceReflectionsMaxDistance: 96,
+      screenSpaceReflectionsResolutionScale: 0.5,
+      fogEnabled: true,
+      fogColor: Vector3(0.46, 0.56, 0.62),
+      fogStart: 320,
+      fogDensity: 0.0011,
+      fogMaxOpacity: 0.16,
+      fogSunInScatter: 0.06,
+      fogSunInScatterExponent: 10,
+      fogSkyColorInfluence: 0.36,
+      fogHeight: 16,
+      fogHeightFalloff: 0.045,
+      vignetteEnabled: true,
+      vignetteIntensity: 0.12,
+    )..fogMode = FogMode.exponential;
+
+    final night = EnvironmentSettings(
+      skybox: skyboxInstance,
+      skyEnvironment: skyEnvInstance,
+      toneMapping: ToneMappingMode.aces,
+      environmentIntensity: 1.65,
+      exposure: 1.04,
+      colorGradingEnabled: true,
+      saturation: 1.18,
+      contrast: 1.06,
+      temperature: -0.06,
+      lift: Vector3(0.018, 0.034, 0.068),
+      bloomEnabled: true,
+      bloomThreshold: 0.95,
+      bloomIntensity: 0.24,
+      bloomScatter: 0.65,
+      ambientOcclusionEnabled: true,
+      ambientOcclusionMethod: AmbientOcclusionMethod.groundTruth,
+      ambientOcclusionBentNormals: true,
+      ambientOcclusionSpecularMode: SpecularAmbientOcclusionMode.bentCone,
+      ambientOcclusionIntensity: 0.95,
+      ambientOcclusionRadius: 2.2,
+      ambientOcclusionPower: 1.48,
+      ambientOcclusionMultiBounce: 0.62,
+      ambientOcclusionDirectLightAffect: 0.08,
+      screenSpaceReflectionsEnabled: true,
+      screenSpaceReflectionsIntensity: 0.85,
+      screenSpaceReflectionsMaxDistance: 96,
+      screenSpaceReflectionsResolutionScale: 0.5,
+      fogEnabled: true,
+      fogColor: Vector3(0.055, 0.11, 0.21),
+      fogStart: 120,
+      fogDensity: 0.0014,
+      fogMaxOpacity: 0.34,
+      fogSunInScatter: 0.04,
+      fogSunInScatterExponent: 10,
+      fogSkyColorInfluence: 0.26,
+      fogHeight: 16,
+      fogHeightFalloff: 0.045,
+      vignetteEnabled: true,
+      vignetteIntensity: 0.18,
+    )..fogMode = FogMode.exponential;
+
+    return (dusk, night);
+  }
+
   void _applyWebEnvironmentProfile(EnvironmentSettings settings) {
     if (!kIsWeb) return;
     settings
@@ -785,7 +913,7 @@ class EdoLookDriver implements ShukubaLookDriver {
       _lastSkyTimeValue = rig.value;
       final sky = _skySource;
       if (sky != null) {
-        _applySkyForRig(sky, rig);
+        _applySkyForRig(sky, rig, isTsuma: _realm == ShowcaseRealm.tsuma);
         _skyEnvironment?.invalidate();
       }
     }
@@ -873,6 +1001,19 @@ class EdoLookDriver implements ShukubaLookDriver {
     _setParamFloat(ShukubaSurfaceRole.harborWater, 'time_sec', elapsedSeconds);
     _setParamFloat(
       ShukubaSurfaceRole.harborWater,
+      'night_mix',
+      rig.nightFactor,
+    );
+    _setParamFloat(ShukubaSurfaceRole.tsumaWater, 'gust_strength', gust);
+    _setParamFloat(ShukubaSurfaceRole.tsumaWater, 'time_sec', elapsedSeconds);
+    _setParamFloat(
+      ShukubaSurfaceRole.tsumaWater,
+      'night_mix',
+      rig.nightFactor,
+    );
+    _setParamFloat(ShukubaSurfaceRole.tsumaTerrain, 'time_sec', elapsedSeconds);
+    _setParamFloat(
+      ShukubaSurfaceRole.tsumaTerrain,
       'night_mix',
       rig.nightFactor,
     );
@@ -1005,13 +1146,30 @@ class EdoLookDriver implements ShukubaLookDriver {
     _keyLight = null;
   }
 
-  static void _applySkyForRig(PhysicalSkySource sky, TimeOfDayRig rig) {
+  static void _applySkyForRig(
+    PhysicalSkySource sky,
+    TimeOfDayRig rig, {
+    bool isTsuma = false,
+  }) {
     sky.sunDirection = rig.celestialSkyDirection.toVector3();
     if (!rig.isMoonlit) {
       final duskProgress = (rig.value / TimeOfDayRig.scaleSwitchScalar).clamp(
         0.0,
         1.0,
       );
+      if (isTsuma) {
+        sky
+          ..sunAngularRadius = 0.032
+          ..turbidity = 3.2 - 0.3 * duskProgress
+          ..rayleighCoefficient = 1.65
+          ..mieCoefficient = 0.0045
+          ..mieEccentricity = 0.76
+          ..energy = 0.42 - 0.08 * duskProgress
+          ..rayleighColor = Vector3(0.28, 0.48, 0.82)
+          ..mieColor = Vector3(1, 0.78 - 0.12 * duskProgress, 0.56)
+          ..groundColor = Vector3(0.56, 0.62, 0.62);
+        return;
+      }
       sky
         ..sunAngularRadius = 0.032
         ..turbidity = 3.8 - 0.5 * duskProgress
@@ -1065,6 +1223,8 @@ class EdoLookDriver implements ShukubaLookDriver {
     ShukubaSurfaceRole.livingMeadow => 'assets/materials/living_meadow.fmat',
     ShukubaSurfaceRole.riverWater => 'assets/materials/river_water.fmat',
     ShukubaSurfaceRole.harborWater => 'assets/materials/harbor_water.fmat',
+    ShukubaSurfaceRole.tsumaWater => 'assets/materials/tsuma_water.fmat',
+    ShukubaSurfaceRole.tsumaTerrain => 'assets/materials/tsuma_terrain.fmat',
     ShukubaSurfaceRole.ghostPreview => 'assets/materials/ghost_preview.fmat',
     ShukubaSurfaceRole.riverMist ||
     ShukubaSurfaceRole.lanternHaze => 'assets/materials/atmosphere_mist.fmat',
@@ -1221,6 +1381,18 @@ class EdoLookDriver implements ShukubaLookDriver {
           ..setVec4('deep_color', Vector4(0.008, 0.022, 0.052, 0.98))
           ..setVec4('foam_color', Vector4(0.92, 0.88, 0.82, 0.92))
           ..setFloat('gust_strength', 1)
+          ..setFloat('time_sec', 0)
+          ..setFloat('night_mix', 0);
+      case ShukubaSurfaceRole.tsumaWater:
+        mat.parameters
+          ..setVec4('shallow_color', Vector4(0.16, 0.42, 0.44, 0.84))
+          ..setVec4('deep_color', Vector4(0.05, 0.19, 0.26, 0.95))
+          ..setVec4('foam_color', Vector4(0.94, 0.93, 0.89, 0.85))
+          ..setFloat('gust_strength', 0.72)
+          ..setFloat('time_sec', 0)
+          ..setFloat('night_mix', 0);
+      case ShukubaSurfaceRole.tsumaTerrain:
+        mat.parameters
           ..setFloat('time_sec', 0)
           ..setFloat('night_mix', 0);
       case ShukubaSurfaceRole.ghostPreview:

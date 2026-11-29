@@ -1,0 +1,105 @@
+# Tsuma Master Build Map & Tripo Production Process
+
+This document is the living production map for building **Tsuma** (`ShowcaseRealm.tsuma`) one untextured, high-quality 3D model at a time — starting with small pieces first (**G01 Open Bridges -> G02 Covered Bridges -> G03 Docks & Quays**) and working upward to landmarks and modular district houses.
+
+- **Visual 305-Item Cutout Gallery & Locator Maps:** https://scratch.binaryloom.io/tsuma-asset-catalog/
+- **Machine-Readable Catalog & Status Manifest:** [tsuma_asset_catalog.json](tsuma_asset_catalog.json)
+- **Tripo Workflow Reference:** https://scratch.binaryloom.io/tripo-game-assets/
+
+---
+
+## 1. Tripo Studio Production Standard (Aligned to `/tripo-game-assets` & Tripo MCP)
+
+Every Tsuma asset runs through the 6 gated stages of `.agents/skills/tripo-game-assets/SKILL.md` (**Track C — Props & Architecture**, with Track A/B reserved for characters).
+
+- **Guardrails:** Always get explicit user approval of the pilot or batch (track, model family, and reference credit estimate) before calling any Tripo write tool. Never log or commit `upload_url`, `download_url`, `model_url`, `required_headers`, or tokens (pipe signed URLs into `curl --disable --http2 --fail --config -` over stdin). Use one stable `idempotency_key` per asset and stage (`tsuma-<num>-s<stage>-<step>-v<n>`), pace calls to 1–2 concurrent tasks, and never skip visual gates.
+
+### Stage 0 — Spec & Pilot Approval
+- Read dimensions, archetype, and target triangle budget from `tsuma_asset_catalog.json`.
+- Confirm 2D reference backend (built-in `image-generator` subagent, Midjourney in Helium, or approved front view + Tripo `tripo_generate_multiview_images`), Track C sub-path (`C1` Smart Mesh P2 vs `C2` Untextured HD -> Remesh vs `C3` HD -> Blender decimate & bake), and reference credit estimate before any paid call.
+
+### Stage 1 — 2D Orthographic Views & Visual Gate
+Never prompt Tripo blind from text for Tsuma architecture.
+1. Pull the exact **numbered map cutout** (`#001`–`#305`) and real-world dimensions from `tsuma_asset_catalog.json`.
+2. Generate matched orthographic elevations (`front`, `back`, `left`, `right`) on a **solid neutral light-grey backdrop** with **flat diffused studio lighting** and zero water/terrain/trees/ground shadows.
+   - Keep separable or moving parts out of the monolithic pass (e.g., generate `#013`'s waterwheel separately from the bridge structure; generate boats separately from loose cargo).
+3. **Mandatory visual gate (`read_file`):** Verify consistent height, span, arch curve, railings, and left/right symmetry across all 4 views, and confirm each view's pixels match its Tripo direction slot before uploading.
+
+### Stage 2 — Untextured High-Quality Geometry First (Phase 2A: Track C Clay)
+We build **untextured high-quality geometry first** so silhouette, proportion, and scale are judged cleanly without texture noise, AND so we preserve Tripo's cheapest/cleanest retopology path:
+
+- **Default Sub-Path (`C2` — Untextured HD `v3.1` -> `tripo_remesh_model`):**
+  1. Upload approved views via `tripo_create_image_upload_grant` + HTTP/2 `PUT` (re-upload any Tripo-generated multiview images first).
+  2. Call `tripo_multiview_to_model` with `family: "hd"`, `model_version: "v3.1-20260211"`, `texture: false`, `geometry_quality: "standard"` (`15` ref credits) or `"detailed"` (`30` ref credits total). **Omit** `pbr`, `texture_quality`, and `delight` completely when `texture: false`.
+  3. Inspect raw clay form (Blender 4-angle sheet + in-Tsuma placement).
+  4. Once clay form is approved, run **`tripo_remesh_model`** **WHILE STILL UNTEXTURED & UNSEGMENTED** *(hard Tripo lock: rejects textured, segmented, or rigged models; `5` ref credits tris / `10` quads)* with explicit `face_limit` (`2.5k–6k` tris small props/piers, `6k–14k` tris bridges/gates/boats, `12k–25k` hero landmarks).
+- **Symmetry Sub-Path (`C1` — Direct Smart Mesh P2 `Nexus-v2.0-20260801`):**
+  - Use when strict bilateral `symmetry: true` is worth the higher base cost (`100` ref credits on paid plans). Always pass explicit `face_limit` (omitting it falls back to 500 faces!) and `quad: false` (rigid) or `true` (editable).
+- **HD Bake Sub-Path (`C3` — HD Master -> Blender Decimate & Bake):**
+  - Use for ornate multi-part heroes or modular kits needing exact Blender snap seams (`D-PIER-1`, `D-QUAY-1`, `WALL-KIT`, `HOUSE-KIT`).
+
+### Stage 3 & Stage 4 — Headless Blender Cleanup, Automated GLB Audit & 4-Angle Clay Review Sheet
+1. Download `model_url` from `tripo_get_model_asset` via HTTP/2 `curl` (no `tripo_export_model` needed for GLB). Decode `_meshopt.glb` via `gltf-transform copy`/`dequantize` if Blender or `flutter_scene` rejects Meshopt/quantized extensions.
+2. Clear parent transforms (`CLEAR_KEEP_TRANSFORM`, assert `det > 0`), align `+Z` forward / `+Y` up in glTF, scale to exact spec meters, and place pivot at bottom-center / bridge abutment centerline (`min_y ≈ 0`).
+3. Strip floating shards and interior junk, merge by distance, verify outward normals, apply smooth shading + `WEIGHTED_NORMAL` (`weight = 50`, `keep_sharp = True`), extend bridge abutments/pier pilings cleanly below ground/waterline, and assign a clean neutral matte clay material for Phase 2A review.
+4. Run automated GLB audit (triangle count, bounding box in meters, `extensionsRequired`) and render a **4-angle Blender review sheet** (`front`, `back`, `3/4 left`, `3/4 right`) inspected via `read_file`.
+
+### Stage 5 — `flutter_scene` Engine Import, Live Metal GPU Verification & Phase 2B Texturing
+1. Mount the clean clay `.glb` in `assets/models/tsuma/` at the exact `(u, v, yaw)` in `tsuma_city_plan.dart`.
+2. Run `flutter analyze`, `flutter test`, and macOS Metal capture confirming `coplanarOverlapCount == 0` and `depthConflictCount == 0`. Inspect live GPU captures via `read_file` side-by-side against the map cutout and Akodo Masako (`1.85 m`).
+3. **Phase 2B (After Clay Sign-Off):** Run `tripo_texture_model` on the remeshed `source_model_id` with **`delight: true`** (OFF by default!) + `texture_quality: "standard"` (2K, `10` ref credits) or `"detailed"` (4K, `20` ref credits) + `tripo_generate_pbr` (`5` ref credits). Check OpenGL Normal-Y orientation in `flutter_scene`, patch localized flaws with **Magic Brush (Camera Locked)**, and verify raw un-graded colors in Daylight and Blue-Hour Night before any Blender grading.
+
+---
+
+## 2. Master Build Order & Archetype Deduplication Plan (305 Map Placements -> ~78 Unique Models)
+
+Instead of generating 305 separate meshes, repeated architectural forms share a curated **Master Archetype** (scaled/mirrored/varied cleanly in Blender) while signature landmarks get bespoke hero sculpts.
+
+| Build Order | Group | Map Placements | Planned Unique Models | Default Tripo Path | Target Face Budget | Status |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| **1** | **G01 — Open Bridges (No Roofs)** (`#001`–`#008`) | 8 | **3 archetypes** (1 monolithic v2 + 5 modular components) | Path B (`HD v3.1` -> `Remesh` -> Delit PBR + Blender assembly) | 12k–44k tris | **Verified & committed (8/8 live in Metal)** |
+| **2** | **G02 — Covered Bridges & Waterwheel** (`#009`–`#013`) | 5 | **4 archetypes** (8 new modular components + 3 reused G01 components) | Path B (`HD v3.1` -> `Remesh` -> Delit PBR + Blender assembly) | 18k–48k tris | **Stage 1 — 2D Concept Art** |
+| **3** | **G03 — Docks, Wooden Piers & Stone Quays** (`#014`–`#024`) | 11 | **3 modular kits** | Path B + Blender snap-joints | 2.5k–6k tris/module | Queued |
+| **4** | **G04 — River & Harbor Boats** (`#025`–`#031`) | 7 | **3 craft types** | Path B (`HD v3.1` -> `Remesh`) | 4k–10k tris | Queued |
+| **5** | **G05 — Torii, Estate Gates & City Gates** (`#032`–`#048`) | 17 | **6 archetypes** | Path A (`P2 symmetry`) / Path B | 4k–14k tris | Queued |
+| **6** | **G06 — Monuments, Wells, Koi Pond & Skybridge** (`#049`–`#061`) | 13 | **6 accent props** | Path B / Path A (`P2 symmetry`) | 2.5k–8k tris | Queued |
+| **7** | **G07 — Compound & Sanctuary Perimeter Walls** (`#062`–`#068`) | 7 | **2 modular wall kits** | Path B + Blender snap-joints | 2k–4k tris/module | Queued |
+| **8** | **G08 — Sacred Sanctuaries** (`#069`–`#075`) | 7 | **5 sacred heroes** | Path B (`HD v3.1` -> `Remesh`) | 14k–25k tris | Queued |
+| **9** | **G09 — Hero Landmarks, Inns, Estates & Pagodas** (`#076`–`#113`) | 38 | **~24 hero landmarks** | Path B + Blender cutaway pass | 12k–25k tris | Queued |
+| **10** | **G10 — Houses, Machiya, Wings & Warehouses** (`#114`–`#305`) | 192 | **~18 modular kit variants** | Path B + Blender cutaway kit | 6k–12k tris | Queued |
+| | **TOTAL** | **305** | **~74 unique assets** | | | |
+
+---
+
+## 3. Starting Wave Detail: G01, G02 & G03 (Small Pieces First)
+
+### G01 — Open Bridges (No Roofs) — 8 Placements, 3 Archetypes (Verified & Committed, 8/8 Live)
+Verified 2D concept art and orthographic views for all committed Tsuma assets (heroes, flora/rocks, and verified bridge archetypes/components) are archived alongside models in `assets/concept_art/` (excluded from runtime app bundles by `pubspec.yaml` and `hook/build.dart`).
+1. **`B-OPEN-1` — Ceremonial Stone-Deck Entry Arch Bridge (`tsuma_001_bridge_gate_of_tsuma.glb`, v2 4K PBR, 12k tris)** (`#001` master, reused for `#006`, `#007`):
+   - `#001` **Gate of Tsuma Bridge** (`31.8 m × 6.2 m`) — polished v2 with joined dressed-stone ashlar parapet panels, smooth angle-split normals, and sealed deck seam (`v1` backed up in `tools/asset_pipeline/work/tsuma_001_bridge_v1_backup.glb`).
+   - `#006` **Gate of Horizons Bridge** (`28.1 m × 5.8 m`) & `#007` **Gate of Duels Bridge** (`26.0 m × 6.2 m`).
+2. **`B-OPEN-2` — Componentized Edo Timber Canal Arch Bridge (`tsuma_002_bridge_canal_arch.glb`, 3 shared 2K PBR materials, 44k tris)** (`#002` master, reused for `#003`, `#004`, `#005`):
+   - Assembled in headless Blender from 3 standalone Tripo components: **`B2-A`** (Coursed Edo Stone Bank Abutment Pier, `4k` tris, reused `2x`), **`B2-B`** (Rail-Free Arched Cedar Canal Deck & ribs, `7k` tris), and **`B2-C`** (Modular `4.2 m` Open *Ran-Kan* Timber Railing Bay with *giboshi* finials, `3.5k` tris, Z-sheared `5` bays/side with plumb vertical posts and trimmed interior end posts).
+   - Mounted on `#002` **Shrine Upper Moat Bridge**, `#003` **Shrine Lower Moat Bridge**, `#004` **Central Arched Bridge**, and `#005` **Little Khanbulak Bridge**.
+3. **`B-OPEN-3` — Componentized Low Harbor Timber Footbridge (`tsuma_008_bridge_harbor_footbridge.glb`, 3 shared 2K PBR materials, 31.8k tris)** (`#008`):
+   - Assembled in headless Blender from 3 standalone Tripo components: **`B2-A`** (reused stone bank abutments, `2x`), **`B3-A`** (Rail-Free Low Harbor Timber Plank Trestle Deck & X-Braced Pilings, `7k` tris), and **`B3-B`** (Modular `4.5 m` Harbor Guardrail & Iron-Capped Mooring Bollard Bay with rope coil, `2.5k` tris, arrayed `5` bays/side).
+   - Mounted on `#008` **East Inner Basin Mid Bridge** (`25.9 m × 5.2 m`).
+
+### G02 — Covered Bridges (With Roofs & Waterwheel) — 5 Placements, 4 Componentized Archetypes (Stage 1: 2D Concept Art)
+Reuses verified G01 components (`B2-A`, `B2-B`, `B2-C`) plus 8 standalone G02 components (`C1-A`, `C1-B`, `C2-A`, `C3-A`, `C3-B`, `C4-A`, `C4-B`, `C4-W`) assembled in headless Blender so every covered gallery portal, stone arch vault, and waterwheel spoke stays cleanly open:
+1. **`B-COV-1` — Twin Tiered-Roof Covered Bridge** (`#009` master, mirrored/shared for `#010`):
+   - `#009` **SW Twin Upper Covered Bridge** (`25.7 m × 5.5 m`) & `#010` **SW Twin Lower Covered Bridge** (`26.5 m × 5.5 m`) — assembled from `2x B2-A` + `B2-B` (reused from G01) + **`C1-A`** (Central *Irimoya* Pavilion Gallery) + `2x` **`C1-B`** (Flanking Lower Gabled Approach Canopy) to form the signature three-step tiled roof silhouette.
+2. **`B-COV-2` — Grand Central Covered Pavilion Bridge** (`#011` bespoke):
+   - `#011` **Central Covered Bridge** (`26.0 m × 6.2 m`) — assembled from `2x B2-A` + `B2-B` + `4x B2-C` (reused from G01 for exposed railed approach landings) + **`C2-A`** (Grand Central Crane *Irimoya* Bridge Pavilion).
+3. **`B-COV-3` — East Gorge Tall Covered Arch Bridge** (`#012` bespoke):
+   - `#012` **East Covered Arch Bridge** (`27.0 m × 6.4 m`) — assembled from **`C3-A`** (High-Arch Stone Gorge Bridge Substructure, rail-free) + **`C3-B`** (Tall Full-Span Gabled *Kawara* Gallery Superstructure).
+4. **`B-COV-4` — Covered Waterwheel Mill Bridge** (`#013` bespoke):
+   - `#013` **Covered Waterwheel Bridge** (`30.5 m × 7.2 m`) — assembled from **`C4-A`** (Heavy Harbor Mill-Bridge Stone & Timber Substructure, rail-free) + **`C4-B`** (Covered Mill-House Gallery Roof & Walls) + **`C4-W`** (Standalone Undershot Wooden Waterwheel & Axle Housing mounted on the east harbor flank).
+
+### G03 — Docks, Wooden Piers & Stone Quays — 11 Placements, 3 Modular Kits
+1. **`D-PIER-1` — Heavy Timber Harbor Wharf Pier Kit** (`#014`, `#015`, `#017`, `#018`, `#019`, `#020`):
+   - Modular `8 m` weathered plank span + `4 m` T/L-junction + end-cap with heavy timber pilings, diagonal cross-bracing, and mooring bollards.
+2. **`D-PIER-2` — Rustic Riverside Skiff Landing Jetty** (`#016`, `#021`):
+   - Compact low-profile timber landing jetty for the Waterfront Torii dock and SW Outer Bank cottage.
+3. **`D-QUAY-1` — Coursed Edo Stone Quay Wall Kit** (`#022`, `#023`, `#024`):
+   - Modular `8 m` stone retaining seawall with timber fender pilings and recessed stone water-steps.

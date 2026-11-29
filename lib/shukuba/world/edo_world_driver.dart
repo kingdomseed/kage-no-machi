@@ -1,7 +1,8 @@
 import 'dart:async' show unawaited;
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show kIsWeb, listEquals, visibleForTesting;
+import 'package:flutter/foundation.dart'
+    show kIsWeb, listEquals, visibleForTesting;
 import 'package:flutter_scene/kit.dart' show Steering;
 import 'package:flutter_scene/scene.dart'
     show
@@ -48,6 +49,8 @@ import 'package:kage_no_machi/shukuba/world/minato_jo_ward.dart';
 import 'package:kage_no_machi/shukuba/world/scene_shadow_helper.dart';
 import 'package:kage_no_machi/shukuba/world/starter_ward.dart';
 import 'package:kage_no_machi/shukuba/world/terrain_builder.dart';
+import 'package:kage_no_machi/shukuba/world/tsuma_city_plan.dart';
+import 'package:kage_no_machi/shukuba/world/tsuma_terrain.dart';
 import 'package:vector_math/vector_math.dart'
     show Aabb2, Quaternion, Vector2, Vector3;
 
@@ -544,17 +547,25 @@ class EdoWorldDriver implements ShukubaWorldDriver {
   double sampleGroundHeight(double x, double z) => _terrainBuilder
       .sampleGroundHeight(x, z, terraces: _graph.terraces, roads: _graph.roads);
 
+  Node _buildWaterForRealm() => switch (_realm) {
+    ShowcaseRealm.minatoJo => _terrainBuilder.buildMinatoHarborWaterNode(
+      _resolveMaterial,
+    ),
+    ShowcaseRealm.tsuma => _terrainBuilder.buildTsumaWaterNode(
+      _resolveMaterial,
+    ),
+    ShowcaseRealm.shukubaValley => markSubtreeShadowStatic(
+      _terrainBuilder.buildWaterNode(_resolveMaterial),
+    ),
+  };
+
   void _mountInitialWorldRoot() {
     _terrainBuilder.realm = _realm;
     _worldRoot = Node();
     _horizonRidgesNode = _terrainBuilder.buildHorizonMountainRidgesNode(
       _resolveMaterial,
-    );
-    _waterNode = _realm == ShowcaseRealm.minatoJo
-        ? _terrainBuilder.buildMinatoHarborWaterNode(_resolveMaterial)
-        : markSubtreeShadowStatic(
-            _terrainBuilder.buildWaterNode(_resolveMaterial),
-          );
+    )..visible = _realm != ShowcaseRealm.tsuma;
+    _waterNode = _buildWaterForRealm();
     _bridgeNode = markSubtreeShadowStatic(
       _terrainBuilder.buildBridgeNode(_resolveMaterial),
     )..visible = _realm == ShowcaseRealm.shukubaValley;
@@ -705,12 +716,8 @@ class EdoWorldDriver implements ShukubaWorldDriver {
     _peekAllHouses = false;
     _peekedStructureIds.clear();
     _worldRoot!.remove(_waterNode);
-    _horizonRidgesNode.visible = true;
-    _waterNode = _realm == ShowcaseRealm.minatoJo
-        ? _terrainBuilder.buildMinatoHarborWaterNode(_resolveMaterial)
-        : markSubtreeShadowStatic(
-            _terrainBuilder.buildWaterNode(_resolveMaterial),
-          );
+    _horizonRidgesNode.visible = _realm != ShowcaseRealm.tsuma;
+    _waterNode = _buildWaterForRealm();
     _worldRoot!.add(_waterNode);
     _bridgeNode.visible = _realm == ShowcaseRealm.shukubaValley;
 
@@ -727,9 +734,15 @@ class EdoWorldDriver implements ShukubaWorldDriver {
     _clearIncrementalCaches();
     _graph =
         initialGraph ??
-        (_realm == ShowcaseRealm.minatoJo
-            ? buildMinatoJoGraph(_terrainBuilder.sampleGroundHeight)
-            : buildStarterShukubaGraph(_terrainBuilder.sampleGroundHeight));
+        switch (_realm) {
+          ShowcaseRealm.minatoJo => buildMinatoJoGraph(
+            _terrainBuilder.sampleGroundHeight,
+          ),
+          ShowcaseRealm.tsuma => TsumaTerrain.buildBareLandGraph(),
+          ShowcaseRealm.shukubaValley => buildStarterShukubaGraph(
+            _terrainBuilder.sampleGroundHeight,
+          ),
+        };
     _initAgents(rebuildNodes: rebuildAgentNodes);
   }
 
@@ -796,6 +809,13 @@ class EdoWorldDriver implements ShukubaWorldDriver {
 
   void _initAgents({bool rebuildNodes = true}) {
     _rebuildAgentObstacles();
+    if (_realm == ShowcaseRealm.tsuma) {
+      _simAgents.clear();
+      if (rebuildNodes) {
+        _rebuildAgentNodes();
+      }
+      return;
+    }
     if (_realm == ShowcaseRealm.minatoJo) {
       final minatoAgents = buildMinatoStreetAgents(sampleGroundHeight);
       _simAgents
@@ -1232,6 +1252,24 @@ class EdoWorldDriver implements ShukubaWorldDriver {
       return;
     }
 
+    if (_realm == ShowcaseRealm.tsuma) {
+      if (_terrainChunkNodes.isEmpty) {
+        _terrainContainerNode.removeAll();
+        final tsumaRoot = _terrainBuilder.buildTsumaTerrainRootNode(
+          _resolveMaterial,
+        );
+        _terrainChunkNodes[0] = tsumaRoot;
+        _terrainContainerNode
+          ..add(tsumaRoot)
+          ..shadowStatic = true
+          ..add(TsumaCityPlan.buildCityPlanRootNode(sampleGroundHeight));
+      }
+      _builtRoads = _graph.roads;
+      _builtTerraces = _graph.terraces;
+      _builtWalls = _graph.walls;
+      return;
+    }
+
     if (_minatoSeawallNode == null && _realm == ShowcaseRealm.minatoJo) {
       _minatoSeawallNode = _terrainBuilder.buildMinatoSeawallNode(
         _resolveMaterial,
@@ -1455,6 +1493,38 @@ class EdoWorldDriver implements ShukubaWorldDriver {
 
   void _rebuildFloraAtmosphereAndPreviewNodes() {
     if (_scene == null) {
+      return;
+    }
+
+    if (_realm == ShowcaseRealm.tsuma) {
+      if (_floraChunkNodes.isEmpty) {
+        _floraNode.removeAll();
+        final tsumaFlora = _floraBuilder.buildTsumaFloraNode(
+          resolveMaterial: _resolveMaterial,
+          terrain: _terrainBuilder.tsumaTerrain,
+        );
+        _floraChunkNodes[0] = tsumaFlora;
+        _floraNode.add(tsumaFlora);
+        _dirtyFloraChunkIndices.clear();
+      }
+      if (_lastAtmosphereGraph == null) {
+        _atmosphereNode.removeAll();
+        _atmosphereMistNode.removeAll();
+        _riverMistNodes = _atmosphereBuilder.buildTsumaMistNodes(
+          _resolveMaterial,
+        );
+        _riverMistNodes.forEach(_atmosphereMistNode.add);
+        _wardSteamNodes = const [];
+        _atmosphereNode.add(_atmosphereMistNode);
+        _lanternHalosNode = null;
+        _airborneMotesNode = _atmosphereBuilder.buildTsumaAirborneMotesNode(
+          resolveMaterial: _resolveMaterial,
+          sampleGroundY: sampleGroundHeight,
+        );
+        _atmosphereNode.add(_airborneMotesNode!);
+        _lastAtmosphereGraph = _graph;
+      }
+      _rebuildPreviewNode();
       return;
     }
 
@@ -2043,11 +2113,7 @@ class EdoWorldDriver implements ShukubaWorldDriver {
     return null;
   }
 
-  static Node? _wrapChildWithPivot(
-    Node root,
-    String childName,
-    double pivotY,
-  ) {
+  static Node? _wrapChildWithPivot(Node root, String childName, double pivotY) {
     final target = _findNamedNode(root, childName);
     final parent = target?.parent;
     if (target == null || parent == null) {
@@ -2298,6 +2364,135 @@ class EdoWorldDriver implements ShukubaWorldDriver {
     final capturedEpoch = _attachEpoch;
     final capturedRealm = _realm;
     final capturedScene = _scene;
+
+    if (_realm == ShowcaseRealm.tsuma) {
+      final tsumaPlacements = TsumaTerrain.buildBareLandNaturalPlacements(
+        sampleGroundHeight,
+      );
+      final tsumaCustomModels = TsumaCityPlan.buildCustomModelPlacements(
+        sampleGroundHeight,
+      );
+      final assetsToPreload = <String>[
+        'assets/models/sky_cloud_dome.glb',
+        TsumaCityPlan.heroCharacterAssetPath,
+        for (final item in tsumaPlacements) item.assetPath,
+        for (final item in tsumaCustomModels) item.assetPath,
+      ];
+      final keepLoading = await _preloadGlbPrototypes(
+        assetsToPreload,
+        capturedEpoch: capturedEpoch,
+        capturedRealm: capturedRealm,
+        capturedScene: capturedScene,
+      );
+      if (!keepLoading) {
+        return;
+      }
+
+      final skyCloudProto = await _loadCachedGlbPrototype(
+        'assets/models/sky_cloud_dome.glb',
+      );
+      if (_isStaleAttach(capturedEpoch, capturedRealm, capturedScene)) {
+        return;
+      }
+      if (skyCloudProto != null) {
+        final skyCloudDome = skyCloudProto.clone()..scale = Vector3.all(5.6);
+        _overrideSubtreeMaterial(
+          skyCloudDome,
+          _resolveMaterial(ShukubaSurfaceRole.paintedClouds),
+        );
+        _setSubtreeShadowCasting(skyCloudDome, ShadowCastingMode.off);
+        if (_skyCloudDomeNode != null) {
+          _worldRoot!.remove(_skyCloudDomeNode!);
+        }
+        _skyCloudDomeNode = skyCloudDome;
+        _worldRoot!.add(skyCloudDome);
+      }
+
+      _horizonRidgesNode.visible = false;
+      _bridgeNode.visible = false;
+      _heroPropsNode.removeAll();
+      _propTreeRigs.clear();
+      _vesselRigs.clear();
+
+      final heroProto = await _loadCachedGlbPrototype(
+        TsumaCityPlan.heroCharacterAssetPath,
+      );
+      if (_isStaleAttach(capturedEpoch, capturedRealm, capturedScene)) {
+        return;
+      }
+      if (heroProto != null) {
+        for (var i = 0; i < TsumaCityPlan.heroCharacterSpotsUV.length; i++) {
+          final spot = TsumaCityPlan.heroCharacterSpotsUV[i];
+          final hx = TsumaTerrain.mapUToX(spot.$1);
+          final hz = TsumaTerrain.mapVToZ(spot.$2);
+          final hy = sampleGroundHeight(hx, hz);
+          final heroNode = Node(name: 'tsuma_hero_akodo_masako_$i')
+            ..position = Vector3(hx, hy, hz)
+            ..rotation = Quaternion.axisAngle(Vector3(0, 1, 0), spot.$3)
+            ..add(heroProto.clone());
+          _heroPropsNode.add(heroNode);
+        }
+      }
+
+      for (final model in tsumaCustomModels) {
+        final proto = await _loadCachedGlbPrototype(model.assetPath);
+        if (_isStaleAttach(capturedEpoch, capturedRealm, capturedScene)) {
+          return;
+        }
+        if (proto == null) {
+          continue;
+        }
+        final archNode = Node(name: model.name)
+          ..position = Vector3(model.x, model.y, model.z)
+          ..rotation = Quaternion.axisAngle(Vector3(0, 1, 0), model.yaw)
+          ..scale = Vector3(model.scaleX, model.scaleY, model.scaleZ)
+          ..add(proto.clone());
+        markSubtreeShadowStatic(archNode);
+        _heroPropsNode.add(archNode);
+      }
+
+      for (final item in tsumaPlacements) {
+        final proto = await _loadCachedGlbPrototype(item.assetPath);
+        if (_isStaleAttach(capturedEpoch, capturedRealm, capturedScene)) {
+          return;
+        }
+        if (proto == null) {
+          continue;
+        }
+        final propNode = Node(name: item.name)
+          ..position = Vector3(item.x, item.y, item.z)
+          ..rotation = Quaternion.axisAngle(Vector3(0, 1, 0), item.yaw)
+          ..scale = Vector3.all(item.scale)
+          ..add(proto.clone());
+
+        final isTree =
+            item.assetPath.contains('pine') ||
+            item.assetPath.contains('blossom') ||
+            item.assetPath.contains('willow');
+        if (isTree) {
+          markSubtreeShadowStatic(propNode);
+          const windDirX = 0.7808688;
+          const windDirZ = 0.6246950;
+          final cosY = math.cos(item.yaw);
+          final sinY = math.sin(item.yaw);
+          _propTreeRigs.add(
+            _TreeWindRig(
+              primaryPivot: propNode,
+              worldX: item.x,
+              worldZ: item.z,
+              localWindX: cosY * windDirX - sinY * windDirZ,
+              localWindZ: sinY * windDirX + cosY * windDirZ,
+              primaryAmp: item.assetPath.contains('willow') ? 0.018 : 0.011,
+              phaseSeed: (item.name.hashCode.abs() % 1000) * 0.006283185,
+            ),
+          );
+        } else {
+          markSubtreeShadowStatic(propNode);
+        }
+        _heroPropsNode.add(propNode);
+      }
+      return;
+    }
 
     final vistaAsset = _realm == ShowcaseRealm.minatoJo
         ? 'assets/models/minato_coastal_islands.glb'

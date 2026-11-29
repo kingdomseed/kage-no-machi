@@ -29,6 +29,24 @@ class TacticalCameraRig {
   double _pitchRadians = CameraPreset.defaultPitchDegrees * degrees2Radians;
   double _distanceMeters = 56;
   double _baseVerticalFovDegrees;
+  double _maxDistanceMeters = maxDistanceMeters;
+  double _panBoundsMeters = panBoundsMeters;
+  double _raycastMaxDistance = 280;
+  double _raycastBoundsMeters = 44;
+
+  void configureForRealm(ShowcaseRealm realm) {
+    if (realm == ShowcaseRealm.tsuma) {
+      _maxDistanceMeters = 960;
+      _panBoundsMeters = 420;
+      _raycastMaxDistance = 1400;
+      _raycastBoundsMeters = 480;
+    } else {
+      _maxDistanceMeters = maxDistanceMeters;
+      _panBoundsMeters = panBoundsMeters;
+      _raycastMaxDistance = 280;
+      _raycastBoundsMeters = 44;
+    }
+  }
 
   PerspectiveCamera get camera => _camera;
 
@@ -39,6 +57,10 @@ class TacticalCameraRig {
   double get pitchRadians => _pitchRadians;
 
   double get distanceMeters => _distanceMeters;
+
+  double get activeMaxDistanceMeters => _maxDistanceMeters;
+
+  double get activePanBoundsMeters => _panBoundsMeters;
 
   PerspectiveCamera applyPreset(CameraPreset preset) {
     _baseVerticalFovDegrees = preset.verticalFovDegrees;
@@ -75,7 +97,7 @@ class TacticalCameraRig {
     final scale = math.exp(scrollDeltaY * 0.0014);
     _distanceMeters = (_distanceMeters * scale).clamp(
       minDistanceMeters,
-      maxDistanceMeters,
+      _maxDistanceMeters,
     );
     _applySphericalToCamera();
   }
@@ -142,7 +164,7 @@ class TacticalCameraRig {
     final ray = Ray.originDirection(rawRay.origin, dir);
 
     const stepMeters = 1.5;
-    const maxDistance = 280.0;
+    final maxDistance = _raycastMaxDistance;
     var prevT = 0.0;
     final prevPoint = ray.at(prevT);
     var prevHeightDiff = prevPoint.y - sampleGroundY(prevPoint.x, prevPoint.z);
@@ -165,7 +187,8 @@ class TacticalCameraRig {
           }
         }
         final hit = ray.at((lo + hi) * 0.5);
-        if (hit.x.abs() > 44 || hit.z.abs() > 44) {
+        if (hit.x.abs() > _raycastBoundsMeters ||
+            hit.z.abs() > _raycastBoundsMeters) {
           return null;
         }
         return Vec3(hit.x, sampleGroundY(hit.x, hit.z), hit.z);
@@ -181,8 +204,8 @@ class TacticalCameraRig {
     required double dz,
     GroundHeightSampler? sampleGroundY,
   }) {
-    final nextX = (_target.x + dx).clamp(-panBoundsMeters, panBoundsMeters);
-    final nextZ = (_target.z + dz).clamp(-panBoundsMeters, panBoundsMeters);
+    final nextX = (_target.x + dx).clamp(-_panBoundsMeters, _panBoundsMeters);
+    final nextZ = (_target.z + dz).clamp(-_panBoundsMeters, _panBoundsMeters);
     final nextY = sampleGroundY != null
         ? math.max<double>(0, sampleGroundY(nextX, nextZ)) * 0.45 + 1.2
         : _target.y;
@@ -196,7 +219,7 @@ class TacticalCameraRig {
     if (dist <= 1e-4) {
       return;
     }
-    _distanceMeters = dist.clamp(minDistanceMeters, maxDistanceMeters);
+    _distanceMeters = dist.clamp(minDistanceMeters, _maxDistanceMeters);
     final sinPitch = (offset.y / dist).clamp(
       math.sin(minPitchRadians),
       math.sin(maxPitchRadians),
@@ -226,8 +249,11 @@ class TacticalCameraRig {
     _camera
       ..fovRadiansY = (_baseVerticalFovDegrees + 6 * h) * degrees2Radians
       ..fovNear = (_distanceMeters * (0.017 + 0.095 * sinPitch.clamp(0.0, 1.0)))
-          .clamp(0.45, 6.0)
-      ..fovFar = math.max(_camera.fovFar, 560)
+          .clamp(0.45, _maxDistanceMeters > 200 ? 8.0 : 6.0)
+      ..fovFar = math.max(
+        _camera.fovFar,
+        _maxDistanceMeters > 200 ? 1200 : 560,
+      )
       ..target = Vector3(_target.x, _target.y + targetLift, _target.z)
       ..position = eye;
   }

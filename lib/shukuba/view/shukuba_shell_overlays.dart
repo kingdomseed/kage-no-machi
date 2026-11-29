@@ -643,6 +643,45 @@ class _TitleMenuOverlayState extends State<TitleMenuOverlay>
                                     height: 46,
                                     child: OutlinedButton(
                                       onPressed: () => widget.onEnterRealm!(
+                                        ShowcaseRealm.tsuma,
+                                      ),
+                                      style: OutlinedButton.styleFrom(
+                                        backgroundColor: const Color(
+                                          0xEA172226,
+                                        ),
+                                        foregroundColor: _washiInk,
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 16,
+                                        ),
+                                        side: const BorderSide(
+                                          color: Color(0xCCE8C170),
+                                          width: 1.2,
+                                        ),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                            6,
+                                          ),
+                                        ),
+                                      ),
+                                      child: const Text(
+                                        'Tsuma (津間 · Crane River Delta)',
+                                        maxLines: 1,
+                                        softWrap: false,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 13.5,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 0.4,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  SizedBox(
+                                    width: 300,
+                                    height: 46,
+                                    child: OutlinedButton(
+                                      onPressed: () => widget.onEnterRealm!(
                                         ShowcaseRealm.minatoJo,
                                       ),
                                       style: OutlinedButton.styleFrom(
@@ -790,9 +829,11 @@ class LoadingCurtainOverlay extends StatelessWidget {
       for (final t in completedTimings) t.stage: t,
     };
     final progress = (completedTimings.length / 6.0).clamp(0.0, 1.0);
-    final subtitle = realm == ShowcaseRealm.minatoJo
-        ? '港城の構築 (Staged Warmup)'
-        : '宿場町の構築 (Staged Warmup)';
+    final subtitle = switch (realm) {
+      ShowcaseRealm.tsuma => '津間河口郷の地形構築 (Staged Warmup)',
+      ShowcaseRealm.minatoJo => '港城の構築 (Staged Warmup)',
+      ShowcaseRealm.shukubaValley => '宿場町の構築 (Staged Warmup)',
+    };
 
     return Material(
       color: Colors.transparent,

@@ -1,0 +1,154 @@
+material {
+  name: "TsumaDeltaWater",
+  shading_model: lit,
+  blending: alpha,
+  culling: back,
+  depth_write: false,
+  engine_inputs: [scene_color, scene_depth],
+  parameters: [
+    { type: vec4, name: shallow_color, hint: source_color, default: [0.09, 0.29, 0.32, 0.86] },
+    { type: vec4, name: deep_color, hint: source_color, default: [0.022, 0.105, 0.165, 0.96] },
+    { type: vec4, name: foam_color, hint: source_color, default: [0.92, 0.91, 0.87, 0.85] },
+    { type: float, name: gust_strength, default: 0.72 },
+    { type: float, name: time_sec, default: 0.0 },
+    { type: float, name: night_mix, default: 0.0 }
+  ]
+}
+
+fragment {
+  float WaterHash21(vec2 p) {
+    p = fract(p * vec2(127.1, 311.7));
+    p += dot(p, p + 34.17);
+    return fract(p.x * p.y);
+  }
+
+  float WaterVal2(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+      mix(WaterHash21(i), WaterHash21(i + vec2(1.0, 0.0)), f.x),
+      mix(WaterHash21(i + vec2(0.0, 1.0)), WaterHash21(i + vec2(1.0, 1.0)), f.x),
+      f.y
+    );
+  }
+
+  void Surface(inout MaterialInputs material) {
+    vec3 wp = GetWorldPosition();
+    vec3 viewDir = normalize(GetViewDirection());
+    float t = material_params.time_sec > 0.0001 ? material_params.time_sec : GetTime();
+    float gust = clamp(material_params.gust_strength, 0.35, 1.8);
+    float night = clamp(material_params.night_mix, 0.0, 1.0);
+
+    // Fine capillary ripples + gentle downstream river flow
+    vec2 flowA = wp.xz * 0.55 + vec2(t * 0.35, t * 0.58);
+    vec2 flowB = wp.xz * 1.35 + vec2(-t * 0.28, t * 0.86);
+    float nA = WaterVal2(flowA);
+    float nB = WaterVal2(flowB);
+
+    float ripple1 = sin(wp.x * 1.35 + wp.z * 0.68 + t * 1.50 + nA * 2.4);
+    float ripple2 = cos(wp.x * 0.82 - wp.z * 1.48 + t * 1.25 + nB * 2.1);
+
+    vec3 rippledNormal = normalize(vec3(
+      (ripple1 * 0.032 + ripple2 * 0.024 + (nA - 0.5) * 0.045) * gust,
+      1.0,
+      (ripple2 * 0.032 - ripple1 * 0.024 + (nB - 0.5) * 0.036) * gust
+    ));
+
+    bool hasSceneDepth = frag_info.scene_inputs.y > 0.5;
+    float fragDepth = GetFragmentViewDepth();
+    float unrefractedDepth = hasSceneDepth ? GetSceneDepth(vec2(0.0)) : (fragDepth + 2.5);
+    float viewCosY = clamp(abs(viewDir.y) * 1.12, 0.38, 1.0);
+    float preThickness = hasSceneDepth ? max(0.0, unrefractedDepth - fragDepth) * viewCosY : 2.5;
+
+    float refractStrength = clamp(preThickness * 0.028, 0.0, 0.010);
+    vec2 candidateOffset = rippledNormal.xz * refractStrength;
+    float candidateDepth = hasSceneDepth ? GetSceneDepth(candidateOffset) : unrefractedDepth;
+    bool foregroundBlocked = candidateDepth < fragDepth + 0.005;
+    vec2 refractUvOffset = foregroundBlocked ? vec2(0.0) : candidateOffset;
+    float validSceneDepth = foregroundBlocked ? unrefractedDepth : candidateDepth;
+
+    float rawThickness = validSceneDepth < 1.0e5 ? max(0.0, validSceneDepth - fragDepth) : 8.0;
+    float thickness = hasSceneDepth ? clamp(rawThickness * viewCosY, 0.0, 10.0) : 2.5;
+    float shoreJitter = (nA * 0.6 + nB * 0.4 - 0.5) * 0.14;
+    float organicThickness = max(0.0, thickness + shoreJitter);
+    float shoreFeather = hasSceneDepth ? smoothstep(0.0, 0.28, organicThickness) : 1.0;
+
+    // Beer-Lambert Crane jade-cerulean depth gradient
+    vec3 transmittance = exp(-vec3(0.68, 0.26, 0.18) * thickness);
+    float depthT = clamp(1.0 - exp(-thickness * 0.85), 0.0, 1.0);
+
+    vec3 shallowTint = mix(material_params.shallow_color.rgb, vec3(0.025, 0.085, 0.145), night * 0.86);
+    vec3 deepTint = mix(material_params.deep_color.rgb, vec3(0.008, 0.028, 0.068), night * 0.88);
+    vec3 waterBodyColor = mix(shallowTint, deepTint, depthT);
+
+    // Subtle delicate current sheen (fine high-frequency ripple highlights, zero thick ribbons)
+    float fineCurrent = smoothstep(0.66, 0.92, nA * 0.55 + nB * 0.45) * (0.10 - 0.05 * night) * shoreFeather;
+    vec3 currentTint = mix(vec3(0.45, 0.66, 0.70), vec3(0.18, 0.32, 0.50), night);
+
+    // Crisp fine shoreline foam collar hugging banks & Pagoda Peninsula prow
+    float lapMask = (1.0 - smoothstep(0.04, 0.42, organicThickness)) *
+        smoothstep(0.008, 0.035, organicThickness);
+    float swashRing = smoothstep(0.45, 0.78, abs(sin(organicThickness * 11.0 - t * 2.2 + nA * 2.8))) *
+        (1.0 - smoothstep(0.32, 0.95, organicThickness)) * 0.18;
+    float foamStrength = clamp((lapMask * 0.76 + swashRing) * (0.60 + 0.40 * nB), 0.0, 0.76);
+    vec3 foamCol = mix(material_params.foam_color.rgb, vec3(0.24, 0.36, 0.50), night * 0.80);
+
+    float nDotV = clamp(dot(rippledNormal, viewDir), 0.0, 1.0);
+    float fresnel = 0.04 + 0.96 * pow(1.0 - nDotV, 4.0);
+    vec3 skyReflect = mix(vec3(0.46, 0.58, 0.64), vec3(0.06, 0.12, 0.24), night);
+    vec3 reflectedRadiance = skyReflect * fresnel * mix(0.38, 0.56, night) * shoreFeather;
+
+    // Sunlit water sparkle
+    vec3 rawLD = frag_info.directional_light_direction.xyz;
+    float lenLD2 = dot(rawLD, rawLD);
+    vec3 toSun = (frag_info.has_directional_light > 0.5 && lenLD2 > 1e-6)
+        ? (-rawLD * inversesqrt(lenLD2))
+        : normalize(vec3(0.85, 0.34, -0.40));
+    vec3 halfVec = normalize(toSun + viewDir);
+    float nDotH = max(dot(rippledNormal, halfVec), 0.0);
+    float glint = pow(nDotH, 240.0) * (0.28 + 0.72 * nB) * (1.0 - foamStrength) * shoreFeather * (1.0 - night * 0.65);
+    vec3 glintCol = mix(vec3(1.0, 0.90, 0.72), vec3(0.45, 0.65, 0.92), night) * glint;
+
+    vec3 outBaseRgb;
+    vec3 outEmissive;
+    float outAlpha;
+    if (frag_info.scene_inputs.x > 0.5) {
+      vec3 sceneBedColor = GetSceneColor(refractUvOffset);
+      float bedFade = smoothstep(3.8, 0.12, thickness);
+      vec3 transmittedBed = sceneBedColor * transmittance * (1.0 - fresnel * 0.80) * (1.0 - foamStrength) * bedFade;
+      vec3 inScattered = waterBodyColor * (vec3(1.0) - transmittance);
+      inScattered = mix(inScattered, currentTint, fineCurrent);
+      outBaseRgb = mix(inScattered, foamCol, foamStrength);
+      outAlpha = clamp(mix(max(0.76, fresnel), 0.97, depthT), 0.0, 1.0);
+      outAlpha = max(outAlpha, foamStrength * 0.90);
+      outEmissive = transmittedBed * 0.72 + reflectedRadiance + glintCol;
+    } else {
+      vec3 bodyCol = mix(waterBodyColor, currentTint, fineCurrent);
+      outBaseRgb = mix(bodyCol, foamCol, foamStrength);
+      outAlpha = clamp(mix(max(0.72, fresnel), 0.97, depthT), 0.0, 1.0);
+      outAlpha = max(outAlpha, foamStrength * 0.90);
+      outEmissive = reflectedRadiance + glintCol;
+    }
+
+    float distXZ = length(wp.xz);
+    float horizonMist = smoothstep(480.0, 880.0, distXZ);
+    vec3 mistCol = mix(vec3(0.48, 0.54, 0.56), vec3(0.06, 0.10, 0.18), night);
+    outBaseRgb = mix(outBaseRgb, mistCol * 0.72, horizonMist * 0.62);
+    outEmissive = mix(outEmissive, mistCol * 0.36, horizonMist * 0.62);
+
+    float horizonAlpha = 1.0 - smoothstep(820.0, 1280.0, distXZ);
+    outAlpha *= shoreFeather * horizonAlpha;
+    outEmissive *= shoreFeather * horizonAlpha;
+
+    material.base_color = vec4(outBaseRgb, outAlpha);
+    material.emissive = outEmissive;
+    material.normal = rippledNormal;
+    material.metallic = 0.02;
+    material.roughness = mix(0.07, 0.42, foamStrength);
+    material.specular = mix(0.78, 0.22, foamStrength);
+    material.occlusion = 1.0;
+
+    PrepareMaterial(material);
+  }
+}

@@ -395,9 +395,15 @@ class ShukubaFrameHarness {
   /// mountain-skirt voids from every orbital angle.
   static List<CameraPreset> buildAudit360Presets(ShowcaseRealm realm) {
     final isMinato = realm == ShowcaseRealm.minatoJo;
-    final target = isMinato ? const Vec3(6, 9.5, -13) : const Vec3(0, 3.5, 0);
-    const radius = 72.0;
-    const orbitY = 32.0;
+    final isTsuma = realm == ShowcaseRealm.tsuma;
+    final target = switch (realm) {
+      ShowcaseRealm.minatoJo => const Vec3(6, 9.5, -13),
+      ShowcaseRealm.tsuma => const Vec3(0, 10, 28),
+      ShowcaseRealm.shukubaValley => const Vec3(0, 3.5, 0),
+    };
+    final radius = isTsuma ? 340.0 : 72.0;
+    final orbitY = isTsuma ? 145.0 : 32.0;
+    final farMeters = isTsuma ? 1200.0 : 580.0;
     const labels = <(String, String)>[
       ('n', 'North'),
       ('ne', 'Northeast'),
@@ -424,8 +430,8 @@ class ShukubaFrameHarness {
           target: target,
           timeOfDay: const TimeOfDayRig(0.28),
           verticalFovDegrees: 34,
-          nearMeters: 3,
-          farMeters: 580,
+          nearMeters: isTsuma ? 6 : 3,
+          farMeters: farMeters,
         ),
       );
     }
@@ -433,22 +439,28 @@ class ShukubaFrameHarness {
       CameraPreset(
         id: 'audit_09_high_aerial',
         label: '360° Audit — High Aerial',
-        eye: Vec3(target.x - 16, 92, target.z + 32),
+        eye: isTsuma
+            ? const Vec3(0, 290, -290)
+            : Vec3(target.x - 16, 92, target.z + 32),
         target: target,
         timeOfDay: const TimeOfDayRig(0.28),
         verticalFovDegrees: 38,
-        nearMeters: 4,
-        farMeters: 600,
+        nearMeters: isTsuma ? 8 : 4,
+        farMeters: isTsuma ? 1300 : 600,
       ),
       CameraPreset(
         id: 'audit_10_low_west',
         label: '360° Audit — Low West',
-        eye: isMinato ? const Vec3(-52, 16.5, -8) : const Vec3(-52, 15, 6),
-        target: isMinato ? const Vec3(8, 9.5, -18) : const Vec3(0, 3.5, 0),
+        eye: isTsuma
+            ? const Vec3(-232, 32, -32)
+            : (isMinato ? const Vec3(-52, 16.5, -8) : const Vec3(-52, 15, 6)),
+        target: isTsuma
+            ? const Vec3(-165, 2, 30)
+            : (isMinato ? const Vec3(8, 9.5, -18) : const Vec3(0, 3.5, 0)),
         timeOfDay: const TimeOfDayRig(0.28),
         verticalFovDegrees: 34,
         nearMeters: 2.5,
-        farMeters: 560,
+        farMeters: farMeters,
       ),
     ]);
     return presets;

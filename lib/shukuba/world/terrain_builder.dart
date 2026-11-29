@@ -18,6 +18,8 @@ import 'package:kage_no_machi/shukuba/model/shukuba_types.dart'
 import 'package:kage_no_machi/shukuba/world/edo_kit_builder.dart'
     show EdoKitBuilder;
 import 'package:kage_no_machi/shukuba/world/scene_shadow_helper.dart';
+import 'package:kage_no_machi/shukuba/world/tsuma_terrain.dart'
+    show TsumaTerrain;
 import 'package:vector_math/vector_math.dart'
     show Aabb2, Vector2, Vector3, Vector4;
 
@@ -155,6 +157,8 @@ class _RoadBuildPlan {
 
 class TerrainBuilder {
   new({this._realm = ShowcaseRealm.shukubaValley});
+
+  final TsumaTerrain tsumaTerrain = const TsumaTerrain();
 
   ShowcaseRealm _realm;
 
@@ -388,6 +392,9 @@ class TerrainBuilder {
   }
 
   double sampleRawTerrain(double x, double z) {
+    if (_realm == ShowcaseRealm.tsuma) {
+      return tsumaTerrain.sampleRawTerrain(x, z);
+    }
     if (_realm == ShowcaseRealm.minatoJo) {
       return sampleMinatoRawTerrain(x, z);
     }
@@ -4670,6 +4677,12 @@ class TerrainBuilder {
 
     return markSubtreeShadowStatic(root);
   }
+
+  Node buildTsumaTerrainRootNode(ShukubaMaterialResolver resolveMaterial) =>
+      tsumaTerrain.buildTerrainRootNode(resolveMaterial);
+
+  Node buildTsumaWaterNode(ShukubaMaterialResolver resolveMaterial) =>
+      tsumaTerrain.buildWaterNode(resolveMaterial);
 
   Node buildHorizonMountainRidgesNode(ShukubaMaterialResolver resolveMaterial) {
     final mountainMat = resolveMaterial(ShukubaSurfaceRole.ishigakiStone);

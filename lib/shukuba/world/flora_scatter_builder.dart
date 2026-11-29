@@ -26,6 +26,8 @@ import 'package:kage_no_machi/shukuba/world/edo_kit_builder.dart'
 import 'package:kage_no_machi/shukuba/world/scene_shadow_helper.dart';
 import 'package:kage_no_machi/shukuba/world/terrain_builder.dart'
     show TerrainBuilder, TerrainConfig;
+import 'package:kage_no_machi/shukuba/world/tsuma_terrain.dart'
+    show TsumaTerrain;
 import 'package:vector_math/vector_math.dart'
     show Aabb3, Matrix4, Vector2, Vector3, Vector4;
 
@@ -801,6 +803,203 @@ class FloraScatterBuilder {
     }
 
     return result;
+  }
+
+  /// Builds living wind-swaying shoreline reeds, susuki plumes, wildflowers,
+  /// and meadow swards scattered across Tsuma's bare playable river delta.
+  Node buildTsumaFloraNode({
+    required ShukubaMaterialResolver resolveMaterial,
+    required TsumaTerrain terrain,
+  }) {
+    final livingMat = resolveMaterial(ShukubaSurfaceRole.livingMeadow);
+    final reedsGeo = _buildReedTuftPrototypeGeometry();
+    final susukiGeo = _buildSusukiClumpGeometry();
+    final swardGeo = _buildMeadowSwardPrototypeGeometry(bladeCount: 12);
+    final flowerGeo = _buildWildflowerClumpGeometry(isSpiderLily: false);
+
+    final reedsBatch = InstancedMesh(
+      geometry: reedsGeo,
+      material: livingMat,
+      cullInstances: true,
+    );
+    final susukiBatch = InstancedMesh(
+      geometry: susukiGeo,
+      material: livingMat,
+      cullInstances: true,
+    );
+    final swardBatch = InstancedMesh(
+      geometry: swardGeo,
+      material: livingMat,
+      cullInstances: true,
+    );
+    final flowerBatch = InstancedMesh(
+      geometry: flowerGeo,
+      material: livingMat,
+      cullInstances: true,
+    );
+
+    final rng = math.Random(20260417);
+    final xform = Matrix4.identity();
+
+    void addTuft(
+      InstancedMesh target,
+      double x,
+      double y,
+      double z,
+      double yaw,
+      double sxz,
+      double sy,
+      Vector4 color,
+    ) {
+      final c = math.cos(yaw);
+      final s = math.sin(yaw);
+      xform.setValues(
+        c * sxz,
+        0,
+        -s * sxz,
+        0,
+        0,
+        sy,
+        0,
+        0,
+        s * sxz,
+        0,
+        c * sxz,
+        0,
+        x,
+        y,
+        z,
+        1,
+      );
+      target.addInstance(xform, color: color);
+    }
+
+    for (var i = 0; i < 4800; i++) {
+      final x = -410.0 + rng.nextDouble() * 820.0;
+      final z = -320.0 + rng.nextDouble() * 600.0;
+      final y = terrain.sampleRawTerrain(x, z);
+      if (y < 0.08 || y > 20.0) {
+        continue;
+      }
+      final gx = terrain.sampleRawTerrain(x + 2.0, z) - y;
+      final gz = terrain.sampleRawTerrain(x, z + 2.0) - y;
+      final slope = math.sqrt(gx * gx + gz * gz) / 2.0;
+      if (slope > 0.34) {
+        continue;
+      }
+
+      final wf = TsumaTerrain.sampleWaterField(x, z);
+      if (wf.signedDist < 0.6) {
+        continue;
+      }
+      final nearWater = wf.signedDist < 9.0 || y < 1.25;
+      final yaw = rng.nextDouble() * math.pi * 2;
+
+      if (nearWater && y < 2.2) {
+        final sxz = 1.65 + rng.nextDouble() * 1.45;
+        final sy = 1.55 + rng.nextDouble() * 1.35;
+        if (rng.nextDouble() < 0.68) {
+          addTuft(
+            reedsBatch,
+            x,
+            y - 0.06,
+            z,
+            yaw,
+            sxz,
+            sy,
+            Vector4(
+              0.42 + rng.nextDouble() * 0.14,
+              0.58 + rng.nextDouble() * 0.14,
+              0.30 + rng.nextDouble() * 0.10,
+              1,
+            ),
+          );
+        } else {
+          addTuft(
+            susukiBatch,
+            x,
+            y - 0.05,
+            z,
+            yaw,
+            sxz * 0.95,
+            sy * 1.10,
+            Vector4(
+              0.68 + rng.nextDouble() * 0.14,
+              0.66 + rng.nextDouble() * 0.12,
+              0.44 + rng.nextDouble() * 0.10,
+              1,
+            ),
+          );
+        }
+      } else if (y >= 1.0 && y < 14.0 && rng.nextDouble() < 0.45) {
+        final sxz = 1.85 + rng.nextDouble() * 1.55;
+        final sy = 1.35 + rng.nextDouble() * 1.15;
+        if (rng.nextDouble() < 0.80) {
+          addTuft(
+            swardBatch,
+            x,
+            y - 0.05,
+            z,
+            yaw,
+            sxz,
+            sy,
+            Vector4(
+              0.38 + rng.nextDouble() * 0.16,
+              0.56 + rng.nextDouble() * 0.15,
+              0.27 + rng.nextDouble() * 0.09,
+              1,
+            ),
+          );
+        } else {
+          addTuft(
+            flowerBatch,
+            x,
+            y - 0.04,
+            z,
+            yaw,
+            sxz * 0.85,
+            sy * 0.95,
+            Vector4(
+              0.92 + rng.nextDouble() * 0.08,
+              0.84 + rng.nextDouble() * 0.12,
+              0.70 + rng.nextDouble() * 0.14,
+              1,
+            ),
+          );
+        }
+      }
+    }
+
+    final root = Node(name: 'tsuma_flora_root');
+    if (reedsBatch.instanceCount > 0) {
+      root.add(
+        Node(name: 'tsuma_shore_reeds')
+          ..shadowCastingMode = ShadowCastingMode.off
+          ..addComponent(InstancedMeshComponent(reedsBatch)),
+      );
+    }
+    if (susukiBatch.instanceCount > 0) {
+      root.add(
+        Node(name: 'tsuma_susuki_plumes')
+          ..shadowCastingMode = ShadowCastingMode.off
+          ..addComponent(InstancedMeshComponent(susukiBatch)),
+      );
+    }
+    if (swardBatch.instanceCount > 0) {
+      root.add(
+        Node(name: 'tsuma_meadow_sward')
+          ..shadowCastingMode = ShadowCastingMode.off
+          ..addComponent(InstancedMeshComponent(swardBatch)),
+      );
+    }
+    if (flowerBatch.instanceCount > 0) {
+      root.add(
+        Node(name: 'tsuma_meadow_wildflowers')
+          ..shadowCastingMode = ShadowCastingMode.off
+          ..addComponent(InstancedMeshComponent(flowerBatch)),
+      );
+    }
+    return markSubtreeShadowStatic(root);
   }
 
   Node buildFloraScatterNode({

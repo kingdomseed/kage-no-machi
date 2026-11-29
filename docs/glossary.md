@@ -2,7 +2,22 @@
 
 This reference defines the Edo architectural, botanical, topographic, atmospheric, musical, UI, and `flutter_scene` rendering terms used across *Kage no Machi* and maps each term to plain English and its codebase location.
 
-## Edo architecture, topography, flora, and street life
+## Tsuma (Crane Clan river-delta city — active flagship)
+
+| Term | Plain-English meaning | Visual and gameplay role in *Kage no Machi* | Codebase mapping |
+| :--- | :--- | :--- | :--- |
+| *Tsuma* | Crane Clan river-delta city from `Beginner_Game_Map_Tsuma.pdf` | Primary city target replacing legacy Edo technical demos; built land-first as a recognizable river-delta and mountain canvas before placing Tripo-generated city sections | `ShowcaseRealm.tsuma` (planned), `docs/adr/0001-tsuma-tripo-first-city.md` |
+| *West Approach* & *Gate of Tsuma* | Western river bridge and main fortified city gate | First end-to-end Midjourney + Tripo calibration slice (gate, bridge, riverbank pines and rocks, 3–4 west-gate townhouses with 1 cutaway interior, and 1 animated character) | Planned Section 1 calibration slice |
+| *Poisoned Water Sake House* | Crimson multi-gable sake hall on the central island | Unmistakable deep-crimson roofed landmark contrasting with Tsuma's Crane blue-slate roofs | Central Market Island section |
+| *House of the Laughing Carp* & *Merchant House of the Exotic* | Central-island inn/teahouse and canal-front emporium | Named commercial landmarks anchoring the central island alongside the south-central docks | Central Market Island section |
+| *Kakita Dueling Academy* & *Gate of Duels* | Eastern walled academy island compound and its canal entry gate | Massive rectilinear blue-tiled dojo, courtyard, and barracks complex entered across the eastern canal | East Island section |
+| *Temple to Amaterasu* & *Shrine to the Fortunes* | Monumental circular golden-orb sun temple and northeast hillside shrine | Sacred northern landmarks anchoring the high terraced ridge above town and the rocky pine knoll above the eastern canal | North-Center Ridge & Northeast Pass sections |
+| *Town Magistrate's Estate* & *Kakita Estate* | Walled noble courtyard compounds on the northwest terrace | Administrative and Crane noble estates overlooking the western town blocks | Northwest Noble Estates section |
+| *House of the Red Lotus*, *Maneki Neko Brewery*, & *Little Khanbulak* | Western ward courtyard house, brewery, and foreign-influenced quarter | Named western-island landmarks between the Gate of Tsuma and the southwest docks | West Market Ward section |
+| *Gate of Horizons* | Northeast mountain-pass city gate | Northern road entry above the northeast river bend and docks | Northeast Pass section |
+| *Map-tile self-verification* | Side-by-side visual check against cropped PDF map tiles | Mandatory verification gate comparing rendered terrain and Tripo assets directly against the exact cropped section of `Beginner_Game_Map_Tsuma.pdf` | `docs/direction.md` and `docs/adr/0001-tsuma-tripo-first-city.md` |
+
+## Edo architecture, topography, flora, and street life (legacy demos & shared kit)
 
 | Term | Plain-English meaning | Visual and gameplay role in *Kage no Machi* | Codebase mapping |
 | :--- | :--- | :--- | :--- |

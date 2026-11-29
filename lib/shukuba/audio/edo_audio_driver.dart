@@ -35,7 +35,11 @@ class _ValleyAudioListenerFollower extends Component {
 }
 
 class EdoAudioDriver implements ShukubaAudioDriver {
-  new({this._wavBank, this.maxRecentNotes = 64});
+  new({
+    this._wavBank,
+    this.maxRecentNotes = 64,
+    bool initiallyMuted = false,
+  }) : _isMuted = initiallyMuted;
 
   static const double defaultMusicGain = 0.24;
 
@@ -43,7 +47,7 @@ class EdoAudioDriver implements ShukubaAudioDriver {
   Future<void>? _prewarmFuture;
   final int maxRecentNotes;
 
-  bool _isMuted = false;
+  bool _isMuted;
   double _masterVolume = 1;
 
   final List<PlacementNoteEvent> _recentNotes = [];

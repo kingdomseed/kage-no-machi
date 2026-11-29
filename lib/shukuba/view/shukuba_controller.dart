@@ -78,6 +78,9 @@ class ShukubaController extends ChangeNotifier {
   BootReport? get bootReport => _bootReport;
 
   Future<void> initialize([Scene? scene]) async {
+    if (look case final EdoLookDriver edoLook) {
+      edoLook.configureForRealm(activeRealm);
+    }
     if (scene != null) {
       scene.camera ??= CameraPreset.duskOverview.toPerspectiveCamera();
       await look.attach(scene);
@@ -141,6 +144,9 @@ class ShukubaController extends ChangeNotifier {
       return abortedReport();
     }
     scene.camera = camera;
+    if (look case final EdoLookDriver edoLook) {
+      edoLook.configureForRealm(activeRealm);
+    }
     await look.attach(scene);
     if (epoch != _sceneEpoch) {
       return abortedReport();
@@ -257,6 +263,9 @@ class ShukubaController extends ChangeNotifier {
     _hoverPoint = null;
     _peekAllHouses = false;
     _peekedStructureIds.clear();
+    if (look case final EdoLookDriver edoLook) {
+      edoLook.configureForRealm(nextRealm);
+    }
     await edoWorld.switchRealm(nextRealm);
     _timeOfDay = nextRealm.defaultPreset.timeOfDay;
     _refreshPreview();

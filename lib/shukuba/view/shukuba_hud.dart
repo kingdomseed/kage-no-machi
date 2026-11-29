@@ -169,12 +169,12 @@ class _WardPlaqueState extends State<_WardPlaque> {
     final viewLabels = widget.activeRealm == ShowcaseRealm.shukubaValley
         ? _shukubaViewLabels
         : [for (final p in presets) p.label];
-    final nextRealm = widget.activeRealm == ShowcaseRealm.shukubaValley
-        ? ShowcaseRealm.minatoJo
-        : ShowcaseRealm.shukubaValley;
-    final realmButtonLabel = widget.activeRealm == ShowcaseRealm.minatoJo
-        ? 'Minato-jō 港城'
-        : 'Shukuba 宿場';
+    final nextRealm = widget.activeRealm.nextRealm;
+    final realmButtonLabel = switch (widget.activeRealm) {
+      ShowcaseRealm.tsuma => 'Tsuma 津間',
+      ShowcaseRealm.minatoJo => 'Minato-jō 港城',
+      ShowcaseRealm.shukubaValley => 'Shukuba 宿場',
+    };
     return DecoratedBox(
       decoration: ShukubaHud._urushiBoxDecoration(),
       child: CustomPaint(

@@ -21,6 +21,8 @@ import 'package:kage_no_machi/shukuba/world/edo_kit_builder.dart'
     show EdoKitBuilder;
 import 'package:kage_no_machi/shukuba/world/terrain_builder.dart'
     show TerrainConfig;
+import 'package:kage_no_machi/shukuba/world/tsuma_terrain.dart'
+    show TsumaTerrain;
 import 'package:vector_math/vector_math.dart'
     show Matrix4, Vector2, Vector3, Vector4;
 
@@ -45,6 +47,83 @@ class AtmosphereBuilder {
     )..shadowCastingMode = ShadowCastingMode.off;
 
     return [southNode, northNode];
+  }
+
+  /// Soft sumi-e mountain ravine mist & river confluence haze for Tsuma.
+  List<Node> buildTsumaMistNodes(ShukubaMaterialResolver resolveMaterial) {
+    final mistMat = resolveMaterial(ShukubaSurfaceRole.riverMist);
+    final builder = GeometryBuilder();
+
+    const mistPillows = <(double, double, double, double, double, double)>[
+      // (mapU, mapV, yMeters, halfX, halfZ, peakAlpha)
+      (0.24, 0.25, 24.0, 120.0, 48.0, 0.28), // NW snowy ravine mist
+      (0.46, 0.23, 32.0, 145.0, 56.0, 0.32), // Behind Temple to Amaterasu
+      (0.66, 0.27, 26.0, 130.0, 50.0, 0.28), // Behind Shrine to the Fortunes
+      (0.84, 0.33, 22.0, 110.0, 44.0, 0.24), // East gorge mist
+      (0.36, 0.82, 2.8, 72.0, 34.0, 0.14), // Central Harbor Basin mist
+      (0.60, 0.72, 2.6, 78.0, 36.0, 0.14), // East Inner Basin mist
+    ];
+    for (final p in mistPillows) {
+      _emitSoftHazePillow(
+        builder,
+        Vector3(TsumaTerrain.mapUToX(p.$1), p.$3, TsumaTerrain.mapVToZ(p.$2)),
+        p.$4,
+        p.$5,
+        p.$6,
+      );
+    }
+
+    return [
+      Node(
+        name: 'atmosphere_tsuma_valley_mist',
+        mesh: Mesh(builder.build(), mistMat),
+      )..shadowCastingMode = ShadowCastingMode.off,
+    ];
+  }
+
+  /// Sunlit pollen & blue-hour riverfireflies across Tsuma's delta valley.
+  Node buildTsumaAirborneMotesNode({
+    required ShukubaMaterialResolver resolveMaterial,
+    required GroundHeightSampler sampleGroundY,
+  }) {
+    final moteMat = resolveMaterial(ShukubaSurfaceRole.airborneMotes);
+    final quadGeo = EdoKitBuilder.buildUnitBillboardQuad();
+    final moteInstanced = InstancedMesh(geometry: quadGeo, material: moteMat);
+    final xform = Matrix4.identity();
+    void addMote(double x, double y, double z, double size, Vector4 color) {
+      xform.setValues(size, 0, 0, 0, 0, size, 0, 0, 0, 0, size, 0, x, y, z, 1);
+      moteInstanced.addInstance(xform, color: color);
+    }
+
+    for (var i = 0; i < 220; i++) {
+      final ux = ((i + 7) * 0.7548776662466927) % 1.0;
+      final uz = ((i + 7) * 0.5698402909980532) % 1.0;
+      final x = -220.0 + ux * 440.0;
+      final z = -150.0 + uz * 280.0;
+      final gy = math.max(0.2, sampleGroundY(x, z));
+      if (gy > 24.0) continue;
+      final hSeed = (math.sin(i * 11.7 + 0.9) * 517.3).abs() % 1.0;
+      final y = gy + 1.2 + 5.8 * hSeed;
+      final size = 0.22 + 0.14 * hSeed;
+      addMote(x, y, z, size, Vector4(0.98, 0.88, 0.58, 0.22));
+    }
+
+    for (var i = 0; i < 140; i++) {
+      final ux = ((i + 41) * 0.7548776662466927) % 1.0;
+      final uz = ((i + 41) * 0.5698402909980532) % 1.0;
+      final x = -200.0 + ux * 400.0;
+      final z = -140.0 + uz * 220.0;
+      final gy = sampleGroundY(x, z);
+      if (gy > 3.2) continue;
+      final hSeed = (math.sin(i * 9.13 + 3.4) * 733.1).abs() % 1.0;
+      final y = math.max(0.4, gy) + 0.8 + 2.4 * hSeed;
+      final size = 0.26 + 0.14 * hSeed;
+      addMote(x, y, z, size, Vector4(0.94, 0.90, 0.34, 0.88));
+    }
+
+    return Node(name: 'atmosphere_tsuma_motes')
+      ..shadowCastingMode = ShadowCastingMode.off
+      ..addComponent(InstancedMeshComponent(moteInstanced));
   }
 
   List<Node> buildWardSteamAndHazeNodes({
