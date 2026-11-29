@@ -165,16 +165,42 @@ class TsumaCityPlan {
   static const String bridge008AssetPath =
       'assets/models/tsuma_008_bridge_harbor_footbridge.glb';
 
-  /// Procedural span IDs replaced by sculpted Tripo `.glb` models (Group G01).
+  /// Componentized `#009`/`#010` (`B-COV-1` Enclosed) 2K PBR GLB for the West
+  /// River twin covered bridges.
+  static const String bridge009AssetPath =
+      'assets/models/tsuma_009_bridge_twin_covered.glb';
+
+  /// Componentized `#011` (`B-COV-2` Enclosed) 2K PBR GLB for the Grand
+  /// Central covered crane-gable bridge with flared granite approach stairs.
+  static const String bridge011AssetPath =
+      'assets/models/tsuma_011_bridge_central_covered.glb';
+
+  /// Componentized `#012` (`B-COV-3` Enclosed) 2K PBR GLB for the East Gorge
+  /// wide semicircular stone-arch covered bridge.
+  static const String bridge012AssetPath =
+      'assets/models/tsuma_012_bridge_east_covered_arch.glb';
+
+  /// Componentized `#013` (`B-COV-4` Enclosed) 2K PBR GLB for the Harbor
+  /// covered waterwheel mill bridge.
+  static const String bridge013AssetPath =
+      'assets/models/tsuma_013_bridge_waterwheel.glb';
+
+  /// Procedural span IDs replaced by sculpted Tripo `.glb` models (all 13/13
+  /// Tsuma map bridges across Groups G01 & G02).
   static const Set<String> replacedSpanIds = {
     'bridge_gate_of_tsuma',
+    'bridge_twin_upper',
+    'bridge_twin_lower',
     'bridge_shrine_upper',
     'bridge_shrine_lower',
     'bridge_central_arched',
+    'bridge_central_covered',
     'bridge_little_khanbulak',
     'bridge_gate_of_horizons',
     'bridge_gate_of_duels',
+    'bridge_east_covered_arch',
     'bridge_east_basin_mid',
+    'bridge_waterwheel',
   };
 
   /// Returns world-space `.glb` placements for sculpted Tsuma structures that
@@ -272,6 +298,33 @@ class TsumaCityPlan {
           scaleX = (spanLen + 1.4) / 26.80;
           scaleY = 1;
           scaleZ = (s.widthMeters + 0.6) / 5.80;
+        case 'bridge_twin_upper':
+        case 'bridge_twin_lower':
+          assetPath = bridge009AssetPath;
+          endSeat = 4.15;
+          scaleX = (spanLen + 1.0) / 25.80;
+          scaleY = 1;
+          scaleZ = (s.widthMeters + 1.0) / 6.50;
+        case 'bridge_central_covered':
+          assetPath = bridge011AssetPath;
+          endSeat = 3.22;
+          scaleX = (spanLen - 0.2) / 25.80;
+          scaleY = 1;
+          scaleZ = (s.widthMeters + 1.0) / 6.50;
+        case 'bridge_east_covered_arch':
+          assetPath = bridge012AssetPath;
+          endSeat = 5.95;
+          scaleX = (spanLen + 1.2) / 27.00;
+          scaleY = 1;
+          scaleZ = (s.widthMeters + 0.8) / 7.00;
+        case 'bridge_waterwheel':
+          assetPath = bridge013AssetPath;
+          endSeat = 5.15;
+          scaleX = (spanLen - 3.2) / 30.50;
+          scaleY = 1;
+          scaleZ = (s.widthMeters + 0.8) / 7.80;
+          cx -= (dx / spanLen) * 5.6;
+          cz -= (dz / spanLen) * 5.6;
         default:
           continue;
       }
@@ -297,6 +350,10 @@ class TsumaCityPlan {
     (0.324, 0.848, -0.52), // Pagoda Peninsula south quay plaza (facing SE)
     (0.376, 0.802, 0.68), // North Harbor Quay by Torii pier (facing SW)
     (0.160, 0.558, 0.78), // Gate of Tsuma bridge plaza (in front of portal)
+    (0.1485, 0.768, 0.65), // Twin Covered Bridge #010 SW approach bank
+    (0.438, 0.567, -0.35), // Grand Central Covered Bridge #011 west stairs
+    (0.641, 0.653, -0.55), // East Gorge Covered Arch Bridge #012 NW approach
+    (0.456, 0.789, 1.05), // Waterwheel Mill Bridge #013 NW quay approach
   ];
 
   // ===========================================================================
@@ -2484,9 +2541,9 @@ class TsumaCityPlan {
       id: 'laughing_carp_ne_shop',
       district: 'House of the Laughing Carp',
       kind: TsumaFoundationKind.house,
-      u: 0.437,
-      v: 0.580,
-      widthMeters: 22.0,
+      u: 0.427,
+      v: 0.594,
+      widthMeters: 14.5,
       depthMeters: 8.5,
       yawRadians: -0.50,
       wallHeightMeters: 4.4,
@@ -3926,8 +3983,8 @@ class TsumaCityPlan {
       id: 'canal_east_row_1n',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.483,
-      v: 0.586,
+      u: 0.491,
+      v: 0.600,
       widthMeters: 13.5,
       depthMeters: 7.0,
       yawRadians: 0.00,

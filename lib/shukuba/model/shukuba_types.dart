@@ -2762,6 +2762,96 @@ class CameraPreset {
     farMeters: 1600,
   );
 
+  static const CameraPreset tsumaTacticalTwinCovered = CameraPreset(
+    id: 'tsuma_tactical_twin_covered',
+    label: 'Tactical Isometric — Twin Covered Bridges #009 & #010 (45 m)',
+    eye: Vec3(-218, 24.5, -142),
+    target: Vec3(-259, 3.5, -109),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalTwinCoveredNight = CameraPreset(
+    id: 'tsuma_tactical_twin_covered_night',
+    label: 'Tactical Isometric — Twin Covered Bridges Blue-Hour Night (45 m)',
+    eye: Vec3(-218, 24.5, -142),
+    target: Vec3(-259, 3.5, -109),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalCentralCovered = CameraPreset(
+    id: 'tsuma_tactical_central_covered',
+    label: 'Tactical Isometric — Grand Central Covered Bridge #011 (40 m)',
+    eye: Vec3(-5, 26.5, -32),
+    target: Vec3(-25.1, 4.2, 2),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalCentralCoveredNight = CameraPreset(
+    id: 'tsuma_tactical_central_covered_night',
+    label:
+        'Tactical Isometric — Grand Central Covered Blue-Hour Night (40 m)',
+    eye: Vec3(-5, 26.5, -32),
+    target: Vec3(-25.1, 4.2, 2),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalEastCovered = CameraPreset(
+    id: 'tsuma_tactical_east_covered',
+    label: 'Tactical Isometric — East Gorge Covered Arch Bridge #012 (41 m)',
+    eye: Vec3(98, 24.5, -88),
+    target: Vec3(120.8, 5.2, -56.1),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalEastCoveredNight = CameraPreset(
+    id: 'tsuma_tactical_east_covered_night',
+    label: 'Tactical Isometric — East Gorge Covered Blue-Hour Night (41 m)',
+    eye: Vec3(98, 24.5, -88),
+    target: Vec3(120.8, 5.2, -56.1),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalWaterwheelBridge = CameraPreset(
+    id: 'tsuma_tactical_waterwheel_bridge',
+    label: 'Tactical Isometric — Waterwheel Mill Bridge #013 (45 m)',
+    eye: Vec3(14, 21.5, -184),
+    target: Vec3(-21.5, 4.2, -156.5),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalWaterwheelBridgeNight = CameraPreset(
+    id: 'tsuma_tactical_waterwheel_bridge_night',
+    label:
+        'Tactical Isometric — Waterwheel Mill Bridge Blue-Hour Night (45 m)',
+    eye: Vec3(14, 21.5, -184),
+    target: Vec3(-21.5, 4.2, -156.5),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
   static const CameraPreset tsumaHeroMasakoCloseup = CameraPreset(
     id: 'tsuma_hero_masako_closeup',
     label: 'Hero Character Close-Up — Rokugan Warrior (4.8 m)',
@@ -2781,6 +2871,14 @@ class CameraPreset {
     tsumaTacticalWestBridgeNight,
     tsumaTacticalCanalBridge,
     tsumaTacticalEastBridge,
+    tsumaTacticalTwinCovered,
+    tsumaTacticalTwinCoveredNight,
+    tsumaTacticalCentralCovered,
+    tsumaTacticalCentralCoveredNight,
+    tsumaTacticalEastCovered,
+    tsumaTacticalEastCoveredNight,
+    tsumaTacticalWaterwheelBridge,
+    tsumaTacticalWaterwheelBridgeNight,
     tsumaHeroMasakoCloseup,
   ];
 
