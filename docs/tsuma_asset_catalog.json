@@ -2224,56 +2224,31 @@
           "u": 0.1442,
           "v": 0.4383,
           "status": "verified",
-          "archetype": "W1-ESTATE-KIT",
-          "buildRole": "kit_module",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (3.5k-4k tris) -> 2K Delit Texture + PBR + Blender AoE flush bisect & granite skirts (1 shared mat)",
-          "faceBudget": "3.5k-4.0k tris/mod",
-          "clayStatus": "verified",
-          "textureStatus": "verified",
-          "assetPath": "assets/models/tsuma_062_wall_estate_bay.glb",
-          "pierAssetPath": "assets/models/tsuma_062_wall_estate_pier.glb",
-          "triangles": 4008,
-          "bboxMeters": [
-            8.0,
-            1.85,
-            5.9
+          "archetype": "W1-TSUJIBEI-MITERED",
+          "buildRole": "procedural_mitered_wall",
+          "assetPath": "lib/shukuba/world/tsuma_wall_chain.dart",
+          "triangles": 25130,
+          "prototypeScript": "tools/asset_pipeline/prototype_st_wall_w1.py",
+          "pipeline": "Pure-Dart continuous mitered GeometryBuilder with zero-overlap dan-chigai stepped abutments and 2K seamless hand-painted albedo+normal textures; prototyped and approved in headless Blender 5.3.0",
+          "verificationRun": "shukuba_cap_g07_st5 (51/51 allPassed, 0 overlaps, 0 conflicts)",
+          "galleryUrl": "https://scratch.binaryloom.io/tsuma-g07-walls/",
+          "textures": [
+            "assets/textures/ishigaki_stone.png",
+            "assets/textures/ishigaki_stone_normal.png",
+            "assets/textures/castle_ishigaki.png",
+            "assets/textures/castle_ishigaki_normal.png",
+            "assets/textures/cedar_timber.png",
+            "assets/textures/cedar_timber_normal.png",
+            "assets/textures/shikkui_plaster.png",
+            "assets/textures/shikkui_plaster_normal.png",
+            "assets/textures/kawara_tile.png",
+            "assets/textures/kawara_tile_normal.png"
           ],
-          "pbrGlbBytes": 5537696,
-          "pierPbrGlbBytes": 5229744,
-          "components": {
-            "W1-A": {
-              "role": "W1-A Estate Tsujibei Flush-Cut Wall Bay (8.00x1.85x3.50m + -2.40m granite skirts)",
-              "hdModelId": "01a22d46-154c-71e1-bc64-d4b0c0474242",
-              "remeshModelId": "01a22d46-bc7e-75ab-8693-978e022a1ceb",
-              "texturedModelId": "01a22d4c-3058-74de-b179-9a8ab0a57cac",
-              "pbrModelId": "01a22d4e-3059-7b98-a34c-029e7cb7cf74",
-              "assetPath": "assets/models/tsuma_062_wall_estate_bay.glb",
-              "triangles": 4008,
-              "pbrGlbBytes": 5537696,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/front.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/back.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/left.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/right.png"
-              ]
-            },
-            "W1-B": {
-              "role": "W1-B Estate Tsujibei 4-Way Corner & Step Pier (2.40x2.40x3.95m + -2.40m granite skirts)",
-              "hdModelId": "01a22d45-7c0e-7975-97a6-8d92f8391b53",
-              "remeshModelId": "01a22d46-987c-7b1e-b2fe-2c9493596f8d",
-              "texturedModelId": "01a22d4c-3ad1-7539-9cfa-f8182920b140",
-              "pbrModelId": "01a22d4e-2852-79fa-9e22-56b50596f2dd",
-              "assetPath": "assets/models/tsuma_062_wall_estate_pier.glb",
-              "triangles": 3524,
-              "pbrGlbBytes": 5229744,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/front.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/back.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/left.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/right.png"
-              ]
-            }
-          }
+          "flights": 6,
+          "lengthMeters": 67.0,
+          "vertices": 53702,
+          "heightScale": 0.917,
+          "widthScale": 1.0
         },
         {
           "number": "#063",
@@ -2284,56 +2259,31 @@
           "u": 0.274,
           "v": 0.483,
           "status": "verified",
-          "archetype": "W1-ESTATE-KIT",
-          "buildRole": "kit_module",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (3.5k-4k tris) -> 2K Delit Texture + PBR + Blender AoE flush bisect & granite skirts (1 shared mat)",
-          "faceBudget": "3.5k-4.0k tris/mod",
-          "clayStatus": "verified",
-          "textureStatus": "verified",
-          "assetPath": "assets/models/tsuma_062_wall_estate_bay.glb",
-          "pierAssetPath": "assets/models/tsuma_062_wall_estate_pier.glb",
-          "triangles": 4008,
-          "bboxMeters": [
-            8.0,
-            1.85,
-            5.9
+          "archetype": "W1-TSUJIBEI-MITERED",
+          "buildRole": "procedural_mitered_wall",
+          "assetPath": "lib/shukuba/world/tsuma_wall_chain.dart",
+          "triangles": 4712,
+          "prototypeScript": "tools/asset_pipeline/prototype_st_wall_w1.py",
+          "pipeline": "Pure-Dart continuous mitered GeometryBuilder with zero-overlap dan-chigai stepped abutments and 2K seamless hand-painted albedo+normal textures; prototyped and approved in headless Blender 5.3.0",
+          "verificationRun": "shukuba_cap_g07_st5 (51/51 allPassed, 0 overlaps, 0 conflicts)",
+          "galleryUrl": "https://scratch.binaryloom.io/tsuma-g07-walls/",
+          "textures": [
+            "assets/textures/ishigaki_stone.png",
+            "assets/textures/ishigaki_stone_normal.png",
+            "assets/textures/castle_ishigaki.png",
+            "assets/textures/castle_ishigaki_normal.png",
+            "assets/textures/cedar_timber.png",
+            "assets/textures/cedar_timber_normal.png",
+            "assets/textures/shikkui_plaster.png",
+            "assets/textures/shikkui_plaster_normal.png",
+            "assets/textures/kawara_tile.png",
+            "assets/textures/kawara_tile_normal.png"
           ],
-          "pbrGlbBytes": 5537696,
-          "pierPbrGlbBytes": 5229744,
-          "components": {
-            "W1-A": {
-              "role": "W1-A Estate Tsujibei Flush-Cut Wall Bay (8.00x1.85x3.50m + -2.40m granite skirts)",
-              "hdModelId": "01a22d46-154c-71e1-bc64-d4b0c0474242",
-              "remeshModelId": "01a22d46-bc7e-75ab-8693-978e022a1ceb",
-              "texturedModelId": "01a22d4c-3058-74de-b179-9a8ab0a57cac",
-              "pbrModelId": "01a22d4e-3059-7b98-a34c-029e7cb7cf74",
-              "assetPath": "assets/models/tsuma_062_wall_estate_bay.glb",
-              "triangles": 4008,
-              "pbrGlbBytes": 5537696,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/front.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/back.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/left.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/right.png"
-              ]
-            },
-            "W1-B": {
-              "role": "W1-B Estate Tsujibei 4-Way Corner & Step Pier (2.40x2.40x3.95m + -2.40m granite skirts)",
-              "hdModelId": "01a22d45-7c0e-7975-97a6-8d92f8391b53",
-              "remeshModelId": "01a22d46-987c-7b1e-b2fe-2c9493596f8d",
-              "texturedModelId": "01a22d4c-3ad1-7539-9cfa-f8182920b140",
-              "pbrModelId": "01a22d4e-2852-79fa-9e22-56b50596f2dd",
-              "assetPath": "assets/models/tsuma_062_wall_estate_pier.glb",
-              "triangles": 3524,
-              "pbrGlbBytes": 5229744,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/front.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/back.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/left.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/right.png"
-              ]
-            }
-          }
+          "flights": 1,
+          "lengthMeters": 12.2,
+          "vertices": 10076,
+          "heightScale": 0.889,
+          "widthScale": 0.94
         },
         {
           "number": "#064",
@@ -2344,56 +2294,31 @@
           "u": 0.322,
           "v": 0.473,
           "status": "verified",
-          "archetype": "W1-ESTATE-KIT",
-          "buildRole": "kit_module",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (3.5k-4k tris) -> 2K Delit Texture + PBR + Blender AoE flush bisect & granite skirts (1 shared mat)",
-          "faceBudget": "3.5k-4.0k tris/mod",
-          "clayStatus": "verified",
-          "textureStatus": "verified",
-          "assetPath": "assets/models/tsuma_062_wall_estate_bay.glb",
-          "pierAssetPath": "assets/models/tsuma_062_wall_estate_pier.glb",
-          "triangles": 4008,
-          "bboxMeters": [
-            8.0,
-            1.85,
-            5.9
+          "archetype": "W1-TSUJIBEI-MITERED",
+          "buildRole": "procedural_mitered_wall",
+          "assetPath": "lib/shukuba/world/tsuma_wall_chain.dart",
+          "triangles": 3704,
+          "prototypeScript": "tools/asset_pipeline/prototype_st_wall_w1.py",
+          "pipeline": "Pure-Dart continuous mitered GeometryBuilder with zero-overlap dan-chigai stepped abutments and 2K seamless hand-painted albedo+normal textures; prototyped and approved in headless Blender 5.3.0",
+          "verificationRun": "shukuba_cap_g07_st5 (51/51 allPassed, 0 overlaps, 0 conflicts)",
+          "galleryUrl": "https://scratch.binaryloom.io/tsuma-g07-walls/",
+          "textures": [
+            "assets/textures/ishigaki_stone.png",
+            "assets/textures/ishigaki_stone_normal.png",
+            "assets/textures/castle_ishigaki.png",
+            "assets/textures/castle_ishigaki_normal.png",
+            "assets/textures/cedar_timber.png",
+            "assets/textures/cedar_timber_normal.png",
+            "assets/textures/shikkui_plaster.png",
+            "assets/textures/shikkui_plaster_normal.png",
+            "assets/textures/kawara_tile.png",
+            "assets/textures/kawara_tile_normal.png"
           ],
-          "pbrGlbBytes": 5537696,
-          "pierPbrGlbBytes": 5229744,
-          "components": {
-            "W1-A": {
-              "role": "W1-A Estate Tsujibei Flush-Cut Wall Bay (8.00x1.85x3.50m + -2.40m granite skirts)",
-              "hdModelId": "01a22d46-154c-71e1-bc64-d4b0c0474242",
-              "remeshModelId": "01a22d46-bc7e-75ab-8693-978e022a1ceb",
-              "texturedModelId": "01a22d4c-3058-74de-b179-9a8ab0a57cac",
-              "pbrModelId": "01a22d4e-3059-7b98-a34c-029e7cb7cf74",
-              "assetPath": "assets/models/tsuma_062_wall_estate_bay.glb",
-              "triangles": 4008,
-              "pbrGlbBytes": 5537696,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/front.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/back.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/left.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/right.png"
-              ]
-            },
-            "W1-B": {
-              "role": "W1-B Estate Tsujibei 4-Way Corner & Step Pier (2.40x2.40x3.95m + -2.40m granite skirts)",
-              "hdModelId": "01a22d45-7c0e-7975-97a6-8d92f8391b53",
-              "remeshModelId": "01a22d46-987c-7b1e-b2fe-2c9493596f8d",
-              "texturedModelId": "01a22d4c-3ad1-7539-9cfa-f8182920b140",
-              "pbrModelId": "01a22d4e-2852-79fa-9e22-56b50596f2dd",
-              "assetPath": "assets/models/tsuma_062_wall_estate_pier.glb",
-              "triangles": 3524,
-              "pbrGlbBytes": 5229744,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/front.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/back.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/left.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/right.png"
-              ]
-            }
-          }
+          "flights": 1,
+          "lengthMeters": 9.2,
+          "vertices": 7916,
+          "heightScale": 0.889,
+          "widthScale": 0.94
         },
         {
           "number": "#065",
@@ -2404,56 +2329,29 @@
           "u": 0.4212,
           "v": 0.4552,
           "status": "verified",
-          "archetype": "W2-SANCTUARY-KIT",
-          "buildRole": "kit_module",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (4k-4.5k tris) -> 2K Delit Texture + PBR + Blender AoE flush bisect & granite skirts (1 shared mat)",
-          "faceBudget": "4.0k-4.7k tris/mod",
-          "clayStatus": "verified",
-          "textureStatus": "verified",
-          "assetPath": "assets/models/tsuma_065_wall_sanctuary_bay.glb",
-          "pierAssetPath": "assets/models/tsuma_065_wall_sanctuary_pier.glb",
-          "triangles": 4661,
-          "bboxMeters": [
-            8.0,
-            2.15,
-            7.75
+          "archetype": "W2-ISHIGAKI-MITERED",
+          "buildRole": "procedural_mitered_wall",
+          "assetPath": "lib/shukuba/world/tsuma_wall_chain.dart",
+          "triangles": 61154,
+          "prototypeScript": "tools/asset_pipeline/prototype_st_wall_w2.py",
+          "pipeline": "Pure-Dart continuous mitered GeometryBuilder with zero-overlap dan-chigai stepped abutments and 2K seamless hand-painted albedo+normal textures; prototyped and approved in headless Blender 5.3.0",
+          "verificationRun": "shukuba_cap_g07_st5 (51/51 allPassed, 0 overlaps, 0 conflicts)",
+          "galleryUrl": "https://scratch.binaryloom.io/tsuma-g07-walls/",
+          "textures": [
+            "assets/textures/castle_ishigaki.png",
+            "assets/textures/castle_ishigaki_normal.png",
+            "assets/textures/cedar_timber.png",
+            "assets/textures/cedar_timber_normal.png",
+            "assets/textures/shikkui_plaster.png",
+            "assets/textures/shikkui_plaster_normal.png",
+            "assets/textures/kawara_tile.png",
+            "assets/textures/kawara_tile_normal.png"
           ],
-          "pbrGlbBytes": 6438744,
-          "pierPbrGlbBytes": 6101824,
-          "components": {
-            "W2-A": {
-              "role": "W2-A Amaterasu Ishigaki Bastion Flush-Cut Wall Bay (8.00x2.15x4.55m + -3.20m granite skirts)",
-              "hdModelId": "01a22d48-0dc4-739e-9e23-a8e52b86074a",
-              "remeshModelId": "01a22d48-c812-7c71-bcce-3daec6608fb7",
-              "texturedModelId": "01a22d4d-34c3-76f5-a8b0-37001393df3e",
-              "pbrModelId": "01a22d4e-dea0-738a-94a9-30593ce82777",
-              "assetPath": "assets/models/tsuma_065_wall_sanctuary_bay.glb",
-              "triangles": 4661,
-              "pbrGlbBytes": 6438744,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w2a_sanctuary_bastion_wall/front.png",
-                "assets/concept_art/g07_walls/components/w2a_sanctuary_bastion_wall/back.png",
-                "assets/concept_art/g07_walls/components/w2a_sanctuary_bastion_wall/left.png",
-                "assets/concept_art/g07_walls/components/w2a_sanctuary_bastion_wall/right.png"
-              ]
-            },
-            "W2-B": {
-              "role": "W2-B Amaterasu Ishigaki 4-Way Corner & Step Pier (3.00x3.00x5.10m + -3.20m granite skirts)",
-              "hdModelId": "01a22d48-1306-7dcb-8ae3-971d6d3ebfb1",
-              "remeshModelId": "01a22d48-cfb0-7da0-8e78-3bf48c314b9b",
-              "texturedModelId": "01a22d4d-47e9-7955-b141-94632488dbbd",
-              "pbrModelId": "01a22d4e-f50f-7d6d-901a-961b77544201",
-              "assetPath": "assets/models/tsuma_065_wall_sanctuary_pier.glb",
-              "triangles": 4032,
-              "pbrGlbBytes": 6101824,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w2b_sanctuary_bastion_pier/front.png",
-                "assets/concept_art/g07_walls/components/w2b_sanctuary_bastion_pier/back.png",
-                "assets/concept_art/g07_walls/components/w2b_sanctuary_bastion_pier/left.png",
-                "assets/concept_art/g07_walls/components/w2b_sanctuary_bastion_pier/right.png"
-              ]
-            }
-          }
+          "flights": 7,
+          "lengthMeters": 163.5,
+          "vertices": 129964,
+          "heightScale": 1.0,
+          "widthScale": 1.0
         },
         {
           "number": "#066",
@@ -2464,56 +2362,29 @@
           "u": 0.314,
           "v": 0.385,
           "status": "verified",
-          "archetype": "W2-SANCTUARY-KIT",
-          "buildRole": "kit_module",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (4k-4.5k tris) -> 2K Delit Texture + PBR + Blender AoE flush bisect & granite skirts (1 shared mat)",
-          "faceBudget": "4.0k-4.7k tris/mod",
-          "clayStatus": "verified",
-          "textureStatus": "verified",
-          "assetPath": "assets/models/tsuma_065_wall_sanctuary_bay.glb",
-          "pierAssetPath": "assets/models/tsuma_065_wall_sanctuary_pier.glb",
-          "triangles": 4661,
-          "bboxMeters": [
-            8.0,
-            2.15,
-            7.75
+          "archetype": "W2-ISHIGAKI-MITERED",
+          "buildRole": "procedural_mitered_wall",
+          "assetPath": "lib/shukuba/world/tsuma_wall_chain.dart",
+          "triangles": 10096,
+          "prototypeScript": "tools/asset_pipeline/prototype_st_wall_w2.py",
+          "pipeline": "Pure-Dart continuous mitered GeometryBuilder with zero-overlap dan-chigai stepped abutments and 2K seamless hand-painted albedo+normal textures; prototyped and approved in headless Blender 5.3.0",
+          "verificationRun": "shukuba_cap_g07_st5 (51/51 allPassed, 0 overlaps, 0 conflicts)",
+          "galleryUrl": "https://scratch.binaryloom.io/tsuma-g07-walls/",
+          "textures": [
+            "assets/textures/castle_ishigaki.png",
+            "assets/textures/castle_ishigaki_normal.png",
+            "assets/textures/cedar_timber.png",
+            "assets/textures/cedar_timber_normal.png",
+            "assets/textures/shikkui_plaster.png",
+            "assets/textures/shikkui_plaster_normal.png",
+            "assets/textures/kawara_tile.png",
+            "assets/textures/kawara_tile_normal.png"
           ],
-          "pbrGlbBytes": 6438744,
-          "pierPbrGlbBytes": 6101824,
-          "components": {
-            "W2-A": {
-              "role": "W2-A Amaterasu Ishigaki Bastion Flush-Cut Wall Bay (8.00x2.15x4.55m + -3.20m granite skirts)",
-              "hdModelId": "01a22d48-0dc4-739e-9e23-a8e52b86074a",
-              "remeshModelId": "01a22d48-c812-7c71-bcce-3daec6608fb7",
-              "texturedModelId": "01a22d4d-34c3-76f5-a8b0-37001393df3e",
-              "pbrModelId": "01a22d4e-dea0-738a-94a9-30593ce82777",
-              "assetPath": "assets/models/tsuma_065_wall_sanctuary_bay.glb",
-              "triangles": 4661,
-              "pbrGlbBytes": 6438744,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w2a_sanctuary_bastion_wall/front.png",
-                "assets/concept_art/g07_walls/components/w2a_sanctuary_bastion_wall/back.png",
-                "assets/concept_art/g07_walls/components/w2a_sanctuary_bastion_wall/left.png",
-                "assets/concept_art/g07_walls/components/w2a_sanctuary_bastion_wall/right.png"
-              ]
-            },
-            "W2-B": {
-              "role": "W2-B Amaterasu Ishigaki 4-Way Corner & Step Pier (3.00x3.00x5.10m + -3.20m granite skirts)",
-              "hdModelId": "01a22d48-1306-7dcb-8ae3-971d6d3ebfb1",
-              "remeshModelId": "01a22d48-cfb0-7da0-8e78-3bf48c314b9b",
-              "texturedModelId": "01a22d4d-47e9-7955-b141-94632488dbbd",
-              "pbrModelId": "01a22d4e-f50f-7d6d-901a-961b77544201",
-              "assetPath": "assets/models/tsuma_065_wall_sanctuary_pier.glb",
-              "triangles": 4032,
-              "pbrGlbBytes": 6101824,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w2b_sanctuary_bastion_pier/front.png",
-                "assets/concept_art/g07_walls/components/w2b_sanctuary_bastion_pier/back.png",
-                "assets/concept_art/g07_walls/components/w2b_sanctuary_bastion_pier/left.png",
-                "assets/concept_art/g07_walls/components/w2b_sanctuary_bastion_pier/right.png"
-              ]
-            }
-          }
+          "flights": 1,
+          "lengthMeters": 27.1,
+          "vertices": 21476,
+          "heightScale": 1.0,
+          "widthScale": 1.0
         },
         {
           "number": "#067",
@@ -2524,56 +2395,31 @@
           "u": 0.8072,
           "v": 0.6532,
           "status": "verified",
-          "archetype": "W1-ESTATE-KIT",
-          "buildRole": "kit_module",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (3.5k-4k tris) -> 2K Delit Texture + PBR + Blender AoE flush bisect & granite skirts (1 shared mat)",
-          "faceBudget": "3.5k-4.0k tris/mod",
-          "clayStatus": "verified",
-          "textureStatus": "verified",
-          "assetPath": "assets/models/tsuma_062_wall_estate_bay.glb",
-          "pierAssetPath": "assets/models/tsuma_062_wall_estate_pier.glb",
-          "triangles": 4008,
-          "bboxMeters": [
-            8.0,
-            1.85,
-            5.9
+          "archetype": "W1-TSUJIBEI-MITERED",
+          "buildRole": "procedural_mitered_wall",
+          "assetPath": "lib/shukuba/world/tsuma_wall_chain.dart",
+          "triangles": 92600,
+          "prototypeScript": "tools/asset_pipeline/prototype_st_wall_w1.py",
+          "pipeline": "Pure-Dart continuous mitered GeometryBuilder with zero-overlap dan-chigai stepped abutments and 2K seamless hand-painted albedo+normal textures; prototyped and approved in headless Blender 5.3.0",
+          "verificationRun": "shukuba_cap_g07_st5 (51/51 allPassed, 0 overlaps, 0 conflicts)",
+          "galleryUrl": "https://scratch.binaryloom.io/tsuma-g07-walls/",
+          "textures": [
+            "assets/textures/ishigaki_stone.png",
+            "assets/textures/ishigaki_stone_normal.png",
+            "assets/textures/castle_ishigaki.png",
+            "assets/textures/castle_ishigaki_normal.png",
+            "assets/textures/cedar_timber.png",
+            "assets/textures/cedar_timber_normal.png",
+            "assets/textures/shikkui_plaster.png",
+            "assets/textures/shikkui_plaster_normal.png",
+            "assets/textures/kawara_tile.png",
+            "assets/textures/kawara_tile_normal.png"
           ],
-          "pbrGlbBytes": 5537696,
-          "pierPbrGlbBytes": 5229744,
-          "components": {
-            "W1-A": {
-              "role": "W1-A Estate Tsujibei Flush-Cut Wall Bay (8.00x1.85x3.50m + -2.40m granite skirts)",
-              "hdModelId": "01a22d46-154c-71e1-bc64-d4b0c0474242",
-              "remeshModelId": "01a22d46-bc7e-75ab-8693-978e022a1ceb",
-              "texturedModelId": "01a22d4c-3058-74de-b179-9a8ab0a57cac",
-              "pbrModelId": "01a22d4e-3059-7b98-a34c-029e7cb7cf74",
-              "assetPath": "assets/models/tsuma_062_wall_estate_bay.glb",
-              "triangles": 4008,
-              "pbrGlbBytes": 5537696,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/front.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/back.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/left.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/right.png"
-              ]
-            },
-            "W1-B": {
-              "role": "W1-B Estate Tsujibei 4-Way Corner & Step Pier (2.40x2.40x3.95m + -2.40m granite skirts)",
-              "hdModelId": "01a22d45-7c0e-7975-97a6-8d92f8391b53",
-              "remeshModelId": "01a22d46-987c-7b1e-b2fe-2c9493596f8d",
-              "texturedModelId": "01a22d4c-3ad1-7539-9cfa-f8182920b140",
-              "pbrModelId": "01a22d4e-2852-79fa-9e22-56b50596f2dd",
-              "assetPath": "assets/models/tsuma_062_wall_estate_pier.glb",
-              "triangles": 3524,
-              "pbrGlbBytes": 5229744,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/front.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/back.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/left.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/right.png"
-              ]
-            }
-          }
+          "flights": 7,
+          "lengthMeters": 266.7,
+          "vertices": 198080,
+          "heightScale": 1.0,
+          "widthScale": 1.0
         },
         {
           "number": "#068",
@@ -2584,56 +2430,31 @@
           "u": 0.8507,
           "v": 0.57,
           "status": "verified",
-          "archetype": "W1-ESTATE-KIT",
-          "buildRole": "kit_module",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (3.5k-4k tris) -> 2K Delit Texture + PBR + Blender AoE flush bisect & granite skirts (1 shared mat)",
-          "faceBudget": "3.5k-4.0k tris/mod",
-          "clayStatus": "verified",
-          "textureStatus": "verified",
-          "assetPath": "assets/models/tsuma_062_wall_estate_bay.glb",
-          "pierAssetPath": "assets/models/tsuma_062_wall_estate_pier.glb",
-          "triangles": 4008,
-          "bboxMeters": [
-            8.0,
-            1.85,
-            5.9
+          "archetype": "W1-TSUJIBEI-MITERED",
+          "buildRole": "procedural_mitered_wall",
+          "assetPath": "lib/shukuba/world/tsuma_wall_chain.dart",
+          "triangles": 54814,
+          "prototypeScript": "tools/asset_pipeline/prototype_st_wall_w1.py",
+          "pipeline": "Pure-Dart continuous mitered GeometryBuilder with zero-overlap dan-chigai stepped abutments and 2K seamless hand-painted albedo+normal textures; prototyped and approved in headless Blender 5.3.0",
+          "verificationRun": "shukuba_cap_g07_st5 (51/51 allPassed, 0 overlaps, 0 conflicts)",
+          "galleryUrl": "https://scratch.binaryloom.io/tsuma-g07-walls/",
+          "textures": [
+            "assets/textures/ishigaki_stone.png",
+            "assets/textures/ishigaki_stone_normal.png",
+            "assets/textures/castle_ishigaki.png",
+            "assets/textures/castle_ishigaki_normal.png",
+            "assets/textures/cedar_timber.png",
+            "assets/textures/cedar_timber_normal.png",
+            "assets/textures/shikkui_plaster.png",
+            "assets/textures/shikkui_plaster_normal.png",
+            "assets/textures/kawara_tile.png",
+            "assets/textures/kawara_tile_normal.png"
           ],
-          "pbrGlbBytes": 5537696,
-          "pierPbrGlbBytes": 5229744,
-          "components": {
-            "W1-A": {
-              "role": "W1-A Estate Tsujibei Flush-Cut Wall Bay (8.00x1.85x3.50m + -2.40m granite skirts)",
-              "hdModelId": "01a22d46-154c-71e1-bc64-d4b0c0474242",
-              "remeshModelId": "01a22d46-bc7e-75ab-8693-978e022a1ceb",
-              "texturedModelId": "01a22d4c-3058-74de-b179-9a8ab0a57cac",
-              "pbrModelId": "01a22d4e-3059-7b98-a34c-029e7cb7cf74",
-              "assetPath": "assets/models/tsuma_062_wall_estate_bay.glb",
-              "triangles": 4008,
-              "pbrGlbBytes": 5537696,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/front.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/back.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/left.png",
-                "assets/concept_art/g07_walls/components/w1a_estate_wall_bay/right.png"
-              ]
-            },
-            "W1-B": {
-              "role": "W1-B Estate Tsujibei 4-Way Corner & Step Pier (2.40x2.40x3.95m + -2.40m granite skirts)",
-              "hdModelId": "01a22d45-7c0e-7975-97a6-8d92f8391b53",
-              "remeshModelId": "01a22d46-987c-7b1e-b2fe-2c9493596f8d",
-              "texturedModelId": "01a22d4c-3ad1-7539-9cfa-f8182920b140",
-              "pbrModelId": "01a22d4e-2852-79fa-9e22-56b50596f2dd",
-              "assetPath": "assets/models/tsuma_062_wall_estate_pier.glb",
-              "triangles": 3524,
-              "pbrGlbBytes": 5229744,
-              "conceptArt": [
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/front.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/back.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/left.png",
-                "assets/concept_art/g07_walls/components/w1b_estate_wall_pier/right.png"
-              ]
-            }
-          }
+          "flights": 6,
+          "lengthMeters": 156.3,
+          "vertices": 117230,
+          "heightScale": 1.0,
+          "widthScale": 1.0
         }
       ]
     },

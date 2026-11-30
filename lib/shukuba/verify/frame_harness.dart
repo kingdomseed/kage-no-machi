@@ -180,8 +180,9 @@ class HarnessSummary {
 }
 
 typedef ApplyPresetCallback = Camera Function(CameraPreset preset);
-typedef CaptureUiAtlasCallback =
-    Future<List<String>> Function(String uiDirPath);
+typedef CaptureUiAtlasCallback = Future<List<String>> Function(
+  String uiDirPath,
+);
 
 @immutable
 class _CaptureFilter {
@@ -710,6 +711,16 @@ class ShukubaFrameHarness {
             : await scene.probeDepthConflicts(camera: activeCamera);
         depthConflictCount = depthReport.conflicts.length;
         depthConflictSummary = depthReport.describe();
+        for (final conflict in depthReport.conflicts) {
+          final b = conflict.bounds;
+          stdout.writeln(
+            'SHUKUBA_DEPTH_BOUNDS:${preset.id}:${conflict.describe()} '
+            'ltrb=(${b.left.toStringAsFixed(4)},${b.top.toStringAsFixed(4)},'
+            '${b.right.toStringAsFixed(4)},${b.bottom.toStringAsFixed(4)}) '
+            'px=(${(b.left * 960).round()},${(b.top * 540).round()})-'
+            '(${(b.right * 960).round()},${(b.bottom * 540).round()})',
+          );
+        }
       } else {
         depthConflictCount = 0;
         depthConflictSummary =
@@ -895,8 +906,7 @@ class ShukubaFrameHarness {
       }
 
       if (captureInteriorPeek && world is EdoWorldDriver) {
-        final edoWorld = world as EdoWorldDriver
-          ..setPeekAllHouses(true);
+        final edoWorld = world as EdoWorldDriver..setPeekAllHouses(true);
         try {
           final shot = await _capturePresetFrame(
             preset: interiorPeekCloseup,

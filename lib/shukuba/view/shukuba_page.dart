@@ -276,22 +276,24 @@ class _ShukubaPageState extends State<ShukubaPage> {
 
     if (kShukubaCaptureDir.isNotEmpty && !_captureStarted) {
       _captureStarted = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted || _scene == null) {
-          return;
-        }
-        final harness = ShukubaFrameHarness(
-          scene: _scene!,
-          look: _controller.look,
-          world: _controller.world,
-          audio: _controller.audio,
-          repaintBoundaryKey: _repaintBoundaryKey,
-          applyPreset: _applyPresetForCapture,
-          captureUiAtlas: _captureUiAtlas,
-          capturePixelRatio: _capturePixelRatio,
-        );
-        unawaited(_executeCaptureSuite(harness));
-      });
+      unawaited(
+        ShukubaFrameHarness.pumpFrame().then((_) {
+          if (!mounted || _scene == null) {
+            return;
+          }
+          final harness = ShukubaFrameHarness(
+            scene: _scene!,
+            look: _controller.look,
+            world: _controller.world,
+            audio: _controller.audio,
+            repaintBoundaryKey: _repaintBoundaryKey,
+            applyPreset: _applyPresetForCapture,
+            captureUiAtlas: _captureUiAtlas,
+            capturePixelRatio: _capturePixelRatio,
+          );
+          unawaited(_executeCaptureSuite(harness));
+        }),
+      );
     }
   }
 

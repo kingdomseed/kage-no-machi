@@ -51,6 +51,8 @@ import 'package:kage_no_machi/shukuba/world/starter_ward.dart';
 import 'package:kage_no_machi/shukuba/world/terrain_builder.dart';
 import 'package:kage_no_machi/shukuba/world/tsuma_city_plan.dart';
 import 'package:kage_no_machi/shukuba/world/tsuma_terrain.dart';
+import 'package:kage_no_machi/shukuba/world/tsuma_wall_chain.dart'
+    show buildMiteredWallsNode;
 import 'package:vector_math/vector_math.dart'
     show Aabb2, Quaternion, Vector2, Vector3;
 
@@ -2467,6 +2469,15 @@ class EdoWorldDriver implements ShukubaWorldDriver {
         }
         _heroPropsNode.add(archNode);
       }
+
+      final wallsNode = await buildMiteredWallsNode(
+        runs: TsumaCityPlan.buildCompoundWallRunSpecs(),
+        sampleGroundY: sampleGroundHeight,
+      );
+      if (_isStaleAttach(capturedEpoch, capturedRealm, capturedScene)) {
+        return;
+      }
+      _heroPropsNode.add(wallsNode);
 
       for (final item in tsumaPlacements) {
         final proto = await _loadCachedGlbPrototype(item.assetPath);

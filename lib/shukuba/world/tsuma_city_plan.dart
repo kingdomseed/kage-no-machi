@@ -265,22 +265,6 @@ class TsumaCityPlan {
   static const String gateGorgeWatchAssetPath =
       'assets/models/tsuma_047_gate_gorge_watch.glb';
 
-  /// Group G07 (`W1-A`) Estate & Academy tsujibei flush-cut straight wall bay.
-  static const String wallEstateBayAssetPath =
-      'assets/models/tsuma_062_wall_estate_bay.glb';
-
-  /// Group G07 (`W1-B`) Estate & Academy tsujibei 4-way corner & step pier.
-  static const String wallEstatePierAssetPath =
-      'assets/models/tsuma_062_wall_estate_pier.glb';
-
-  /// Group G07 (`W2-A`) Temple to Amaterasu terraced ishigaki bastion bay.
-  static const String wallSanctuaryBayAssetPath =
-      'assets/models/tsuma_065_wall_sanctuary_bay.glb';
-
-  /// Group G07 (`W2-B`) Temple to Amaterasu terraced ishigaki corner pier.
-  static const String wallSanctuaryPierAssetPath =
-      'assets/models/tsuma_065_wall_sanctuary_pier.glb';
-
   /// Procedural boat IDs replaced by sculpted Group G04 river & harbor craft.
   static const Set<String> replacedBoatIds = {
     'boat_west_river_skiff',
@@ -1234,9 +1218,12 @@ class TsumaCityPlan {
       ));
     }
 
-    // -------------------------------------------------------------------------
-    // GROUP G07: COMPOUND & SANCTUARY PERIMETER WALLS (#062-#068, AoE-modular)
-    // -------------------------------------------------------------------------
+    return placements;
+  }
+
+  /// Continuous mitered Group G07 perimeter wall runs (`#062`-`#068`).
+  static List<TsumaWallRunSpec> buildCompoundWallRunSpecs() {
+    final specs = <TsumaWallRunSpec>[];
     for (final w in walls) {
       if (!replacedCompoundWallRunIds.contains(w.id)) {
         continue;
@@ -1247,41 +1234,38 @@ class TsumaCityPlan {
       ];
       final spec = switch (w.id) {
         'wall_amaterasu_south_bastion' ||
-        'wall_amaterasu_west_bastion' => (
-          kit: TsumaWallKitSpec.sanctuaryIshigaki,
-          scaleY: 1.0,
-          scaleZ: 1.0,
+        'wall_amaterasu_west_bastion' => const (
+          style: TsumaWallStyle.sanctuaryIshigaki,
+          heightScale: 1.0,
+          widthScale: 1.0,
         ),
-        'wall_magistrate_west_garden' => (
-          kit: TsumaWallKitSpec.estateTsujibei,
-          scaleY: 3.3 / 3.5,
-          scaleZ: 1.0,
+        'wall_magistrate_west_garden' => const (
+          style: TsumaWallStyle.estateTsujibei,
+          heightScale: 3.3 / 3.6,
+          widthScale: 1.0,
         ),
-        'wall_kakita_north_wall' ||
-        'wall_kakita_east_wall' => (
-          kit: TsumaWallKitSpec.estateTsujibei,
-          scaleY: 3.1 / 3.5,
-          scaleZ: 0.94,
+        'wall_kakita_north_wall' || 'wall_kakita_east_wall' => const (
+          style: TsumaWallStyle.estateTsujibei,
+          heightScale: 3.2 / 3.6,
+          widthScale: 0.94,
         ),
-        _ => (
-          kit: TsumaWallKitSpec.estateTsujibei,
-          scaleY: 1.0,
-          scaleZ: 1.0,
+        _ => const (
+          style: TsumaWallStyle.estateTsujibei,
+          heightScale: 1.0,
+          widthScale: 1.0,
         ),
       };
-      placements.addAll(
-        buildModularWallChain(
+      specs.add(
+        TsumaWallRunSpec(
           id: w.id,
           pointsXZ: pts,
-          kit: spec.kit,
-          sampleGroundY: sampleGroundY,
-          scaleY: spec.scaleY,
-          scaleZ: spec.scaleZ,
+          style: spec.style,
+          heightScale: spec.heightScale,
+          widthScale: spec.widthScale,
         ),
       );
     }
-
-    return placements;
+    return specs;
   }
 
   /// Standing placements `(u, v, yawRadians)` for Akodo Masako across key

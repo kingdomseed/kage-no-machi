@@ -26,6 +26,8 @@ Future<void> main(List<String> args) async {
         'assets/textures/kawara_tile_normal.png',
         'assets/textures/castle_ishigaki.png',
         'assets/textures/castle_ishigaki_normal.png',
+        'assets/textures/ishigaki_stone.png',
+        'assets/textures/ishigaki_stone_normal.png',
         'assets/textures/cobblestone_edo.png',
         'assets/textures/cobblestone_edo_normal.png',
         'assets/textures/kaido_earth.png',
@@ -49,6 +51,7 @@ Future<void> main(List<String> args) async {
       contents: const {
         'assets/textures/kawara_tile_normal.png': TextureContent.normal,
         'assets/textures/castle_ishigaki_normal.png': TextureContent.normal,
+        'assets/textures/ishigaki_stone_normal.png': TextureContent.normal,
         'assets/textures/cobblestone_edo_normal.png': TextureContent.normal,
         'assets/textures/kaido_earth_normal.png': TextureContent.normal,
         'assets/textures/meadow_moss_normal.png': TextureContent.normal,
@@ -60,6 +63,7 @@ Future<void> main(List<String> args) async {
       encodings: const {
         'assets/textures/kawara_tile.png': etc1s,
         'assets/textures/castle_ishigaki.png': etc1s,
+        'assets/textures/ishigaki_stone.png': etc1s,
         'assets/textures/cobblestone_edo.png': etc1s,
         'assets/textures/kaido_earth.png': etc1s,
         'assets/textures/meadow_moss.png': etc1s,

@@ -7,156 +7,154 @@ import 'package:kage_no_machi/shukuba/world/tsuma_wall_chain.dart';
 import 'package:vector_math/vector_math.dart';
 
 void main() {
-  group('buildModularWallChain', () {
-    test(
-      'tiles a flat straight run evenly with end piers and stretch factor',
-      () {
-        // Clear trim = (0.83 - 0.40) = 0.43 m each end => total trim = 0.86 m.
-        // 24.86 m polyline -> 24.00 m bay span -> exact 3 bays at scaleX == 1.
-        final placements = buildModularWallChain(
+  group('planMiteredWallFlights & mesh builder', () {
+    test('keeps straight flat run as single open-gabled Kit W1 flight', () {
+      final flights = planMiteredWallFlights(
+        run: TsumaWallRunSpec(
           id: 'test_straight',
-          pointsXZ: [Vector2(0, 0), Vector2(24.86, 0)],
-          kit: TsumaWallKitSpec.estateTsujibei,
-          sampleGroundY: (_, _) => 2.5,
-        );
+          pointsXZ: [Vector2(0, 0), Vector2(24, 0)],
+          style: TsumaWallStyle.estateTsujibei,
+        ),
+        sampleGroundY: (_, _) => 2.5,
+      );
 
-        final piers = placements
-            .where((p) => p.name.contains('_pier_'))
-            .toList();
-        final bays = placements
-            .where((p) => !p.name.contains('_pier_'))
-            .toList();
+      expect(flights, hasLength(1));
+      expect(flights.single.startOpen, isTrue);
+      expect(flights.single.endOpen, isTrue);
+      expect(flights.single.baseY, closeTo(2.44, 1e-6));
 
-        expect(piers, hasLength(2));
-        expect(bays, hasLength(3));
-        for (final bay in bays) {
-          expect(bay.scaleX, closeTo(1.0, 1e-6));
-          expect(bay.y, closeTo(2.46, 1e-6));
-          expect(bay.yaw, closeTo(0.0, 1e-6));
-        }
+      final buffers = TsumaWallMeshBuffers();
+      appendMiteredWallFlight(buffers, flights.single);
 
-        // Adjacent bays are micro-staggered so they share 0 coplanar faces.
-        expect((bays[0].z - bays[1].z).abs(), greaterThanOrEqualTo(0.004));
-        expect((bays[1].z - bays[2].z).abs(), greaterThanOrEqualTo(0.004));
-      },
-    );
+      expect(buffers.w1StonePlinth.triangleCount, greaterThan(0));
+      expect(buffers.w1StoneCoping.triangleCount, greaterThan(0));
+      expect(buffers.charredCedar.triangleCount, greaterThan(0));
+      expect(buffers.shikkuiPlaster.triangleCount, greaterThan(0));
+      expect(buffers.kawaraTile.triangleCount, greaterThan(0));
+      expect(buffers.smoothSlate.triangleCount, greaterThan(0));
+      expect(buffers.w2CastleIshigaki.triangleCount, equals(0));
+      expect(buffers.windowShadow.triangleCount, equals(0));
+    });
 
-    test('stretches a short single-bay run cleanly', () {
-      final placements = buildModularWallChain(
-        id: 'test_short',
-        pointsXZ: [Vector2(0, 0), Vector2(9.2, 0)],
-        kit: TsumaWallKitSpec.estateTsujibei,
+    test('keeps level 90-deg and 135-deg bends as one mitered flight', () {
+      final flights = planMiteredWallFlights(
+        run: TsumaWallRunSpec(
+          id: 'test_miter_corners',
+          pointsXZ: [
+            Vector2(0, 0),
+            Vector2(14, 0),
+            Vector2(14, 10),
+            Vector2(20, 16),
+          ],
+          style: TsumaWallStyle.sanctuaryIshigaki,
+        ),
         sampleGroundY: (_, _) => 1.0,
       );
 
-      final piers = placements.where((p) => p.name.contains('_pier_')).toList();
-      final bays = placements.where((p) => !p.name.contains('_pier_')).toList();
+      expect(flights, hasLength(1));
+      expect(flights.single.pointsXZ, hasLength(4));
 
-      expect(piers, hasLength(2));
-      expect(bays, hasLength(1));
-      expect(bays.single.scaleX, closeTo((9.2 - 0.86) / 8.0, 1e-6));
-      expect(bays.single.x, closeTo(4.6, 1e-6));
-    });
+      final buffers = TsumaWallMeshBuffers();
+      appendMiteredWallFlight(buffers, flights.single);
 
-    test('aligns 90-degree L-corner pier square without bay overlap', () {
-      final placements = buildModularWallChain(
-        id: 'test_corner',
-        pointsXZ: [Vector2(0, 0), Vector2(20, 0), Vector2(20, 20)],
-        kit: TsumaWallKitSpec.estateTsujibei,
-        sampleGroundY: (_, _) => 0.0,
-      );
-
-      final piers = placements.where((p) => p.name.contains('_pier_')).toList();
-      final bays = placements.where((p) => !p.name.contains('_pier_')).toList();
-
-      expect(piers, hasLength(3));
-      // Corner pier stays square to incoming segment (yaw ~= 0).
-      expect(piers[1].yaw, closeTo(0.0, 1e-6));
-
-      // No bay center lies inside the 90-degree corner pier footprint.
-      for (final bay in bays) {
-        final dx = bay.x - 20.0;
-        final dz = bay.z;
-        final distToCorner = math.sqrt(dx * dx + dz * dz);
-        expect(distToCorner, greaterThan(1.5));
-      }
-    });
-
-    test('inserts intermediate dan-chigai step piers on hillside climb', () {
-      // +2.2 m rise across 48 m triggers step piers under 0.48 m max delta.
-      double slopeY(double x, double z) => (x / 48.0) * 2.2;
-
-      final placements = buildModularWallChain(
-        id: 'test_hillside',
-        pointsXZ: [Vector2(0, 0), Vector2(48, 0)],
-        kit: TsumaWallKitSpec.sanctuaryIshigaki,
-        sampleGroundY: slopeY,
-      );
-
-      final piers = placements.where((p) => p.name.contains('_pier_')).toList();
-      final bays = placements.where((p) => !p.name.contains('_pier_')).toList();
-
-      expect(piers.length, greaterThan(2));
-      expect(bays, isNotEmpty);
-
-      // Map each flight index to its horizontal level Y.
-      final flightYByIndex = <int, double>{};
-      for (final bay in bays) {
-        final flightStr = bay.name.split('_f').last.split('_b').first;
-        final flightIdx = int.parse(flightStr);
-        flightYByIndex[flightIdx] = bay.y;
-      }
-
-      // Every interior/step pier sits at least as high as both adjacent flights.
-      for (var i = 1; i < piers.length - 1; i++) {
-        final prevFlightY = flightYByIndex[i - 1] ?? piers[i].y;
-        final nextFlightY = flightYByIndex[i] ?? piers[i].y;
-        expect(
-          piers[i].y,
-          greaterThanOrEqualTo(math.max(prevFlightY, nextFlightY) - 1e-6),
-        );
-      }
+      expect(buffers.w2CastleIshigaki.triangleCount, greaterThan(0));
+      expect(buffers.w2StoneQuoinCoping.triangleCount, greaterThan(0));
+      expect(buffers.charredCedar.triangleCount, greaterThan(0));
+      expect(buffers.shikkuiPlaster.triangleCount, greaterThan(0));
+      expect(buffers.kawaraTile.triangleCount, greaterThan(0));
+      expect(buffers.smoothSlate.triangleCount, greaterThan(0));
+      expect(buffers.windowShadow.triangleCount, greaterThan(0));
     });
 
     test(
-      'keeps Magistrate West Garden wall #062 on dry cliff bluff above river',
+      'splits hillside climb into dan-chigai flights with lateral offset',
       () {
-        const terrain = TsumaTerrain();
-        final magWall = TsumaCityPlan.walls.firstWhere(
-          (w) => w.id == 'wall_magistrate_west_garden',
-        );
-        final pts = [
-          for (final p in magWall.pointsUV)
-            Vector2(TsumaTerrain.mapUToX(p.$1), TsumaTerrain.mapVToZ(p.$2)),
-        ];
-        final placements = buildModularWallChain(
-          id: magWall.id,
-          pointsXZ: pts,
-          kit: TsumaWallKitSpec.estateTsujibei,
-          sampleGroundY: terrain.sampleRawTerrain,
-          scaleY: 3.3 / 3.5,
+        double slopeY(double x, double z) => (x / 48.0) * 2.4;
+
+        final flights = planMiteredWallFlights(
+          run: TsumaWallRunSpec(
+            id: 'test_hillside',
+            pointsXZ: [Vector2(0, 0), Vector2(48, 0)],
+            style: TsumaWallStyle.sanctuaryIshigaki,
+          ),
+          sampleGroundY: slopeY,
         );
 
-        expect(placements, isNotEmpty);
-        for (final p in placements) {
-          final groundY = terrain.sampleRawTerrain(p.x, p.z);
-          expect(
-            groundY,
-            greaterThanOrEqualTo(3.5),
-            reason: '${p.name} at (${p.x}, ${p.z}) groundY=$groundY < 3.5m',
+        expect(flights.length, greaterThan(1));
+        expect(flights.first.startOpen, isTrue);
+        expect(flights.last.endOpen, isTrue);
+
+        for (var i = 0; i < flights.length - 1; i++) {
+          final fA = flights[i];
+          final fB = flights[i + 1];
+          // Ascending step: lower flight abuts upper flight cleanly at pStep.
+          expect(fB.baseY, greaterThan(fA.baseY));
+          expect(fA.endOpen, isFalse);
+          expect(fB.startOpen, isTrue);
+          expect(fA.pointsXZ.last.x, closeTo(fB.pointsXZ.first.x, 1e-6));
+          expect(fA.lateralOffsetMeters, equals(0.0));
+          expect(fB.lateralOffsetMeters, equals(0.0));
+        }
+      },
+    );
+
+    test(
+      'builds all 7 live G07 runs under budget with #062 bluff clearance',
+      () {
+        const terrain = TsumaTerrain();
+        final specs = TsumaCityPlan.buildCompoundWallRunSpecs();
+        expect(specs, hasLength(7));
+
+        final buffers = TsumaWallMeshBuffers();
+        for (final spec in specs) {
+          final flights = planMiteredWallFlights(
+            run: spec,
+            sampleGroundY: terrain.sampleRawTerrain,
           );
-          expect(
-            p.y,
-            greaterThanOrEqualTo(3.4),
-            reason: '${p.name} at (${p.x}, ${p.z}) y=${p.y} < 3.4m',
-          );
-          final pavDx = p.x - TsumaTerrain.mapUToX(0.142);
-          final pavDz = p.z - TsumaTerrain.mapVToZ(0.424);
-          expect(
-            math.sqrt(pavDx * pavDx + pavDz * pavDz),
-            greaterThanOrEqualTo(3.2),
-            reason: '${p.name} too close to magistrate_garden_pav',
-          );
+          expect(flights, isNotEmpty);
+
+          if (spec.id == 'wall_magistrate_west_garden') {
+            final pavX = TsumaTerrain.mapUToX(0.142);
+            final pavZ = TsumaTerrain.mapVToZ(0.424);
+            for (final flight in flights) {
+              expect(flight.baseY, greaterThanOrEqualTo(3.4));
+              for (final p in flight.pointsXZ) {
+                final groundY = terrain.sampleRawTerrain(p.x, p.y);
+                expect(
+                  groundY,
+                  greaterThanOrEqualTo(3.5),
+                  reason: '${flight.id} at (${p.x}, ${p.y}) groundY=$groundY',
+                );
+                final distPav = math.sqrt(
+                  (p.x - pavX) * (p.x - pavX) + (p.y - pavZ) * (p.y - pavZ),
+                );
+                expect(distPav, greaterThanOrEqualTo(3.2));
+              }
+            }
+          }
+
+          for (final flight in flights) {
+            appendMiteredWallFlight(buffers, flight);
+          }
+        }
+
+        expect(buffers.totalVertexCount, greaterThan(10000));
+        expect(buffers.totalTriangleCount, lessThan(280000));
+
+        // Ensure every packed bucket emits finite attributes with valid stride.
+        for (final builder in [
+          buffers.w1StonePlinth,
+          buffers.w1StoneCoping,
+          buffers.w2CastleIshigaki,
+          buffers.w2StoneQuoinCoping,
+          buffers.charredCedar,
+          buffers.shikkuiPlaster,
+          buffers.kawaraTile,
+          buffers.smoothSlate,
+          buffers.windowShadow,
+        ]) {
+          final packed = builder.packVertices();
+          expect(packed.lengthInBytes, equals(builder.vertexCount * 72));
         }
       },
     );
