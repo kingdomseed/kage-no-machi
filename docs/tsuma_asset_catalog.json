@@ -678,13 +678,53 @@
           "dims": "Span 9.0 m \u00d7 3.2 m",
           "u": 0.2995,
           "v": 0.8675,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "D-PIER-1",
           "buildRole": "kit_module",
-          "tripoPath": "Path B modular 8m pier + Blender snap ends",
+          "tripoPath": "Modular 2K Delit PBR Kit (D1-A 8.0m span + D1-B 3.6m mooring/junction hub, 1 shared mat/GLB)",
           "faceBudget": "3.5k tris/mod",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_014_pier_wharf_span.glb",
+          "secondaryAssetPath": "assets/models/tsuma_014_pier_wharf_head.glb",
+          "triangles": 4996,
+          "bboxMeters": [
+            8.0,
+            3.2,
+            3.8
+          ],
+          "pbrGlbBytes": 5101028,
+          "components": {
+            "D1-A": {
+              "role": "D1-A Heavy Timber Harbor Wharf Span (8.0x3.2x3.80m)",
+              "hdModelId": "01a2297e-935d-7bac-8bac-008ba5906686",
+              "remeshModelId": "01a22980-4623-7916-b71e-8e2c723edd0a",
+              "texturedModelId": "01a2298b-89c2-700f-b48c-e88e446016bf",
+              "pbrModelId": "01a2298c-deb3-76ec-a7fa-630a48169daa",
+              "triangles": 4996,
+              "conceptArt": [
+                "assets/concept_art/g03_docks_and_quays/components/d1a_wharf_span/front.png",
+                "assets/concept_art/g03_docks_and_quays/components/d1a_wharf_span/back.png",
+                "assets/concept_art/g03_docks_and_quays/components/d1a_wharf_span/left.png",
+                "assets/concept_art/g03_docks_and_quays/components/d1a_wharf_span/right.png"
+              ]
+            },
+            "D1-B": {
+              "role": "D1-B Heavy Wharf Junction & Mooring Pier-Head (3.6x3.6x4.55m, color-matched cedar + watertight inlaid D1-A plank deck)",
+              "hdModelId": "01a2297e-d194-730e-9416-e39ab87cba26",
+              "remeshModelId": "01a22980-451f-7689-b5ad-33da6420440e",
+              "texturedModelId": "01a2298b-8eab-721b-9293-7048e54427f4",
+              "pbrModelId": "01a2298c-dd5f-7073-8d7f-082b2fb7e01e",
+              "triangles": 4726,
+              "pbrGlbBytes": 12952724,
+              "conceptArt": [
+                "assets/concept_art/g03_docks_and_quays/components/d1b_wharf_head/front.png",
+                "assets/concept_art/g03_docks_and_quays/components/d1b_wharf_head/back.png",
+                "assets/concept_art/g03_docks_and_quays/components/d1b_wharf_head/left.png",
+                "assets/concept_art/g03_docks_and_quays/components/d1b_wharf_head/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#015",
@@ -694,13 +734,22 @@
           "dims": "Span 25.1 m \u00d7 3.2 m",
           "u": 0.3205,
           "v": 0.8705,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "D-PIER-1",
           "buildRole": "kit_instance",
-          "tripoPath": "Modular D-PIER-1 run",
+          "tripoPath": "Modular 2K Delit PBR Kit (D1-A 8.0m span + D1-B 3.6m mooring/junction hub, 1 shared mat/GLB)",
           "faceBudget": "3.5k tris/mod",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_014_pier_wharf_span.glb",
+          "secondaryAssetPath": "assets/models/tsuma_014_pier_wharf_head.glb",
+          "triangles": 4996,
+          "bboxMeters": [
+            8.0,
+            3.2,
+            3.8
+          ],
+          "pbrGlbBytes": 5101028
         },
         {
           "number": "#016",
@@ -710,13 +759,37 @@
           "dims": "Span 13.2 m \u00d7 3.2 m",
           "u": 0.3785,
           "v": 0.813,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "D-PIER-2",
           "buildRole": "master",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (5.5k) -> 2K Delit PBR (1 shared mat)",
           "faceBudget": "3k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_016_pier_rustic_jetty.glb",
+          "triangles": 5500,
+          "bboxMeters": [
+            11.6,
+            3.1,
+            3.8
+          ],
+          "pbrGlbBytes": 5083208,
+          "components": {
+            "D2-A": {
+              "role": "D2-A Rustic Riverside Skiff Landing Jetty (11.6x3.1x3.80m)",
+              "hdModelId": "01a22981-6f16-7e8a-a794-fb4260ff3881",
+              "remeshModelId": "01a22983-1559-75d2-9899-0beaa405f05b",
+              "texturedModelId": "01a2298e-3b89-7db9-8da0-8d9fdd3ed3ef",
+              "pbrModelId": "01a2298f-9c19-7deb-8c33-bc6b0ba8309d",
+              "triangles": 5500,
+              "conceptArt": [
+                "assets/concept_art/g03_docks_and_quays/components/d2a_rustic_jetty/front.png",
+                "assets/concept_art/g03_docks_and_quays/components/d2a_rustic_jetty/back.png",
+                "assets/concept_art/g03_docks_and_quays/components/d2a_rustic_jetty/left.png",
+                "assets/concept_art/g03_docks_and_quays/components/d2a_rustic_jetty/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#017",
@@ -726,13 +799,22 @@
           "dims": "Span 20.8 m \u00d7 3.2 m",
           "u": 0.4345,
           "v": 0.8285,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "D-PIER-1",
           "buildRole": "kit_instance",
-          "tripoPath": "Modular D-PIER-1 run",
+          "tripoPath": "Modular 2K Delit PBR Kit (D1-A 8.0m span + D1-B 3.6m mooring/junction hub, 1 shared mat/GLB)",
           "faceBudget": "3.5k tris/mod",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_014_pier_wharf_span.glb",
+          "secondaryAssetPath": "assets/models/tsuma_014_pier_wharf_head.glb",
+          "triangles": 4996,
+          "bboxMeters": [
+            8.0,
+            3.2,
+            3.8
+          ],
+          "pbrGlbBytes": 5101028
         },
         {
           "number": "#018",
@@ -742,13 +824,22 @@
           "dims": "Span 9.4 m \u00d7 3.2 m",
           "u": 0.4255,
           "v": 0.8425,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "D-PIER-1",
           "buildRole": "kit_instance",
-          "tripoPath": "Modular D-PIER-1 run",
+          "tripoPath": "Modular 2K Delit PBR Kit (D1-A 8.0m span + D1-B 3.6m mooring/junction hub, 1 shared mat/GLB)",
           "faceBudget": "3.5k tris/mod",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_014_pier_wharf_span.glb",
+          "secondaryAssetPath": "assets/models/tsuma_014_pier_wharf_head.glb",
+          "triangles": 4996,
+          "bboxMeters": [
+            8.0,
+            3.2,
+            3.8
+          ],
+          "pbrGlbBytes": 5101028
         },
         {
           "number": "#019",
@@ -758,13 +849,22 @@
           "dims": "Span 13.3 m \u00d7 3.2 m",
           "u": 0.412,
           "v": 0.883,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "D-PIER-1",
           "buildRole": "kit_instance",
-          "tripoPath": "Modular D-PIER-1 run",
+          "tripoPath": "Modular 2K Delit PBR Kit (D1-A 8.0m span + D1-B 3.6m mooring/junction hub, 1 shared mat/GLB)",
           "faceBudget": "3.5k tris/mod",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_014_pier_wharf_span.glb",
+          "secondaryAssetPath": "assets/models/tsuma_014_pier_wharf_head.glb",
+          "triangles": 4996,
+          "bboxMeters": [
+            8.0,
+            3.2,
+            3.8
+          ],
+          "pbrGlbBytes": 5101028
         },
         {
           "number": "#020",
@@ -774,29 +874,46 @@
           "dims": "Span 25.2 m \u00d7 3.2 m",
           "u": 0.53,
           "v": 0.765,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "D-PIER-1",
           "buildRole": "kit_instance",
-          "tripoPath": "Modular D-PIER-1 run",
+          "tripoPath": "Modular 2K Delit PBR Kit (D1-A 8.0m span + D1-B 3.6m mooring/junction hub, 1 shared mat/GLB)",
           "faceBudget": "3.5k tris/mod",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_014_pier_wharf_span.glb",
+          "secondaryAssetPath": "assets/models/tsuma_014_pier_wharf_head.glb",
+          "triangles": 4996,
+          "bboxMeters": [
+            8.0,
+            3.2,
+            3.8
+          ],
+          "pbrGlbBytes": 5101028
         },
         {
           "number": "#021",
           "id": "pier_sw_outer_dock",
           "name": "Pier Sw Outer Dock",
           "district": "SW Outer Bank",
-          "dims": "Span 10.2 m \u00d7 2.8 m",
-          "u": 0.173,
-          "v": 0.7865,
-          "status": "not_started",
+          "dims": "Span 10.3 m \u00d7 2.8 m",
+          "u": 0.1794,
+          "v": 0.7753,
+          "status": "verified",
           "archetype": "D-PIER-2",
           "buildRole": "instance_of_#016",
-          "tripoPath": "Reuse D-PIER-2",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (5.5k) -> 2K Delit PBR (1 shared mat)",
           "faceBudget": "3k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_016_pier_rustic_jetty.glb",
+          "triangles": 5500,
+          "bboxMeters": [
+            11.6,
+            3.1,
+            3.8
+          ],
+          "pbrGlbBytes": 5083208
         },
         {
           "number": "#022",
@@ -806,13 +923,69 @@
           "dims": "Run 82.0 m \u00b7 1.0 m H \u00b7 Stone Quay",
           "u": 0.306,
           "v": 0.8585,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "D-QUAY-1",
           "buildRole": "kit_module",
-          "tripoPath": "Path B modular 8m stone quay + Blender snap ends",
+          "tripoPath": "Modular 2K Delit PBR Kit (D3-A 8.0m seawall + D3-B corner bastion + D3-C kawa-kaidan steps, 1 shared mat/GLB)",
           "faceBudget": "3k tris/mod",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_022_quay_wall_segment.glb",
+          "secondaryAssetPaths": [
+            "assets/models/tsuma_022_quay_corner_bastion.glb",
+            "assets/models/tsuma_022_quay_water_steps.glb"
+          ],
+          "triangles": 4500,
+          "bboxMeters": [
+            8.0,
+            2.0,
+            3.2
+          ],
+          "pbrGlbBytes": 6222488,
+          "components": {
+            "D3-A": {
+              "role": "D3-A Coursed Edo Stone Quay Wall Segment with Cedar Fenders (8.0x2.0x3.20m)",
+              "hdModelId": "01a22981-8aac-77e0-9c1e-9350bc714f7e",
+              "remeshModelId": "01a22983-1e33-747d-bc0b-f1be87efa09a",
+              "texturedModelId": "01a2298e-387b-7f1a-9ce8-c6382419e5fc",
+              "pbrModelId": "01a2298f-b570-76b2-95e1-0190a79c9167",
+              "triangles": 4500,
+              "conceptArt": [
+                "assets/concept_art/g03_docks_and_quays/components/d3a_quay_wall/front.png",
+                "assets/concept_art/g03_docks_and_quays/components/d3a_quay_wall/back.png",
+                "assets/concept_art/g03_docks_and_quays/components/d3a_quay_wall/left.png",
+                "assets/concept_art/g03_docks_and_quays/components/d3a_quay_wall/right.png"
+              ]
+            },
+            "D3-B": {
+              "role": "D3-B Interlocked Sangi-Zumi Granite Corner Bastion Pier (2.6x2.6x3.45m)",
+              "hdModelId": "01a22985-37e5-77a9-ba5d-f6449b90ace3",
+              "remeshModelId": "01a22987-18c2-7334-b72b-271159193fd5",
+              "texturedModelId": "01a22991-1347-72ff-b43f-65c7c1026bee",
+              "pbrModelId": "01a22992-601a-79ee-80b5-83d762df519d",
+              "triangles": 3500,
+              "conceptArt": [
+                "assets/concept_art/g03_docks_and_quays/components/d3b_quay_bastion/front.png",
+                "assets/concept_art/g03_docks_and_quays/components/d3b_quay_bastion/back.png",
+                "assets/concept_art/g03_docks_and_quays/components/d3b_quay_bastion/left.png",
+                "assets/concept_art/g03_docks_and_quays/components/d3b_quay_bastion/right.png"
+              ]
+            },
+            "D3-C": {
+              "role": "D3-C Recessed 6-Step Granite Kawa-Kaidan Quay Water-Steps (8.0x2.4x3.75m)",
+              "hdModelId": "01a22984-95c7-7252-ac21-b66cfff5940c",
+              "remeshModelId": "01a22986-156c-7946-8247-219b72dd49eb",
+              "texturedModelId": "01a22991-0742-7714-915f-d996152e30c5",
+              "pbrModelId": "01a22992-66c8-7097-b2eb-1cbcd94857b9",
+              "triangles": 5500,
+              "conceptArt": [
+                "assets/concept_art/g03_docks_and_quays/components/d3c_quay_water_steps/front.png",
+                "assets/concept_art/g03_docks_and_quays/components/d3c_quay_water_steps/back.png",
+                "assets/concept_art/g03_docks_and_quays/components/d3c_quay_water_steps/left.png",
+                "assets/concept_art/g03_docks_and_quays/components/d3c_quay_water_steps/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#023",
@@ -822,13 +995,25 @@
           "dims": "Run 91.9 m \u00b7 1.0 m H \u00b7 Stone Quay",
           "u": 0.3895,
           "v": 0.8115,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "D-QUAY-1",
           "buildRole": "kit_instance",
-          "tripoPath": "Modular D-QUAY-1 run",
+          "tripoPath": "Modular 2K Delit PBR Kit (D3-A 8.0m seawall + D3-B corner bastion + D3-C kawa-kaidan steps, 1 shared mat/GLB)",
           "faceBudget": "3k tris/mod",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_022_quay_wall_segment.glb",
+          "secondaryAssetPaths": [
+            "assets/models/tsuma_022_quay_corner_bastion.glb",
+            "assets/models/tsuma_022_quay_water_steps.glb"
+          ],
+          "triangles": 4500,
+          "bboxMeters": [
+            8.0,
+            2.0,
+            3.2
+          ],
+          "pbrGlbBytes": 6222488
         },
         {
           "number": "#024",
@@ -838,13 +1023,25 @@
           "dims": "Run 64.2 m \u00b7 1.0 m H \u00b7 Stone Quay",
           "u": 0.544,
           "v": 0.7433,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "D-QUAY-1",
           "buildRole": "kit_instance",
-          "tripoPath": "Modular D-QUAY-1 run",
+          "tripoPath": "Modular 2K Delit PBR Kit (D3-A 8.0m seawall + D3-B corner bastion + D3-C kawa-kaidan steps, 1 shared mat/GLB)",
           "faceBudget": "3k tris/mod",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_022_quay_wall_segment.glb",
+          "secondaryAssetPaths": [
+            "assets/models/tsuma_022_quay_corner_bastion.glb",
+            "assets/models/tsuma_022_quay_water_steps.glb"
+          ],
+          "triangles": 4500,
+          "bboxMeters": [
+            8.0,
+            2.0,
+            3.2
+          ],
+          "pbrGlbBytes": 6222488
         }
       ]
     },
