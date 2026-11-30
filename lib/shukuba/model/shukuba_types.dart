@@ -2962,6 +2962,105 @@ class CameraPreset {
     farMeters: 1600,
   );
 
+  static const CameraPreset tsumaTacticalGateOfTsuma = CameraPreset(
+    id: 'tsuma_tactical_gate_of_tsuma',
+    label: 'Tactical Isometric — Gate of Tsuma & West Lane Gate (52 m)',
+    eye: Vec3(-284, 24, -14),
+    target: Vec3(-250, 3.5, 24),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalGateOfTsumaNight = CameraPreset(
+    id: 'tsuma_tactical_gate_of_tsuma_night',
+    label: 'Tactical Isometric — Gate of Tsuma Blue-Hour Night (52 m)',
+    eye: Vec3(-284, 24, -14),
+    target: Vec3(-250, 3.5, 24),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalMagistrateTorii = CameraPreset(
+    id: 'tsuma_tactical_magistrate_torii',
+    label: 'Tactical Isometric — Magistrate Estate Nagayamon Gate #040 (50 m)',
+    eye: Vec3(-210, 25, 38),
+    target: Vec3(-221, 4.5, 84),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalAmaterasuTorii = CameraPreset(
+    id: 'tsuma_tactical_amaterasu_torii',
+    label: 'Tactical Isometric — Amaterasu Torii Colonnade #032-#035 (51 m)',
+    eye: Vec3(-156, 26, 62),
+    target: Vec3(-129, 8.5, 102),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalRedLotusKakita = CameraPreset(
+    id: 'tsuma_tactical_red_lotus_kakita',
+    label: 'Tactical Isometric — Red Lotus Teahouse Nagayamon #042 (44 m)',
+    eye: Vec3(-172, 21, -29),
+    target: Vec3(-179, 3.5, 8.6),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalEastGorgeGates = CameraPreset(
+    id: 'tsuma_tactical_east_gorge_gates',
+    label: 'Tactical Isometric — Gate of Duels & East Bridge #048 (51 m)',
+    eye: Vec3(148, 25, -36),
+    target: Vec3(122, 4.5, 4),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalEastGorgeGatesNight = CameraPreset(
+    id: 'tsuma_tactical_east_gorge_gates_night',
+    label: 'Tactical Isometric — Gate of Duels Blue-Hour Night (51 m)',
+    eye: Vec3(148, 25, -36),
+    target: Vec3(122, 4.5, 4),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalGateOfHorizons = CameraPreset(
+    id: 'tsuma_tactical_gate_of_horizons',
+    label: 'Tactical Isometric — Gate of Horizons & Upper Gorge #047 (42 m)',
+    eye: Vec3(168, 25, 58),
+    target: Vec3(138, 5.5, 79.5),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalAcademyWestGate = CameraPreset(
+    id: 'tsuma_tactical_academy_west_gate',
+    label: 'Tactical Isometric — Kakita Academy West Yakuimon #043 (46 m)',
+    eye: Vec3(154, 22, -44),
+    target: Vec3(173, 3.8, -5),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
   static const CameraPreset tsumaHeroMasakoCloseup = CameraPreset(
     id: 'tsuma_hero_masako_closeup',
     label: 'Hero Character Close-Up — Rokugan Warrior (4.8 m)',
@@ -2999,6 +3098,15 @@ class CameraPreset {
     tsumaTacticalSouthBargeNight,
     tsumaTacticalEstuaryBoats,
     tsumaTacticalWestRiverSkiff,
+    tsumaTacticalGateOfTsuma,
+    tsumaTacticalGateOfTsumaNight,
+    tsumaTacticalMagistrateTorii,
+    tsumaTacticalAmaterasuTorii,
+    tsumaTacticalRedLotusKakita,
+    tsumaTacticalEastGorgeGates,
+    tsumaTacticalEastGorgeGatesNight,
+    tsumaTacticalGateOfHorizons,
+    tsumaTacticalAcademyWestGate,
     tsumaHeroMasakoCloseup,
   ];
 

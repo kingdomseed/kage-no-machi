@@ -1338,13 +1338,36 @@
           "dims": "6.4 m \u00d7 1.4 m \u00d7 6.2 m H \u00b7 torii",
           "u": 0.312,
           "v": 0.44,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
+          "status": "verified",
+          "archetype": "G1-A",
           "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (5k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "5.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_032_torii_amaterasu.glb",
+          "triangles": 5016,
+          "bboxMeters": [
+            6.4,
+            1.35,
+            7.4
+          ],
+          "pbrGlbBytes": 5512336,
+          "components": {
+            "G1-A": {
+              "role": "G1-A Crane Stone-Pillar Shimenawa Torii (6.40x1.35x6.20m + -1.20m pier skirts)",
+              "hdModelId": "01a22c98-3a49-789a-9192-55dc7d78d3ca",
+              "remeshModelId": "01a22c99-8836-7c3c-9956-4f3f7da3cbe8",
+              "texturedModelId": "01a22ca5-2eb7-7cd2-8829-6475ea3d3d82",
+              "pbrModelId": "01a22ca6-08d1-70e7-aa9b-9114613e1392",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/front.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/back.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/left.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#033",
@@ -1354,13 +1377,36 @@
           "dims": "6.4 m \u00d7 1.4 m \u00d7 6.2 m H \u00b7 torii",
           "u": 0.324,
           "v": 0.43,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G1-A",
+          "buildRole": "instance",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (5k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "5.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_032_torii_amaterasu.glb",
+          "triangles": 5016,
+          "bboxMeters": [
+            6.4,
+            1.35,
+            7.4
+          ],
+          "pbrGlbBytes": 5512336,
+          "components": {
+            "G1-A": {
+              "role": "G1-A Crane Stone-Pillar Shimenawa Torii (6.40x1.35x6.20m + -1.20m pier skirts)",
+              "hdModelId": "01a22c98-3a49-789a-9192-55dc7d78d3ca",
+              "remeshModelId": "01a22c99-8836-7c3c-9956-4f3f7da3cbe8",
+              "texturedModelId": "01a22ca5-2eb7-7cd2-8829-6475ea3d3d82",
+              "pbrModelId": "01a22ca6-08d1-70e7-aa9b-9114613e1392",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/front.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/back.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/left.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#034",
@@ -1370,13 +1416,36 @@
           "dims": "6.4 m \u00d7 1.4 m \u00d7 6.2 m H \u00b7 torii",
           "u": 0.336,
           "v": 0.42,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G1-A",
+          "buildRole": "instance",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (5k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "5.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_032_torii_amaterasu.glb",
+          "triangles": 5016,
+          "bboxMeters": [
+            6.4,
+            1.35,
+            7.4
+          ],
+          "pbrGlbBytes": 5512336,
+          "components": {
+            "G1-A": {
+              "role": "G1-A Crane Stone-Pillar Shimenawa Torii (6.40x1.35x6.20m + -1.20m pier skirts)",
+              "hdModelId": "01a22c98-3a49-789a-9192-55dc7d78d3ca",
+              "remeshModelId": "01a22c99-8836-7c3c-9956-4f3f7da3cbe8",
+              "texturedModelId": "01a22ca5-2eb7-7cd2-8829-6475ea3d3d82",
+              "pbrModelId": "01a22ca6-08d1-70e7-aa9b-9114613e1392",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/front.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/back.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/left.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#035",
@@ -1386,13 +1455,36 @@
           "dims": "6.4 m \u00d7 1.4 m \u00d7 6.2 m H \u00b7 torii",
           "u": 0.348,
           "v": 0.41,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G1-A",
+          "buildRole": "instance",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (5k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "5.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_032_torii_amaterasu.glb",
+          "triangles": 5016,
+          "bboxMeters": [
+            6.4,
+            1.35,
+            7.4
+          ],
+          "pbrGlbBytes": 5512336,
+          "components": {
+            "G1-A": {
+              "role": "G1-A Crane Stone-Pillar Shimenawa Torii (6.40x1.35x6.20m + -1.20m pier skirts)",
+              "hdModelId": "01a22c98-3a49-789a-9192-55dc7d78d3ca",
+              "remeshModelId": "01a22c99-8836-7c3c-9956-4f3f7da3cbe8",
+              "texturedModelId": "01a22ca5-2eb7-7cd2-8829-6475ea3d3d82",
+              "pbrModelId": "01a22ca6-08d1-70e7-aa9b-9114613e1392",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/front.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/back.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/left.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#036",
@@ -1402,13 +1494,36 @@
           "dims": "6.0 m \u00d7 1.4 m \u00d7 5.8 m H \u00b7 torii",
           "u": 0.436,
           "v": 0.416,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G1-A",
+          "buildRole": "instance",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (5k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "5.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_032_torii_amaterasu.glb",
+          "triangles": 5016,
+          "bboxMeters": [
+            6.4,
+            1.35,
+            7.4
+          ],
+          "pbrGlbBytes": 5512336,
+          "components": {
+            "G1-A": {
+              "role": "G1-A Crane Stone-Pillar Shimenawa Torii (6.40x1.35x6.20m + -1.20m pier skirts)",
+              "hdModelId": "01a22c98-3a49-789a-9192-55dc7d78d3ca",
+              "remeshModelId": "01a22c99-8836-7c3c-9956-4f3f7da3cbe8",
+              "texturedModelId": "01a22ca5-2eb7-7cd2-8829-6475ea3d3d82",
+              "pbrModelId": "01a22ca6-08d1-70e7-aa9b-9114613e1392",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/front.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/back.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/left.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#037",
@@ -1418,13 +1533,36 @@
           "dims": "5.8 m \u00d7 1.3 m \u00d7 5.6 m H \u00b7 torii",
           "u": 0.544,
           "v": 0.468,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G1-B",
+          "buildRole": "variant",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (5k tris) -> 2K Delit PBR + Zero-Credit Blender Variant",
+          "faceBudget": "5.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_038_torii_vermilion.glb",
+          "triangles": 5016,
+          "bboxMeters": [
+            5.8,
+            1.25,
+            6.8
+          ],
+          "pbrGlbBytes": 8800760,
+          "components": {
+            "G1-B": {
+              "role": "G1-B Vermilion Cinnabar Torii Variant (0-credit Blender material variant of G1-A, 5.80x1.25x5.60m)",
+              "hdModelId": "01a22c98-3a49-789a-9192-55dc7d78d3ca",
+              "remeshModelId": "01a22c99-8836-7c3c-9956-4f3f7da3cbe8",
+              "texturedModelId": "01a22ca5-2eb7-7cd2-8829-6475ea3d3d82",
+              "pbrModelId": "01a22ca6-08d1-70e7-aa9b-9114613e1392",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/front.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/back.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/left.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#038",
@@ -1434,13 +1572,36 @@
           "dims": "5.2 m \u00d7 1.2 m \u00d7 5.2 m H \u00b7 torii",
           "u": 0.371,
           "v": 0.805,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G1-B",
+          "buildRole": "instance",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (5k tris) -> 2K Delit PBR + Zero-Credit Blender Variant",
+          "faceBudget": "5.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_038_torii_vermilion.glb",
+          "triangles": 5016,
+          "bboxMeters": [
+            5.8,
+            1.25,
+            6.8
+          ],
+          "pbrGlbBytes": 8800760,
+          "components": {
+            "G1-B": {
+              "role": "G1-B Vermilion Cinnabar Torii Variant (0-credit Blender material variant of G1-A, 5.80x1.25x5.60m)",
+              "hdModelId": "01a22c98-3a49-789a-9192-55dc7d78d3ca",
+              "remeshModelId": "01a22c99-8836-7c3c-9956-4f3f7da3cbe8",
+              "texturedModelId": "01a22ca5-2eb7-7cd2-8829-6475ea3d3d82",
+              "pbrModelId": "01a22ca6-08d1-70e7-aa9b-9114613e1392",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/front.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/back.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/left.png",
+                "assets/concept_art/g05_gates/components/g1_torii_amaterasu/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#039",
@@ -1450,13 +1611,36 @@
           "dims": "5.8 m \u00d7 2.6 m \u00d7 4.8 m H \u00b7 estateGate",
           "u": 0.174,
           "v": 0.527,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
+          "status": "verified",
+          "archetype": "G6",
           "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (6k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "6.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_039_gate_kabukimon_lane.glb",
+          "triangles": 6016,
+          "bboxMeters": [
+            5.8,
+            2.6,
+            6.2
+          ],
+          "pbrGlbBytes": 6035452,
+          "components": {
+            "G6": {
+              "role": "G6 Open-Timber Lane Kabukimon Gate (5.80x2.60x5.00m + -1.20m pier skirts)",
+              "hdModelId": "01a22ca0-3b7d-7825-a85a-00f152a1228b",
+              "remeshModelId": "01a22ca2-69a1-724e-b383-132485feae7e",
+              "texturedModelId": "01a22ca9-3949-7456-9f20-a77f99453225",
+              "pbrModelId": "01a22caa-2ba9-76b6-9758-4d1788a3687d",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g6_kabukimon_lane_gate/front.png",
+                "assets/concept_art/g05_gates/components/g6_kabukimon_lane_gate/back.png",
+                "assets/concept_art/g05_gates/components/g6_kabukimon_lane_gate/left.png",
+                "assets/concept_art/g05_gates/components/g6_kabukimon_lane_gate/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#040",
@@ -1466,13 +1650,36 @@
           "dims": "16.5 m \u00d7 7.6 m \u00d7 7.4 m H \u00b7 estateGate",
           "u": 0.209,
           "v": 0.452,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
+          "status": "verified",
+          "archetype": "G4-A",
           "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (12k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "12.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_040_gate_estate_nagayamon.glb",
+          "triangles": 12016,
+          "bboxMeters": [
+            16.5,
+            7.6,
+            8.6
+          ],
+          "pbrGlbBytes": 6954376,
+          "components": {
+            "G4-A": {
+              "role": "G4-A Noble Estate Nagayamon Long-Gatehouse (16.50x7.60x7.40m + -1.20m pier skirts)",
+              "hdModelId": "01a22c9a-c950-7551-9c87-8b54bc66271d",
+              "remeshModelId": "01a22ca1-1f8d-7e6b-ac0a-59b953cb39cc",
+              "texturedModelId": "01a22ca7-0cb9-7de2-85d3-f52af18c30ef",
+              "pbrModelId": "01a22ca7-f647-7b50-922f-579df94f7227",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/front.png",
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/back.png",
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/left.png",
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#041",
@@ -1482,13 +1689,36 @@
           "dims": "13.8 m \u00d7 8.4 m \u00d7 7.4 m H \u00b7 estateGate",
           "u": 0.343,
           "v": 0.535,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G4-A",
+          "buildRole": "instance",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (12k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "12.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_040_gate_estate_nagayamon.glb",
+          "triangles": 12016,
+          "bboxMeters": [
+            16.5,
+            7.6,
+            8.6
+          ],
+          "pbrGlbBytes": 6954376,
+          "components": {
+            "G4-A": {
+              "role": "G4-A Noble Estate Nagayamon Long-Gatehouse (16.50x7.60x7.40m + -1.20m pier skirts)",
+              "hdModelId": "01a22c9a-c950-7551-9c87-8b54bc66271d",
+              "remeshModelId": "01a22ca1-1f8d-7e6b-ac0a-59b953cb39cc",
+              "texturedModelId": "01a22ca7-0cb9-7de2-85d3-f52af18c30ef",
+              "pbrModelId": "01a22ca7-f647-7b50-922f-579df94f7227",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/front.png",
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/back.png",
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/left.png",
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#042",
@@ -1498,13 +1728,36 @@
           "dims": "17.0 m \u00d7 6.0 m \u00d7 6.2 m H \u00b7 estateGate",
           "u": 0.264,
           "v": 0.567,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G4-B",
+          "buildRole": "variant",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (12k tris) -> 2K Delit PBR + Zero-Credit Blender Variant",
+          "faceBudget": "12.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_042_gate_red_lotus.glb",
+          "triangles": 12016,
+          "bboxMeters": [
+            17.0,
+            6.6,
+            8.0
+          ],
+          "pbrGlbBytes": 11079436,
+          "components": {
+            "G4-B": {
+              "role": "G4-B Red Lotus Plum-Roof & Burgundy-Timber Nagayamon (0-credit Blender variant of G4-A, 17.00x6.60x6.80m)",
+              "hdModelId": "01a22c9a-c950-7551-9c87-8b54bc66271d",
+              "remeshModelId": "01a22ca1-1f8d-7e6b-ac0a-59b953cb39cc",
+              "texturedModelId": "01a22ca7-0cb9-7de2-85d3-f52af18c30ef",
+              "pbrModelId": "01a22ca7-f647-7b50-922f-579df94f7227",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/front.png",
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/back.png",
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/left.png",
+                "assets/concept_art/g05_gates/components/g4_estate_nagayamon/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#043",
@@ -1514,13 +1767,36 @@
           "dims": "9.5 m \u00d7 4.4 m \u00d7 6.8 m H \u00b7 estateGate",
           "u": 0.726,
           "v": 0.588,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
+          "status": "verified",
+          "archetype": "G5",
           "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (8.5k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "8.5k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_043_gate_compound_yakuimon.glb",
+          "triangles": 8546,
+          "bboxMeters": [
+            9.5,
+            5.4,
+            8.0
+          ],
+          "pbrGlbBytes": 6511884,
+          "components": {
+            "G5": {
+              "role": "G5 Walled-Compound Yakuimon Courtyard Gate (9.50x5.40x6.80m + -1.20m pier skirts)",
+              "hdModelId": "01a22c9d-cfd9-79d6-9cfc-780b5072e746",
+              "remeshModelId": "01a22c9e-d0ce-7aa6-8ce5-d1f42434735c",
+              "texturedModelId": "01a22ca9-2f77-7b13-9322-341160311bd5",
+              "pbrModelId": "01a22caa-3879-73c4-8a82-16b2f40285f2",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/front.png",
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/back.png",
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/left.png",
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#044",
@@ -1530,13 +1806,36 @@
           "dims": "9.0 m \u00d7 4.2 m \u00d7 6.4 m H \u00b7 estateGate",
           "u": 0.814,
           "v": 0.63,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G5",
+          "buildRole": "instance",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (8.5k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "8.5k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_043_gate_compound_yakuimon.glb",
+          "triangles": 8546,
+          "bboxMeters": [
+            9.5,
+            5.4,
+            8.0
+          ],
+          "pbrGlbBytes": 6511884,
+          "components": {
+            "G5": {
+              "role": "G5 Walled-Compound Yakuimon Courtyard Gate (9.50x5.40x6.80m + -1.20m pier skirts)",
+              "hdModelId": "01a22c9d-cfd9-79d6-9cfc-780b5072e746",
+              "remeshModelId": "01a22c9e-d0ce-7aa6-8ce5-d1f42434735c",
+              "texturedModelId": "01a22ca9-2f77-7b13-9322-341160311bd5",
+              "pbrModelId": "01a22caa-3879-73c4-8a82-16b2f40285f2",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/front.png",
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/back.png",
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/left.png",
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#045",
@@ -1546,13 +1845,36 @@
           "dims": "8.2 m \u00d7 3.8 m \u00d7 5.8 m H \u00b7 estateGate",
           "u": 0.636,
           "v": 0.774,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G5",
+          "buildRole": "instance",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (8.5k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "8.5k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_043_gate_compound_yakuimon.glb",
+          "triangles": 8546,
+          "bboxMeters": [
+            9.5,
+            5.4,
+            8.0
+          ],
+          "pbrGlbBytes": 6511884,
+          "components": {
+            "G5": {
+              "role": "G5 Walled-Compound Yakuimon Courtyard Gate (9.50x5.40x6.80m + -1.20m pier skirts)",
+              "hdModelId": "01a22c9d-cfd9-79d6-9cfc-780b5072e746",
+              "remeshModelId": "01a22c9e-d0ce-7aa6-8ce5-d1f42434735c",
+              "texturedModelId": "01a22ca9-2f77-7b13-9322-341160311bd5",
+              "pbrModelId": "01a22caa-3879-73c4-8a82-16b2f40285f2",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/front.png",
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/back.png",
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/left.png",
+                "assets/concept_art/g05_gates/components/g5_compound_yakuimon/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#046",
@@ -1562,13 +1884,36 @@
           "dims": "22.0 m \u00d7 8.8 m \u00d7 7.6 m H \u00b7 cityGate",
           "u": 0.172,
           "v": 0.548,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
+          "status": "verified",
+          "archetype": "G2",
           "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (14k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "13.8k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_046_gate_of_tsuma.glb",
+          "triangles": 13807,
+          "bboxMeters": [
+            22,
+            8.8,
+            9.8
+          ],
+          "pbrGlbBytes": 7412380,
+          "components": {
+            "G2": {
+              "role": "G2 Gate of Tsuma Two-Tier Fortified Portal (22.00x8.80x8.60m above grade + -1.20m pier skirts)",
+              "hdModelId": "01a22c98-7e76-74ff-9e5f-64de5f48551c",
+              "remeshModelId": "01a22c99-acb3-732d-98a5-2d7df0de6cbd",
+              "texturedModelId": "01a22ca5-5baf-757a-b472-fcc284dca7ef",
+              "pbrModelId": "01a22ca6-204f-77a1-9f9e-383a51b29462",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g2_gate_of_tsuma/front.png",
+                "assets/concept_art/g05_gates/components/g2_gate_of_tsuma/back.png",
+                "assets/concept_art/g05_gates/components/g2_gate_of_tsuma/left.png",
+                "assets/concept_art/g05_gates/components/g2_gate_of_tsuma/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#047",
@@ -1576,15 +1921,38 @@
           "name": "Gate Of Horizons Portal",
           "district": "East Gorge",
           "dims": "12.0 m \u00d7 5.2 m \u00d7 8.2 m H \u00b7 cityGate",
-          "u": 0.674,
-          "v": 0.452,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
+          "u": 0.6778,
+          "v": 0.4609,
+          "status": "verified",
+          "archetype": "G3",
           "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (12k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "12.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_047_gate_gorge_watch.glb",
+          "triangles": 12064,
+          "bboxMeters": [
+            12.0,
+            6,
+            10.4
+          ],
+          "pbrGlbBytes": 7197528,
+          "components": {
+            "G3": {
+              "role": "G3 Gorge Stone-Bastion Yagura Watch-Gate (12.00x6.00x9.20m + -1.20m pier skirts)",
+              "hdModelId": "01a22c9b-24fb-7558-9f57-b8260b5173dc",
+              "remeshModelId": "01a22c9c-27a4-7ba7-94cf-43902107b9c5",
+              "texturedModelId": "01a22ca7-212f-7042-910d-be24e85ad220",
+              "pbrModelId": "01a22ca8-107d-7a1e-bee3-9ddbe55cf346",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g3_gorge_watch_gate/front.png",
+                "assets/concept_art/g05_gates/components/g3_gorge_watch_gate/back.png",
+                "assets/concept_art/g05_gates/components/g3_gorge_watch_gate/left.png",
+                "assets/concept_art/g05_gates/components/g3_gorge_watch_gate/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#048",
@@ -1594,13 +1962,36 @@
           "dims": "12.0 m \u00d7 5.0 m \u00d7 8.0 m H \u00b7 cityGate",
           "u": 0.652,
           "v": 0.576,
-          "status": "not_started",
-          "archetype": "GATE-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path A (P2 symmetry) / Path B",
-          "faceBudget": "4k-14k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "G3",
+          "buildRole": "instance",
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (12k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "12.0k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_047_gate_gorge_watch.glb",
+          "triangles": 12064,
+          "bboxMeters": [
+            12.0,
+            6,
+            10.4
+          ],
+          "pbrGlbBytes": 7197528,
+          "components": {
+            "G3": {
+              "role": "G3 Gorge Stone-Bastion Yagura Watch-Gate (12.00x6.00x9.20m + -1.20m pier skirts)",
+              "hdModelId": "01a22c9b-24fb-7558-9f57-b8260b5173dc",
+              "remeshModelId": "01a22c9c-27a4-7ba7-94cf-43902107b9c5",
+              "texturedModelId": "01a22ca7-212f-7042-910d-be24e85ad220",
+              "pbrModelId": "01a22ca8-107d-7a1e-bee3-9ddbe55cf346",
+              "conceptArt": [
+                "assets/concept_art/g05_gates/components/g3_gorge_watch_gate/front.png",
+                "assets/concept_art/g05_gates/components/g3_gorge_watch_gate/back.png",
+                "assets/concept_art/g05_gates/components/g3_gorge_watch_gate/left.png",
+                "assets/concept_art/g05_gates/components/g3_gorge_watch_gate/right.png"
+              ]
+            }
+          }
         }
       ]
     },

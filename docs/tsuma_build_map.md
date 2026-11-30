@@ -61,7 +61,7 @@ Instead of generating 305 separate meshes, repeated architectural forms share a 
 | **2** | **G02 — Covered Bridges & Waterwheel** (`#009`–`#013`) | 5 | **4 enclosed archetypes** (+ 3 archived open-pavilion variants; 15 modular components) | Path B (`HD v3.1` -> `Remesh` -> 2K Delit PBR + Blender assembly) | 55k–88k tris | **Verified (13/13 Tsuma bridges live in Metal; 4 enclosed archetypes + 3 kept open-pavilion variants)** |
 | **3** | **G03 — Docks, Wooden Piers & Stone Quays** (`#014`–`#024`) | 11 | **3 modular kits (6 GLBs)** | Path B + Blender normalization (`22°` + Face-Area `WN`) | 3.5k–5.5k tris/module | Verified (11/11 Live) |
 | **4** | **G04 — River & Harbor Boats** (`#025`–`#031`) | 7 | **5 craft GLBs (3 Tripo masters + 2 Blender sail/hull variants)** | Path B (`HD v3.1` -> `Remesh` -> `2K Delit PBR`) + Blender sail/hull variants | 5.5k–10k tris | **Verified (7/7 Live)** |
-| **5** | **G05 — Torii, Estate Gates & City Gates** (`#032`–`#048`) | 17 | **6 archetypes** | Path A (`P2 symmetry`) / Path B | 4k–14k tris | Queued |
+| **5** | **G05 — Torii, Estate Gates & City Gates** (`#032`–`#048`) | 17 | **8 gate GLBs (6 Tripo masters + 2 Blender variants)** | Path B (`HD v3.1` -> `Remesh` -> `2K Delit PBR`) + Blender variants | 5k–14k tris | **Verified (17/17 Live)** |
 | **6** | **G06 — Monuments, Wells, Koi Pond & Skybridge** (`#049`–`#061`) | 13 | **6 accent props** | Path B / Path A (`P2 symmetry`) | 2.5k–8k tris | Queued |
 | **7** | **G07 — Compound & Sanctuary Perimeter Walls** (`#062`–`#068`) | 7 | **2 modular wall kits** | Path B + Blender snap-joints | 2k–4k tris/module | Queued |
 | **8** | **G08 — Sacred Sanctuaries** (`#069`–`#075`) | 7 | **5 sacred heroes** | Path B (`HD v3.1` -> `Remesh`) | 14k–25k tris | Queued |
@@ -71,7 +71,7 @@ Instead of generating 305 separate meshes, repeated architectural forms share a 
 
 ---
 
-## 3. Completed Waves Detail: G01, G02, G03 & G04
+## 3. Completed Waves Detail: G01, G02, G03, G04 & G05
 
 ### G01 — Open Bridges (No Roofs) — 8 Placements, 3 Archetypes (Verified & Committed, 8/8 Live)
 Verified 2D concept art and orthographic views for all committed Tsuma assets (heroes, flora/rocks, and verified bridge archetypes/components) are archived alongside models in `assets/concept_art/` (excluded from runtime app bundles by `pubspec.yaml` and `hook/build.dart`).
@@ -138,3 +138,24 @@ Normalized in headless Blender 5.3.0 (`tools/asset_pipeline/assemble_g04_boats.p
 
 #### Future Craftsmanship Backlog Notes (from Jason — Post-G04 Polish)
 1. **Declutter deck cargo & crew the boats:** Remove some of the bags/boxes from the boat decks and populate them with boatmen/passengers once Tsuma character/NPC passes are ready.
+
+### G05 — Torii, Estate Gates & City Gates — 17 Placements, 8 Distinct Gate GLBs (Verified, 17/17 Live in Metal)
+Normalized in headless Blender 5.3.0 (`tools/asset_pipeline/assemble_g05_gates.py`) from **6 bespoke Tripo HD v3.1 + Remesh + 2K Delit PBR gate masters** (`~210` reference credits total, `0` retries) plus **2 zero-credit Blender material-and-scale variants** (`8` distinct gate GLBs, `56.75 MB` combined, `1` shared 2K PBR material per GLB, `22°` auto-smooth + Face-Area `WEIGHTED_NORMAL`, `bad_normals == 0`, vertical-only stone pier skirts extending `-1.20 m` below grade while keeping all central archways completely open). All `17/17` gates are live across Tsuma in `lib/shukuba/world/tsuma_city_plan.dart` and verified across **all `47/47` Tsuma Metal presets** (`shukuba_cap_g05_v5`: `allPassed: true`, `coplanarOverlapCount == 0`, `depthConflictCount == 0`):
+1. **`G1-A` — Crane Stone-Pillar Shimenawa Torii** (`assets/models/tsuma_032_torii_amaterasu.glb`, `5.26 MB` / `5,512,336 B`, `5,016` tris, `6.40 × 1.35 × 6.20 m` above grade):
+   - Weathered silver-hinoki sacred *myojin* torii with charcoal-slate *kasagi* cap, stone base collars, and rope *shimenawa* medallion plaque. Live along the **Temple to Amaterasu ascending colonnade (`#032`–`#035`)** and **East Torii approach (`#036`, `6.0 × 5.8 m`)**.
+2. **`G1-B` — Vermilion Cinnabar Torii Variant** (`assets/models/tsuma_038_torii_vermilion.glb`, `8.39 MB` / `8,800,760 B`, `5,016` tris, `5.80 × 1.25 × 5.60 m` above grade, zero-credit Blender variant):
+   - Weathered Edo cinnabar-vermilion pillars and beam cleanly meeting dark granite pedestal collars with a charcoal-slate *kasagi* top beam. Live on **`#037` Shrine of Fortunes Torii** (nudged onto the flat paved shrine terrace clear of the moat lip) and **`#038` North Harbor Waterfront Torii** (`5.8 × 5.2 m`) directly overlooking `#016` North Harbor Torii Skiff Jetty and `#023` seawall stairs.
+3. **`G2` — Gate of Tsuma Two-Tier Fortified Portal** (`assets/models/tsuma_046_gate_of_tsuma.glb`, `7.07 MB` / `7,412,380 B`, `13,807` tris, `22.00 × 8.80 × 8.60 m` above grade):
+   - Flagship `22 m` western city entrance *yagura* gatehouse with *irimoya* Crane blue-*kawara* tiled main roof, overhanging flanking timber guardhouse wings, warm eaves *chochin* lanterns, coursed granite foundation bases, and open road archway. Mounted cleanly at **`#046` Gate of Tsuma Portal** right behind `#001` Gate of Tsuma Bridge and Akodo Masako (`1.85 m`).
+4. **`G3` — Gorge Stone-Bastion Yagura Watch-Gate** (`assets/models/tsuma_047_gate_gorge_watch.glb`, `6.86 MB` / `7,197,528 B`, `12,064` tris, `12.00 × 6.00 × 9.20 m` above grade):
+   - Tall `9.2 m` fortified bridgehead portal with heavy battered tan *ishigaki* stone wing piers, whitewashed timber upper watch gallery, and heavy plank gateway doors. Live on **`#047` Gate of Horizons Portal** (`12.0 × 5.2 × 8.2 m`) and **`#048` Gate of Duels Portal** (`12.0 × 5.0 × 8.8 m`), with `gate_of_duels_flank_n` tucked north for clean approach road clearance.
+5. **`G4-A` — Noble Estate Nagayamon Long-Gatehouse** (`assets/models/tsuma_040_gate_estate_nagayamon.glb`, `6.63 MB` / `6,954,376 B`, `12,016` tris, `16.50 × 7.60 × 7.40 m` above grade):
+   - Aristocratic compound *nagayamon* long-gatehouse with Crane blue-*kawara* hip-and-gable roof, timber *namako*/wainscot skirting over stone base plinths, slatted lattice guard windows, and paired entry lanterns. Live on **`#040` Town Magistrate's Main Gate** (`16.5 × 7.6 × 7.4 m`) and **`#041` Kakita SE Estate Gate** (`13.8 × 7.4 m`).
+6. **`G4-B` — House of the Red Lotus Plum-Slate Nagayamon** (`assets/models/tsuma_042_gate_red_lotus.glb`, `10.57 MB` / `11,079,436 B`, `12,016` tris, `17.00 × 6.60 × 6.80 m` above grade, zero-credit Blender variant):
+   - Distinct plum-charcoal *kawara* roof tiles and deep burgundy-lacquered structural timber distinguishing **`#042` House of the Red Lotus South Gate** across the southern avenue.
+7. **`G5` — Walled-Compound Yakuimon Courtyard Gate** (`assets/models/tsuma_043_gate_compound_yakuimon.glb`, `6.21 MB` / `6,511,884 B`, `8,546` tris, `9.50 × 5.40 × 6.80 m` above grade):
+   - Ornate single-bay *yakuimon* estate gate with sweeping Crane blue-*kawara* tiled roof, plastered flanking wing walls, and timber portal. Live on **`#043` Kakita Academy West Gate** (aligned cleanly to the paved avenue), **`#044` Kakita Academy South Gate**, and **`#045` SE Docks Warehouse Compound Gate**.
+8. **`G6` — Open-Timber Lane Kabukimon Gate** (`assets/models/tsuma_039_gate_kabukimon_lane.glb`, `5.76 MB` / `6,035,452 B`, `6,016` tris, `5.80 × 2.60 × 5.00 m` above grade):
+   - Delicate slender dark-cedar pedestrian lane gate with narrow blue-*kawara* lintel roof, twin warm inscribed lanterns, and stone pillar shoes. Live on **`#039` West Inner Lane Gate** just inside the Gate of Tsuma ward.
+- Verified G05 aligned orthographic concept art archived in `assets/concept_art/g05_gates/components/` (`24` PNGs).
+- Public review gallery: https://scratch.binaryloom.io/tsuma-g05-gates/

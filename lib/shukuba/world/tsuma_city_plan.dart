@@ -232,6 +232,38 @@ class TsumaCityPlan {
   static const String boatHarborLighterAssetPath =
       'assets/models/tsuma_031_boat_harbor_lighter.glb';
 
+  /// Group G05 (`G1-A`) Crane indigo-slate sacred myojin-torii.
+  static const String toriiAmaterasuAssetPath =
+      'assets/models/tsuma_032_torii_amaterasu.glb';
+
+  /// Group G05 (`G1-B`) Weathered cinnabar-vermilion torii.
+  static const String toriiVermilionAssetPath =
+      'assets/models/tsuma_038_torii_vermilion.glb';
+
+  /// Group G05 (`G6`) Slender charred-cedar kabukimon lane gate.
+  static const String gateKabukimonLaneAssetPath =
+      'assets/models/tsuma_039_gate_kabukimon_lane.glb';
+
+  /// Group G05 (`G4-A`) Noble Crane estate nagayamon long-gatehouse.
+  static const String gateEstateNagayamonAssetPath =
+      'assets/models/tsuma_040_gate_estate_nagayamon.glb';
+
+  /// Group G05 (`G4-B`) House of the Red Lotus plum-slate & crimson gatehouse.
+  static const String gateRedLotusAssetPath =
+      'assets/models/tsuma_042_gate_red_lotus.glb';
+
+  /// Group G05 (`G5`) Walled-compound yakuimon courtyard gateway.
+  static const String gateCompoundYakuimonAssetPath =
+      'assets/models/tsuma_043_gate_compound_yakuimon.glb';
+
+  /// Group G05 (`G2`) Flagship wide flanking-wing Gate of Tsuma.
+  static const String gateOfTsumaAssetPath =
+      'assets/models/tsuma_046_gate_of_tsuma.glb';
+
+  /// Group G05 (`G3`) Two-story stone-bastion yaguramon gorge watch-gate.
+  static const String gateGorgeWatchAssetPath =
+      'assets/models/tsuma_047_gate_gorge_watch.glb';
+
   /// Procedural boat IDs replaced by sculpted Group G04 river & harbor craft.
   static const Set<String> replacedBoatIds = {
     'boat_west_river_skiff',
@@ -241,6 +273,27 @@ class TsumaCityPlan {
     'boat_east_pier_skiff',
     'boat_sw_estuary_sail',
     'boat_east_inner_basin',
+  };
+
+  /// Procedural gate & torii IDs replaced by sculpted Group G05 gateways.
+  static const Set<String> replacedGateIds = {
+    'gate_of_tsuma_portal',
+    'gate_west_inner_lane',
+    'gate_of_horizons_portal',
+    'gate_of_duels_portal',
+    'gate_magistrate_main',
+    'gate_kakita_se',
+    'gate_red_lotus_south',
+    'gate_academy_west',
+    'gate_academy_south',
+    'gate_se_docks_arch',
+    'torii_amaterasu_1',
+    'torii_amaterasu_2',
+    'torii_amaterasu_3',
+    'torii_amaterasu_4',
+    'torii_amaterasu_east',
+    'torii_shrine_fortunes',
+    'torii_north_harbor',
   };
 
   /// Procedural span IDs replaced by sculpted Tripo `.glb` models (all 13/13
@@ -1005,6 +1058,142 @@ class TsumaCityPlan {
         y: 0,
         z: spec.z,
         yaw: spec.yaw,
+        scaleX: spec.scaleX,
+        scaleY: spec.scaleY,
+        scaleZ: spec.scaleZ,
+      ));
+    }
+
+    // -------------------------------------------------------------------------
+    // GROUP G05: TORII, ESTATE GATES & CITY GATES (#032-#048, grade Y + skirts)
+    // -------------------------------------------------------------------------
+    for (final gate in gates) {
+      if (!replacedGateIds.contains(gate.id)) {
+        continue;
+      }
+      final gx = TsumaTerrain.mapUToX(gate.u);
+      final gz = TsumaTerrain.mapVToZ(gate.v);
+      final baseX = switch (gate.id) {
+        'gate_west_inner_lane' => gx + 0.8,
+        'torii_shrine_fortunes' => gx + 3.2,
+        'gate_academy_west' => gx - 0.5,
+        _ => gx,
+      };
+      final baseZ = switch (gate.id) {
+        'gate_west_inner_lane' => gz + 1.4,
+        'torii_shrine_fortunes' => gz + 2.4,
+        'gate_academy_west' => gz + 2.4,
+        _ => gz,
+      };
+      final gy = sampleGroundY(baseX, baseZ);
+      final groundY = gate.id == 'torii_north_harbor'
+          ? math.max(
+              gy,
+              (quayCopingByWallId['seawall_north_harbor_quay'] ?? gy) - 0.02,
+            )
+          : gy;
+      final spec = switch (gate.id) {
+        'torii_amaterasu_1' ||
+        'torii_amaterasu_2' ||
+        'torii_amaterasu_3' ||
+        'torii_amaterasu_4' => (
+          assetPath: toriiAmaterasuAssetPath,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 1.0,
+        ),
+        'torii_amaterasu_east' => (
+          assetPath: toriiAmaterasuAssetPath,
+          scaleX: 6.0 / 6.4,
+          scaleY: 5.8 / 6.2,
+          scaleZ: 1.0,
+        ),
+        'torii_shrine_fortunes' => (
+          assetPath: toriiVermilionAssetPath,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 1.0,
+        ),
+        'torii_north_harbor' => (
+          assetPath: toriiVermilionAssetPath,
+          scaleX: 1.0,
+          scaleY: 5.2 / 5.6,
+          scaleZ: 1.0,
+        ),
+        'gate_of_tsuma_portal' => (
+          assetPath: gateOfTsumaAssetPath,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 1.0,
+        ),
+        'gate_west_inner_lane' => (
+          assetPath: gateKabukimonLaneAssetPath,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 1.0,
+        ),
+        'gate_of_horizons_portal' => (
+          assetPath: gateGorgeWatchAssetPath,
+          scaleX: 1.0,
+          scaleY: 8.2 / 9.2,
+          scaleZ: 5.2 / 6.0,
+        ),
+        'gate_of_duels_portal' => (
+          assetPath: gateGorgeWatchAssetPath,
+          scaleX: 1.0,
+          scaleY: 8.8 / 9.2,
+          scaleZ: 5.0 / 6.0,
+        ),
+        'gate_magistrate_main' => (
+          assetPath: gateEstateNagayamonAssetPath,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 1.0,
+        ),
+        'gate_kakita_se' => (
+          assetPath: gateEstateNagayamonAssetPath,
+          scaleX: 13.8 / 16.5,
+          scaleY: 1.0,
+          scaleZ: 0.96,
+        ),
+        'gate_red_lotus_south' => (
+          assetPath: gateRedLotusAssetPath,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 1.0,
+        ),
+        'gate_academy_west' => (
+          assetPath: gateCompoundYakuimonAssetPath,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 4.4 / 5.4,
+        ),
+        'gate_academy_south' => (
+          assetPath: gateCompoundYakuimonAssetPath,
+          scaleX: 9.0 / 9.5,
+          scaleY: 6.4 / 6.8,
+          scaleZ: 4.2 / 5.4,
+        ),
+        'gate_se_docks_arch' => (
+          assetPath: gateCompoundYakuimonAssetPath,
+          scaleX: 8.2 / 9.5,
+          scaleY: 5.8 / 6.8,
+          scaleZ: 3.8 / 5.4,
+        ),
+        _ => (
+          assetPath: gateCompoundYakuimonAssetPath,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 1.0,
+        ),
+      };
+      placements.add((
+        name: 'tsuma_${gate.id}',
+        assetPath: spec.assetPath,
+        x: baseX,
+        y: groundY,
+        z: baseZ,
+        yaw: gate.yawRadians,
         scaleX: spec.scaleX,
         scaleY: spec.scaleY,
         scaleZ: spec.scaleZ,
@@ -3953,11 +4142,11 @@ class TsumaCityPlan {
       id: 'gate_of_duels_flank_n',
       district: 'Gate of Duels',
       kind: TsumaFoundationKind.house,
-      u: 0.652,
-      v: 0.564,
-      widthMeters: 24.0,
-      depthMeters: 9.5,
-      yawRadians: 1.05,
+      u: 0.651,
+      v: 0.552,
+      widthMeters: 14.0,
+      depthMeters: 7.5,
+      yawRadians: 1.45,
       wallHeightMeters: 4.8,
       roofHeightMeters: 2.2,
       tiers: 1,
@@ -5154,12 +5343,12 @@ class TsumaCityPlan {
     (
       id: 'gate_of_horizons_portal',
       kind: TsumaGateKind.cityGate,
-      u: 0.674,
-      v: 0.452,
+      u: 0.6778,
+      v: 0.4609,
       widthMeters: 12.0,
       depthMeters: 5.2,
       heightMeters: 8.2,
-      yawRadians: 1.15,
+      yawRadians: 1.34,
     ),
     (
       id: 'gate_of_duels_portal',
@@ -6266,6 +6455,9 @@ class TsumaCityPlan {
     // 3. CITY GATES, COMPOUND GATES & SACRED TORII PORTALS
     // -------------------------------------------------------------------------
     for (final g in gates) {
+      if (replacedGateIds.contains(g.id)) {
+        continue;
+      }
       final cx = TsumaTerrain.mapUToX(g.u);
       final cz = TsumaTerrain.mapVToZ(g.v);
       final gy = sampleGroundY(cx, cz);
