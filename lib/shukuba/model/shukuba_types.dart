@@ -2852,6 +2852,72 @@ class CameraPreset {
     farMeters: 1600,
   );
 
+  static const CameraPreset tsumaTacticalHarborDocks = CameraPreset(
+    id: 'tsuma_tactical_harbor_docks',
+    label: 'Tactical Isometric — Pagoda Peninsula T-Pier & Quay (44 m)',
+    eye: Vec3(-128, 25, -233),
+    target: Vec3(-140, 1.2, -191),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalHarborDocksNight = CameraPreset(
+    id: 'tsuma_tactical_harbor_docks_night',
+    label: 'Tactical Isometric — Pagoda Peninsula Docks Blue-Hour Night (44 m)',
+    eye: Vec3(-128, 25, -233),
+    target: Vec3(-140, 1.2, -191),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalEastDoglegDocks = CameraPreset(
+    id: 'tsuma_tactical_east_dogleg_docks',
+    label: 'Tactical Isometric — East Dogleg & South Dockland Piers (52 m)',
+    eye: Vec3(-92, 31, -228),
+    target: Vec3(-59, 1.2, -182),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalEastInnerWharf = CameraPreset(
+    id: 'tsuma_tactical_east_inner_wharf',
+    label: 'Tactical Isometric — East Inner Harbor Wharf & Stone Quay (46 m)',
+    eye: Vec3(44, 26, -162),
+    target: Vec3(31, 1.4, -112),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalEastInnerWharfNight = CameraPreset(
+    id: 'tsuma_tactical_east_inner_wharf_night',
+    label: 'Tactical Isometric — East Inner Wharf Blue-Hour Night (46 m)',
+    eye: Vec3(44, 26, -162),
+    target: Vec3(31, 1.4, -112),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalSwOuterDock = CameraPreset(
+    id: 'tsuma_tactical_sw_outer_dock',
+    label: 'Tactical Isometric — SW Outer Bank Skiff Landing Jetty (36 m)',
+    eye: Vec3(-222, 19, -153),
+    target: Vec3(-243, 1.2, -126),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
   static const CameraPreset tsumaHeroMasakoCloseup = CameraPreset(
     id: 'tsuma_hero_masako_closeup',
     label: 'Hero Character Close-Up — Rokugan Warrior (4.8 m)',
@@ -2879,6 +2945,12 @@ class CameraPreset {
     tsumaTacticalEastCoveredNight,
     tsumaTacticalWaterwheelBridge,
     tsumaTacticalWaterwheelBridgeNight,
+    tsumaTacticalHarborDocks,
+    tsumaTacticalHarborDocksNight,
+    tsumaTacticalEastDoglegDocks,
+    tsumaTacticalEastInnerWharf,
+    tsumaTacticalEastInnerWharfNight,
+    tsumaTacticalSwOuterDock,
     tsumaHeroMasakoCloseup,
   ];
 

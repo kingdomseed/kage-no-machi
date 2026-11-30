@@ -185,8 +185,35 @@ class TsumaCityPlan {
   static const String bridge013AssetPath =
       'assets/models/tsuma_013_bridge_waterwheel.glb';
 
+  /// Group G03 (`D-PIER-1`) modular 8.0 m heavy timber harbor wharf span.
+  static const String pierWharfSpanAssetPath =
+      'assets/models/tsuma_014_pier_wharf_span.glb';
+
+  /// Group G03 (`D-PIER-1`) square 3.6 m heavy mooring head & T/L junction hub.
+  static const String pierWharfHeadAssetPath =
+      'assets/models/tsuma_014_pier_wharf_head.glb';
+
+  /// Group G03 (`D-PIER-2`) standalone 11.6 m rustic riverside skiff jetty.
+  static const String pierRusticJettyAssetPath =
+      'assets/models/tsuma_016_pier_rustic_jetty.glb';
+
+  /// Group G03 (`D-QUAY-1`) modular 8.0 m dressed-granite seawall with cedar
+  /// fender pilings on glTF `-Z` (waterward).
+  static const String quayWallSegmentAssetPath =
+      'assets/models/tsuma_022_quay_wall_segment.glb';
+
+  /// Group G03 (`D-QUAY-1`) interlocked granite corner bastion pier (`2.6 m`
+  /// square) with forged-iron mooring ring on glTF `-Z` (waterward).
+  static const String quayCornerBastionAssetPath =
+      'assets/models/tsuma_022_quay_corner_bastion.glb';
+
+  /// Group G03 (`D-QUAY-1`) recessed 6-step granite *kawa-kaidan* water-steps
+  /// facing glTF `-Z` (waterward).
+  static const String quayWaterStepsAssetPath =
+      'assets/models/tsuma_022_quay_water_steps.glb';
+
   /// Procedural span IDs replaced by sculpted Tripo `.glb` models (all 13/13
-  /// Tsuma map bridges across Groups G01 & G02).
+  /// Tsuma map bridges across G01 & G02 plus all 8/8 wooden piers in G03).
   static const Set<String> replacedSpanIds = {
     'bridge_gate_of_tsuma',
     'bridge_twin_upper',
@@ -201,6 +228,21 @@ class TsumaCityPlan {
     'bridge_east_covered_arch',
     'bridge_east_basin_mid',
     'bridge_waterwheel',
+    'pier_peninsula_stem',
+    'pier_peninsula_crossbar',
+    'pier_north_torii',
+    'pier_east_dogleg_a',
+    'pier_east_dogleg_b',
+    'pier_south_dockland',
+    'pier_east_inner_north',
+    'pier_sw_outer_dock',
+  };
+
+  /// Procedural wall-run IDs replaced by sculpted Group G03 stone quay kits.
+  static const Set<String> replacedWallRunIds = {
+    'seawall_pagoda_peninsula',
+    'seawall_north_harbor_quay',
+    'seawall_east_inner_wharf',
   };
 
   /// Returns world-space `.glb` placements for sculpted Tsuma structures that
@@ -341,6 +383,507 @@ class TsumaCityPlan {
         scaleZ: scaleZ,
       ));
     }
+
+    // -------------------------------------------------------------------------
+    // GROUP G03: COURSED EDO STONE QUAY RETAINING SEAWALLS (#022-#024)
+    // Processed before piers so stair-connected piers align flush to granite
+    // water-step treads with zero gaps or coplanar overlaps.
+    // -------------------------------------------------------------------------
+    const quayWallCopingZ = 3.200;
+    const quayBastionCopingZ = 3.450;
+    const quayStepsCopingZ = 3.1285;
+    const bastionTrimHalf = 1.25;
+
+    final quayCopingByWallId = <String, double>{};
+    final stairBayByKey =
+        <
+          String,
+          ({
+            double x,
+            double z,
+            double segYaw,
+            double wx,
+            double wz,
+            double ax,
+            double az,
+          })
+        >{};
+
+    for (final w in walls) {
+      if (!replacedWallRunIds.contains(w.id)) {
+        continue;
+      }
+      final pts = [
+        for (final p in w.pointsUV)
+          Vector2(TsumaTerrain.mapUToX(p.$1), TsumaTerrain.mapVToZ(p.$2)),
+      ];
+      if (pts.length < 2) {
+        continue;
+      }
+      final segYaws = <double>[];
+      var maxLandY = 0.0;
+      for (var i = 0; i < pts.length - 1; i++) {
+        final a = pts[i];
+        final b = pts[i + 1];
+        final dx = b.x - a.x;
+        final dz = b.y - a.y;
+        final len = math.sqrt(dx * dx + dz * dz);
+        segYaws.add(-math.atan2(dz, dx));
+        // Sample 2.2 m landward (+Z local = (-dz/len, dx/len)) and take the
+        // run maximum so coping clears sloping quay plazas with 0 z-fighting.
+        final lx = -dz / len;
+        final lz = dx / len;
+        for (final t in const [0.05, 0.25, 0.5, 0.75, 0.95]) {
+          final sx = a.x + dx * t + lx * 2.2;
+          final sz = a.y + dz * t + lz * 2.2;
+          maxLandY = math.max(maxLandY, sampleGroundY(sx, sz));
+        }
+      }
+      final quayCopingY = math.max(1.26, maxLandY + 0.36);
+      quayCopingByWallId[w.id] = quayCopingY;
+
+      // Corner & endpoint granite bastions (proud +14 cm capstone, flip +pi
+      // so forged-iron mooring rings face South/waterward into harbor).
+      for (var i = 0; i < pts.length; i++) {
+        final double bastionYaw;
+        if (i == 0) {
+          bastionYaw = segYaws.first;
+        } else if (i == pts.length - 1) {
+          bastionYaw = segYaws.last;
+        } else {
+          bastionYaw = (segYaws[i - 1] + segYaws[i]) * 0.5;
+        }
+        placements.add((
+          name: 'tsuma_${w.id}_bastion_$i',
+          assetPath: quayCornerBastionAssetPath,
+          x: pts[i].x,
+          y: quayCopingY + 0.14 - quayBastionCopingZ,
+          z: pts[i].y,
+          yaw: bastionYaw + math.pi,
+          scaleX: 1,
+          scaleY: 1,
+          scaleZ: 1,
+        ));
+      }
+
+      // Trimmed stone quay wall segments & focal recessed kawa-kaidan steps
+      // (flip +pi so cedar fender pilings & water-steps face harbor water).
+      for (var i = 0; i < pts.length - 1; i++) {
+        final a = pts[i];
+        final b = pts[i + 1];
+        final dx = b.x - a.x;
+        final dz = b.y - a.y;
+        final len = math.sqrt(dx * dx + dz * dz);
+        const trim = bastionTrimHalf * 2;
+        if (len <= trim + 1.0) {
+          continue;
+        }
+        final usableLen = len - trim;
+        final bayCount = math.max(1, (usableLen / 8.0).round());
+        final subLen = usableLen / bayCount;
+        final segYaw = segYaws[i];
+        final yaw = segYaw + math.pi;
+        final ax = dx / len;
+        final az = dz / len;
+        final wx = dz / len;
+        final wz = -dx / len;
+
+        for (var bay = 0; bay < bayCount; bay++) {
+          final isSteps =
+              (w.id == 'seawall_pagoda_peninsula' &&
+                  i == 1 &&
+                  (bay == 0 || bay == 2)) ||
+              (w.id == 'seawall_north_harbor_quay' &&
+                  ((i == 1 && (bay == 0 || bay == 3)) ||
+                      (i == 2 && bay == 1))) ||
+              (w.id == 'seawall_east_inner_wharf' &&
+                  ((i == 0 && bay == 1) || (i == 1 && bay == 1)));
+          final tm = (bastionTrimHalf + (bay + 0.5) * subLen) / len;
+          final cx = a.x + dx * tm;
+          final cz = a.y + dz * tm;
+          if (isSteps) {
+            stairBayByKey['${w.id}_s${i}_b$bay'] = (
+              x: cx,
+              z: cz,
+              segYaw: segYaw,
+              wx: wx,
+              wz: wz,
+              ax: ax,
+              az: az,
+            );
+          }
+          placements.add((
+            name: 'tsuma_${w.id}_s${i}_b$bay',
+            assetPath: isSteps
+                ? quayWaterStepsAssetPath
+                : quayWallSegmentAssetPath,
+            x: cx,
+            y: quayCopingY - (isSteps ? quayStepsCopingZ : quayWallCopingZ),
+            z: cz,
+            yaw: yaw,
+            scaleX: math.max(0.1, (subLen - 0.02) / 8),
+            scaleY: 1,
+            scaleZ: 1,
+          ));
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // GROUP G03: WOODEN HARBOR PIERS (#014-#021)
+    // -------------------------------------------------------------------------
+    const wharfSpanDeckZ = 3.800;
+    const wharfHeadDeckZ = 3.7685;
+    const rusticJettyDeckZ = 2.9856;
+    const defaultWharfDeckY = 0.88;
+    const hubProudOffset = 0.03; // +3 cm proud at junctions/tips (0 z-fighting)
+    const hubHalf = 1.82;
+
+    void addWharfRun({
+      required String id,
+      required double x0,
+      required double z0,
+      required double x1,
+      required double z1,
+      required int bayCount,
+      double deckY = defaultWharfDeckY,
+      double widthMeters = 3.2,
+    }) {
+      final dx = x1 - x0;
+      final dz = z1 - z0;
+      final len = math.sqrt(dx * dx + dz * dz);
+      if (len < 1.0) {
+        return;
+      }
+      final yaw = -math.atan2(dz, dx);
+      final subLen = len / bayCount;
+      for (var i = 0; i < bayCount; i++) {
+        final tm = (i + 0.5) / bayCount;
+        placements.add((
+          name: 'tsuma_${id}_bay_$i',
+          assetPath: pierWharfSpanAssetPath,
+          x: x0 + dx * tm,
+          y: deckY - wharfSpanDeckZ,
+          z: z0 + dz * tm,
+          yaw: yaw,
+          scaleX: math.max(0.1, (subLen - 0.02) / 8),
+          scaleY: 1,
+          scaleZ: widthMeters / 3.2,
+        ));
+      }
+    }
+
+    void addWharfHead({
+      required String name,
+      required double x,
+      required double z,
+      required double yaw,
+      double deckY = defaultWharfDeckY,
+    }) {
+      placements.add((
+        name: name,
+        assetPath: pierWharfHeadAssetPath,
+        x: x,
+        y: deckY + hubProudOffset - wharfHeadDeckZ,
+        z: z,
+        yaw: yaw,
+        scaleX: 1,
+        scaleY: 1,
+        scaleZ: 1,
+      ));
+    }
+
+    // Ray-line intersection distance along `(wx, wz)` from `(ox, oz)` to line
+    // `(p0x, p0z) -> (p1x, p1z)`, used to land stair gangways cleanly against
+    // parallel offshore wharves without overshooting.
+    double rayToLineDist({
+      required double ox,
+      required double oz,
+      required double wx,
+      required double wz,
+      required double p0x,
+      required double p0z,
+      required double p1x,
+      required double p1z,
+    }) {
+      final lx = p1x - p0x;
+      final lz = p1z - p0z;
+      final det = wx * (-lz) - wz * (-lx);
+      return ((p0x - ox) * (-lz) - (p0z - oz) * (-lx)) / det;
+    }
+
+    final spanById = {for (final s in spans) s.id: s};
+
+    // #014 + #015: Pagoda Peninsula T-Pier (flush to s1_b0 Step 2 = -0.51 m)
+    final deckY14 = quayCopingByWallId['seawall_pagoda_peninsula']! - 0.51;
+    final bay14 = stairBayByKey['seawall_pagoda_peninsula_s1_b0']!;
+    final s15 = spanById['pier_peninsula_crossbar']!;
+    final x14a = bay14.x - bay14.wx * 0.25;
+    final z14a = bay14.z - bay14.wz * 0.25;
+    final x15a = TsumaTerrain.mapUToX(s15.u0);
+    final z15a = TsumaTerrain.mapVToZ(s15.v0);
+    final x15b = TsumaTerrain.mapUToX(s15.u1);
+    final z15b = TsumaTerrain.mapVToZ(s15.v1);
+    final dx15 = x15b - x15a;
+    final dz15 = z15b - z15a;
+    final len15 = math.sqrt(dx15 * dx15 + dz15 * dz15);
+    final yaw15 = -math.atan2(dz15, dx15);
+    final hub14X = x15a - 0.4;
+    final hub14Z = z15a + 0.6;
+    addWharfHead(
+      name: 'tsuma_pier_peninsula_hub',
+      x: hub14X,
+      z: hub14Z,
+      yaw: yaw15,
+      deckY: deckY14,
+    );
+    final dx14 = hub14X - x14a;
+    final dz14 = hub14Z - z14a;
+    final len14 = math.sqrt(dx14 * dx14 + dz14 * dz14);
+    addWharfRun(
+      id: 'pier_peninsula_stem',
+      x0: x14a,
+      z0: z14a,
+      x1: hub14X - (dx14 / len14) * hubHalf,
+      z1: hub14Z - (dz14 / len14) * hubHalf,
+      bayCount: 1,
+      deckY: deckY14,
+    );
+    addWharfRun(
+      id: 'pier_peninsula_crossbar',
+      x0: hub14X + (dx15 / len15) * hubHalf,
+      z0: hub14Z + (dz15 / len15) * hubHalf,
+      x1: x15b - (dx15 / len15) * hubHalf,
+      z1: z15b - (dz15 / len15) * hubHalf,
+      bayCount: 3,
+      deckY: deckY14,
+    );
+    addWharfHead(
+      name: 'tsuma_pier_peninsula_tip',
+      x: x15b,
+      z: z15b,
+      yaw: yaw15,
+      deckY: deckY14,
+    );
+
+    // #017 + #018: East Harbor Dogleg Pier (flush to s2_b1 Step 2 = -0.47 m)
+    final deckY17 = quayCopingByWallId['seawall_north_harbor_quay']! - 0.47;
+    final bay17 = stairBayByKey['seawall_north_harbor_quay_s2_b1']!;
+    final s17 = spanById['pier_east_dogleg_a']!;
+    final s18 = spanById['pier_east_dogleg_b']!;
+    final x17a = TsumaTerrain.mapUToX(s17.u0);
+    final z17a = TsumaTerrain.mapVToZ(s17.v0);
+    final x17b = TsumaTerrain.mapUToX(s17.u1);
+    final z17b = TsumaTerrain.mapVToZ(s17.v1);
+    final x18b = TsumaTerrain.mapUToX(s18.u1);
+    final z18b = TsumaTerrain.mapVToZ(s18.v1);
+    final dx17 = x17b - x17a;
+    final dz17 = z17b - z17a;
+    final len17 = math.sqrt(dx17 * dx17 + dz17 * dz17);
+    final yaw17 = -math.atan2(dz17, dx17);
+    final hub17X = x17a + 0.7;
+    final hub17Z = z17a - 1.2;
+    addWharfHead(
+      name: 'tsuma_pier_east_dogleg_hub',
+      x: hub17X,
+      z: hub17Z,
+      yaw: yaw17,
+      deckY: deckY17,
+    );
+    addWharfRun(
+      id: 'pier_east_dogleg_a',
+      x0: hub17X + (dx17 / len17) * hubHalf,
+      z0: hub17Z + (dz17 / len17) * hubHalf,
+      x1: x17b - (dx17 / len17) * hubHalf,
+      z1: z17b - (dz17 / len17) * hubHalf,
+      bayCount: 3,
+      deckY: deckY17,
+    );
+    final dist17 = rayToLineDist(
+      ox: bay17.x,
+      oz: bay17.z,
+      wx: bay17.wx,
+      wz: bay17.wz,
+      p0x: hub17X,
+      p0z: hub17Z,
+      p1x: x17b,
+      p1z: z17b,
+    );
+    addWharfRun(
+      id: 'pier_east_dogleg_gangway',
+      x0: bay17.x - bay17.wx * 0.25,
+      z0: bay17.z - bay17.wz * 0.25,
+      x1: bay17.x + bay17.wx * (dist17 - 1.35),
+      z1: bay17.z + bay17.wz * (dist17 - 1.35),
+      bayCount: 1,
+      deckY: deckY17 - 0.02,
+    );
+    addWharfHead(
+      name: 'tsuma_pier_east_dogleg_east_tip',
+      x: x17b,
+      z: z17b,
+      yaw: yaw17,
+      deckY: deckY17,
+    );
+    final dx18 = x18b - hub17X;
+    final dz18 = z18b - hub17Z;
+    final len18 = math.sqrt(dx18 * dx18 + dz18 * dz18);
+    final yaw18 = -math.atan2(dz18, dx18);
+    addWharfRun(
+      id: 'pier_east_dogleg_b',
+      x0: hub17X + (dx18 / len18) * hubHalf,
+      z0: hub17Z + (dz18 / len18) * hubHalf,
+      x1: x18b - (dx18 / len18) * hubHalf,
+      z1: z18b - (dz18 / len18) * hubHalf,
+      bayCount: 1,
+      deckY: deckY17,
+    );
+    addWharfHead(
+      name: 'tsuma_pier_east_dogleg_south_tip',
+      x: x18b,
+      z: z18b,
+      yaw: yaw18,
+      deckY: deckY17,
+    );
+
+    // #019: South Dockland Wharf Pier
+    final s19 = spanById['pier_south_dockland']!;
+    final x19a = TsumaTerrain.mapUToX(s19.u0);
+    final z19a = TsumaTerrain.mapVToZ(s19.v0);
+    final x19b = TsumaTerrain.mapUToX(s19.u1);
+    final z19b = TsumaTerrain.mapVToZ(s19.v1);
+    final dx19 = x19b - x19a;
+    final dz19 = z19b - z19a;
+    final len19 = math.sqrt(dx19 * dx19 + dz19 * dz19);
+    final yaw19 = -math.atan2(dz19, dx19);
+    addWharfRun(
+      id: 'pier_south_dockland',
+      x0: x19a,
+      z0: z19a,
+      x1: x19b - (dx19 / len19) * hubHalf,
+      z1: z19b - (dz19 / len19) * hubHalf,
+      bayCount: 2,
+    );
+    addWharfHead(
+      name: 'tsuma_pier_south_dockland_tip',
+      x: x19b,
+      z: z19b,
+      yaw: yaw19,
+    );
+
+    // #020: East Inner Harbor North Wharf (flush to s0_b1 Step 2 = -0.56 m)
+    final deckY20 = quayCopingByWallId['seawall_east_inner_wharf']! - 0.56;
+    final bay20 = stairBayByKey['seawall_east_inner_wharf_s0_b1']!;
+    final s20 = spanById['pier_east_inner_north']!;
+    final x20a = TsumaTerrain.mapUToX(s20.u0);
+    final z20a = TsumaTerrain.mapVToZ(s20.v0);
+    final x20b = TsumaTerrain.mapUToX(s20.u1);
+    final z20b = TsumaTerrain.mapVToZ(s20.v1);
+    final dx20 = x20b - x20a;
+    final dz20 = z20b - z20a;
+    final len20 = math.sqrt(dx20 * dx20 + dz20 * dz20);
+    final yaw20 = -math.atan2(dz20, dx20);
+    addWharfHead(
+      name: 'tsuma_pier_east_inner_west_tip',
+      x: x20a,
+      z: z20a,
+      yaw: yaw20,
+      deckY: deckY20,
+    );
+    addWharfRun(
+      id: 'pier_east_inner_north',
+      x0: x20a + (dx20 / len20) * hubHalf,
+      z0: z20a + (dz20 / len20) * hubHalf,
+      x1: x20b - (dx20 / len20) * hubHalf,
+      z1: z20b - (dz20 / len20) * hubHalf,
+      bayCount: 3,
+      deckY: deckY20,
+    );
+    final dist20 = rayToLineDist(
+      ox: bay20.x,
+      oz: bay20.z,
+      wx: bay20.wx,
+      wz: bay20.wz,
+      p0x: x20a,
+      p0z: z20a,
+      p1x: x20b,
+      p1z: z20b,
+    );
+    addWharfRun(
+      id: 'pier_east_inner_gangway',
+      x0: bay20.x - bay20.wx * 0.32,
+      z0: bay20.z - bay20.wz * 0.32,
+      x1: bay20.x + bay20.wx * (dist20 - 1.35) + bay20.ax * 0.18,
+      z1: bay20.z + bay20.wz * (dist20 - 1.35) + bay20.az * 0.18,
+      bayCount: 1,
+      deckY: deckY20 - 0.02,
+    );
+    addWharfHead(
+      name: 'tsuma_pier_east_inner_east_tip',
+      x: x20b,
+      z: z20b,
+      yaw: yaw20,
+      deckY: deckY20,
+    );
+
+    // #016: North Harbor Torii Skiff Jetty (parallel to s1_b0 under Torii gate,
+    // bridged to Step 2 at -0.47 m via a cedar landing apron aligned waterward)
+    final s16 = spanById['pier_north_torii']!;
+    final x16a = TsumaTerrain.mapUToX(s16.u0);
+    final z16a = TsumaTerrain.mapVToZ(s16.v0);
+    final x16b = TsumaTerrain.mapUToX(s16.u1);
+    final z16b = TsumaTerrain.mapVToZ(s16.v1);
+    final len16 = math.sqrt(
+      (x16b - x16a) * (x16b - x16a) + (z16b - z16a) * (z16b - z16a),
+    );
+    final bay16 = stairBayByKey['seawall_north_harbor_quay_s1_b0']!;
+    final jettyDeckY16 =
+        quayCopingByWallId['seawall_north_harbor_quay']! - 0.47;
+    placements
+      ..add((
+        name: 'tsuma_${s16.id}',
+        assetPath: pierRusticJettyAssetPath,
+        x: bay16.x + bay16.wx * 2.85 + bay16.ax * 1.2,
+        y: jettyDeckY16 - rusticJettyDeckZ,
+        z: bay16.z + bay16.wz * 2.85 + bay16.az * 1.2,
+        yaw: bay16.segYaw,
+        scaleX: len16 / 11.6,
+        scaleY: 1,
+        scaleZ: s16.widthMeters / 3.1,
+      ))
+      ..add((
+        name: 'tsuma_${s16.id}_stair_apron',
+        assetPath: pierWharfSpanAssetPath,
+        x: bay16.x + bay16.wx * 0.58,
+        y: jettyDeckY16 - 0.02 - wharfSpanDeckZ,
+        z: bay16.z + bay16.wz * 0.58,
+        yaw: bay16.segYaw,
+        scaleX: 3.6 / 8,
+        scaleY: 1,
+        scaleZ: 1.75 / 3.2,
+      ));
+
+    // #021: SW Outer River Skiff Jetty (grounded firmly on dry SW riverbank)
+    final s21 = spanById['pier_sw_outer_dock']!;
+    final x21a = TsumaTerrain.mapUToX(s21.u0);
+    final z21a = TsumaTerrain.mapVToZ(s21.v0);
+    final x21b = TsumaTerrain.mapUToX(s21.u1);
+    final z21b = TsumaTerrain.mapVToZ(s21.v1);
+    final dx21 = x21b - x21a;
+    final dz21 = z21b - z21a;
+    final len21 = math.sqrt(dx21 * dx21 + dz21 * dz21);
+    placements.add((
+      name: 'tsuma_${s21.id}',
+      assetPath: pierRusticJettyAssetPath,
+      x: (x21a + x21b) * 0.5,
+      y: 0.62 - rusticJettyDeckZ,
+      z: (z21a + z21b) * 0.5,
+      yaw: -math.atan2(dz21, dx21),
+      scaleX: len21 / 11.6,
+      scaleY: 1,
+      scaleZ: s21.widthMeters / 3.1,
+    ));
+
     return placements;
   }
 
@@ -348,7 +891,7 @@ class TsumaCityPlan {
   /// landmarks for live tactical scale verification.
   static const List<(double, double, double)> heroCharacterSpotsUV = [
     (0.324, 0.848, -0.52), // Pagoda Peninsula south quay plaza (facing SE)
-    (0.376, 0.802, 0.68), // North Harbor Quay by Torii pier (facing SW)
+    (0.383, 0.806, 0.68), // North Harbor Quay by Torii pier (facing SW)
     (0.160, 0.558, 0.78), // Gate of Tsuma bridge plaza (in front of portal)
     (0.1485, 0.768, 0.65), // Twin Covered Bridge #010 SW approach bank
     (0.438, 0.567, -0.35), // Grand Central Covered Bridge #011 west stairs
@@ -4444,12 +4987,12 @@ class TsumaCityPlan {
     ),
     (
       id: 'pier_sw_outer_dock',
-      u0: 0.167,
-      v0: 0.790,
-      u1: 0.179,
-      v1: 0.783,
+      u0: 0.1739,
+      v0: 0.7708,
+      u1: 0.1849,
+      v1: 0.7798,
       widthMeters: 2.8,
-      deckY: 0.72,
+      deckY: 0.62,
       covered: false,
       isBridge: false,
       hasWaterwheel: false,
@@ -4630,12 +5173,12 @@ class TsumaCityPlan {
     (
       id: 'torii_north_harbor',
       kind: TsumaGateKind.torii,
-      u: 0.371,
-      v: 0.805,
-      widthMeters: 5.2,
+      u: 0.3737,
+      v: 0.8050,
+      widthMeters: 5.8,
       depthMeters: 1.2,
       heightMeters: 5.2,
-      yawRadians: 0.52,
+      yawRadians: 0.394,
     ),
   ];
 
@@ -5679,6 +6222,9 @@ class TsumaCityPlan {
     // 4. COMPOUND PERIMETER WALLS & SEAWALLS (Corner-pier joined: 0 overlap!)
     // -------------------------------------------------------------------------
     for (final w in walls) {
+      if (replacedWallRunIds.contains(w.id)) {
+        continue;
+      }
       final pts = [
         for (final p in w.pointsUV)
           Vector2(TsumaTerrain.mapUToX(p.$1), TsumaTerrain.mapVToZ(p.$2)),
