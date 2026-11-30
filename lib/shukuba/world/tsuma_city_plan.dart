@@ -4,6 +4,7 @@ import 'package:flutter_scene/scene.dart';
 import 'package:kage_no_machi/shukuba/world/scene_shadow_helper.dart'
     show markSubtreeShadowStatic;
 import 'package:kage_no_machi/shukuba/world/tsuma_terrain.dart';
+import 'package:kage_no_machi/shukuba/world/tsuma_wall_chain.dart';
 import 'package:vector_math/vector_math.dart';
 
 /// Controls whether tall whitebox massing blocks are stacked atop building
@@ -264,6 +265,22 @@ class TsumaCityPlan {
   static const String gateGorgeWatchAssetPath =
       'assets/models/tsuma_047_gate_gorge_watch.glb';
 
+  /// Group G07 (`W1-A`) Estate & Academy tsujibei flush-cut straight wall bay.
+  static const String wallEstateBayAssetPath =
+      'assets/models/tsuma_062_wall_estate_bay.glb';
+
+  /// Group G07 (`W1-B`) Estate & Academy tsujibei 4-way corner & step pier.
+  static const String wallEstatePierAssetPath =
+      'assets/models/tsuma_062_wall_estate_pier.glb';
+
+  /// Group G07 (`W2-A`) Temple to Amaterasu terraced ishigaki bastion bay.
+  static const String wallSanctuaryBayAssetPath =
+      'assets/models/tsuma_065_wall_sanctuary_bay.glb';
+
+  /// Group G07 (`W2-B`) Temple to Amaterasu terraced ishigaki corner pier.
+  static const String wallSanctuaryPierAssetPath =
+      'assets/models/tsuma_065_wall_sanctuary_pier.glb';
+
   /// Procedural boat IDs replaced by sculpted Group G04 river & harbor craft.
   static const Set<String> replacedBoatIds = {
     'boat_west_river_skiff',
@@ -323,10 +340,27 @@ class TsumaCityPlan {
   };
 
   /// Procedural wall-run IDs replaced by sculpted Group G03 stone quay kits.
-  static const Set<String> replacedWallRunIds = {
+  static const Set<String> replacedSeawallRunIds = {
     'seawall_pagoda_peninsula',
     'seawall_north_harbor_quay',
     'seawall_east_inner_wharf',
+  };
+
+  /// Procedural compound wall-run IDs replaced by sculpted Group G07 kits.
+  static const Set<String> replacedCompoundWallRunIds = {
+    'wall_magistrate_west_garden',
+    'wall_kakita_north_wall',
+    'wall_kakita_east_wall',
+    'wall_amaterasu_south_bastion',
+    'wall_amaterasu_west_bastion',
+    'wall_academy_west_south',
+    'wall_academy_north_east',
+  };
+
+  /// All procedural wall-run IDs replaced by sculpted G03 & G07 `.glb` kits.
+  static const Set<String> replacedWallRunIds = {
+    ...replacedSeawallRunIds,
+    ...replacedCompoundWallRunIds,
   };
 
   /// Returns world-space `.glb` placements for sculpted Tsuma structures that
@@ -494,7 +528,7 @@ class TsumaCityPlan {
         >{};
 
     for (final w in walls) {
-      if (!replacedWallRunIds.contains(w.id)) {
+      if (!replacedSeawallRunIds.contains(w.id)) {
         continue;
       }
       final pts = [
@@ -1198,6 +1232,53 @@ class TsumaCityPlan {
         scaleY: spec.scaleY,
         scaleZ: spec.scaleZ,
       ));
+    }
+
+    // -------------------------------------------------------------------------
+    // GROUP G07: COMPOUND & SANCTUARY PERIMETER WALLS (#062-#068, AoE-modular)
+    // -------------------------------------------------------------------------
+    for (final w in walls) {
+      if (!replacedCompoundWallRunIds.contains(w.id)) {
+        continue;
+      }
+      final pts = [
+        for (final p in w.pointsUV)
+          Vector2(TsumaTerrain.mapUToX(p.$1), TsumaTerrain.mapVToZ(p.$2)),
+      ];
+      final spec = switch (w.id) {
+        'wall_amaterasu_south_bastion' ||
+        'wall_amaterasu_west_bastion' => (
+          kit: TsumaWallKitSpec.sanctuaryIshigaki,
+          scaleY: 1.0,
+          scaleZ: 1.0,
+        ),
+        'wall_magistrate_west_garden' => (
+          kit: TsumaWallKitSpec.estateTsujibei,
+          scaleY: 3.3 / 3.5,
+          scaleZ: 1.0,
+        ),
+        'wall_kakita_north_wall' ||
+        'wall_kakita_east_wall' => (
+          kit: TsumaWallKitSpec.estateTsujibei,
+          scaleY: 3.1 / 3.5,
+          scaleZ: 0.94,
+        ),
+        _ => (
+          kit: TsumaWallKitSpec.estateTsujibei,
+          scaleY: 1.0,
+          scaleZ: 1.0,
+        ),
+      };
+      placements.addAll(
+        buildModularWallChain(
+          id: w.id,
+          pointsXZ: pts,
+          kit: spec.kit,
+          sampleGroundY: sampleGroundY,
+          scaleY: spec.scaleY,
+          scaleZ: spec.scaleZ,
+        ),
+      );
     }
 
     return placements;
@@ -5510,9 +5591,9 @@ class TsumaCityPlan {
       isStoneSeawall: false,
       pointsUV: [
         (0.168, 0.463),
-        (0.138, 0.468),
-        (0.123, 0.417),
-        (0.148, 0.405),
+        (0.141, 0.466),
+        (0.137, 0.422),
+        (0.156, 0.408),
       ],
     ),
     // Kakita Estate North & East Garden Wall (breaks cleanly at SE Gate)
@@ -5561,9 +5642,9 @@ class TsumaCityPlan {
       thicknessMeters: 1.2,
       isStoneSeawall: false,
       pointsUV: [
-        (0.722, 0.600),
-        (0.734, 0.650),
-        (0.746, 0.712),
+        (0.713, 0.598),
+        (0.731, 0.642),
+        (0.739, 0.712),
         (0.916, 0.692),
         (0.918, 0.612),
       ],

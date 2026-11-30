@@ -3061,6 +3061,52 @@ class CameraPreset {
     farMeters: 1600,
   );
 
+  static const CameraPreset tsumaTacticalMagistrateWalls = CameraPreset(
+    id: 'tsuma_tactical_magistrate_walls',
+    label: 'Tactical Isometric — Magistrate Estate Garden Walls #062 (78 m)',
+    eye: Vec3(-308, 32, 34),
+    target: Vec3(-262, 4.5, 92),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalAmaterasuBastion = CameraPreset(
+    id: 'tsuma_tactical_amaterasu_bastion',
+    label: 'Tactical Isometric — Amaterasu Sanctuary Bastion #065 (82 m)',
+    eye: Vec3(-95, 38, -2),
+    target: Vec3(-64, 9, 74),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalAmaterasuBastionNight = CameraPreset(
+    id: 'tsuma_tactical_amaterasu_bastion_night',
+    label:
+        'Tactical Isometric — Amaterasu Bastion Blue-Hour Night (82 m)',
+    eye: Vec3(-95, 38, -2),
+    target: Vec3(-64, 9, 74),
+    timeOfDay: TimeOfDayRig(0.78),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalAcademyWalls = CameraPreset(
+    id: 'tsuma_tactical_academy_walls',
+    label:
+        'Tactical Isometric — Kakita Academy Perimeter Walls #067-#068 (86 m)',
+    eye: Vec3(148, 36, -122),
+    target: Vec3(212, 4.5, -62),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
   static const CameraPreset tsumaHeroMasakoCloseup = CameraPreset(
     id: 'tsuma_hero_masako_closeup',
     label: 'Hero Character Close-Up — Rokugan Warrior (4.8 m)',
@@ -3107,6 +3153,10 @@ class CameraPreset {
     tsumaTacticalEastGorgeGatesNight,
     tsumaTacticalGateOfHorizons,
     tsumaTacticalAcademyWestGate,
+    tsumaTacticalMagistrateWalls,
+    tsumaTacticalAmaterasuBastion,
+    tsumaTacticalAmaterasuBastionNight,
+    tsumaTacticalAcademyWalls,
     tsumaHeroMasakoCloseup,
   ];
 

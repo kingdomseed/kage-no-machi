@@ -63,7 +63,7 @@ Instead of generating 305 separate meshes, repeated architectural forms share a 
 | **4** | **G04 — River & Harbor Boats** (`#025`–`#031`) | 7 | **5 craft GLBs (3 Tripo masters + 2 Blender sail/hull variants)** | Path B (`HD v3.1` -> `Remesh` -> `2K Delit PBR`) + Blender sail/hull variants | 5.5k–10k tris | **Verified (7/7 Live)** |
 | **5** | **G05 — Torii, Estate Gates & City Gates** (`#032`–`#048`) | 17 | **8 gate GLBs (6 Tripo masters + 2 Blender variants)** | Path B (`HD v3.1` -> `Remesh` -> `2K Delit PBR`) + Blender variants | 5k–14k tris | **Verified (17/17 Live)** |
 | **6** | **G06 — Monuments, Wells, Koi Pond & Skybridge** (`#049`–`#061`) | 13 | **6 accent props** | Path B / Path A (`P2 symmetry`) | 2.5k–8k tris | Queued |
-| **7** | **G07 — Compound & Sanctuary Perimeter Walls** (`#062`–`#068`) | 7 | **2 modular wall kits** | Path B + Blender snap-joints | 2k–4k tris/module | Queued |
+| **7** | **G07 — Compound & Sanctuary Perimeter Walls** (`#062`–`#068`) | 7 | **4 wall GLBs (2 AoE drag-tileable kits: 2 bays + 2 piers)** | Path B (`HD v3.1` -> `Remesh` -> `2K Delit PBR`) + Blender AoE flush end-cut & masonry skirts | 3.5k–4.7k tris/module | **Verified (7/7 Runs, ~706 m Live)** |
 | **8** | **G08 — Sacred Sanctuaries** (`#069`–`#075`) | 7 | **5 sacred heroes** | Path B (`HD v3.1` -> `Remesh`) | 14k–25k tris | Queued |
 | **9** | **G09 — Hero Landmarks, Inns, Estates & Pagodas** (`#076`–`#113`) | 38 | **~24 hero landmarks** | Path B + Blender cutaway pass | 12k–25k tris | Queued |
 | **10** | **G10 — Houses, Machiya, Wings & Warehouses** (`#114`–`#305`) | 192 | **~18 modular kit variants** | Path B + Blender cutaway kit | 6k–12k tris | Queued |
@@ -71,7 +71,7 @@ Instead of generating 305 separate meshes, repeated architectural forms share a 
 
 ---
 
-## 3. Completed Waves Detail: G01, G02, G03, G04 & G05
+## 3. Completed Waves Detail: G01, G02, G03, G04, G05 & G07
 
 ### G01 — Open Bridges (No Roofs) — 8 Placements, 3 Archetypes (Verified & Committed, 8/8 Live)
 Verified 2D concept art and orthographic views for all committed Tsuma assets (heroes, flora/rocks, and verified bridge archetypes/components) are archived alongside models in `assets/concept_art/` (excluded from runtime app bundles by `pubspec.yaml` and `hook/build.dart`).
@@ -159,3 +159,14 @@ Normalized in headless Blender 5.3.0 (`tools/asset_pipeline/assemble_g05_gates.p
    - Delicate slender dark-cedar pedestrian lane gate with narrow blue-*kawara* lintel roof, twin warm inscribed lanterns, and stone pillar shoes. Live on **`#039` West Inner Lane Gate** just inside the Gate of Tsuma ward.
 - Verified G05 aligned orthographic concept art archived in `assets/concept_art/g05_gates/components/` (`24` PNGs).
 - Public review gallery: https://scratch.binaryloom.io/tsuma-g05-gates/
+
+### G07 — Compound & Sanctuary Perimeter Walls — 7 Runs (~706 m), 2 Modular AoE Wall Kits / 4 Compact GLBs (Verified, 7/7 Live in Metal)
+Built as **Age-of-Empires-style drag-tileable wall modules** (`W1` Estate *Tsujibei* and `W2` Amaterasu *Ishigaki* Sanctuary Bastion): flush-bisected `8.0 m` open-ended wall bays (`X = ±4.000 m`) paired with wider, taller 4-way symmetrical corner/step piers so walls stretch cleanly to any length or angle while absorbing terrain height steps cleanly (`22.23 MB` / `23,308,008 B` combined across 4 GLBs, `1` shared 2K Delit PBR material per GLB, `22°` auto-smooth + Face-Area `WEIGHTED_NORMAL`, `bad_normals == 0`, vertical-only painted granite block foundation skirts down to `-2.40 m` / `-3.20 m` with zero horizontal caps). Driven by the reusable pure-Dart chain builder [`tsuma_wall_chain.dart`](../lib/shukuba/world/tsuma_wall_chain.dart) + unit tests [`tsuma_wall_chain_test.dart`](../test/shukuba/tsuma_wall_chain_test.dart) and verified live across **all `51/51` Tsuma Metal presets** (`shukuba_cap_g07_v2`: `allPassed: true`, `coplanarOverlapCount == 0`, `depthConflictCount == 0`):
+1. **`W1` Estate & Academy *Tsujibei* Kit (`~515.8 m` across 5 runs: `#062`, `#063`, `#064`, `#067`, `#068`):**
+   - **`W1-A` (`assets/models/tsuma_062_wall_estate_bay.glb`, `5.28 MB` / `5,537,696 B`, `4,008` tris, `8.00 × 1.85 × 3.50 m` above grade, `-2.40 m` granite skirt):** Cream-ochre *shikkui* plaster bay framed in dark charred cedar atop a warm dressed-granite plinth, capped with Crane blue-slate *kawara* tile roof and flush open cut ends (`X = ±4.000 m`).
+   - **`W1-B` (`assets/models/tsuma_062_wall_estate_pier.glb`, `4.99 MB` / `5,229,744 B`, `3,524` tris, `2.40 × 2.40 × 3.95 m` above grade, `-2.40 m` granite skirt):** Square 4-way symmetrical hipped-roof corner, end, and *dan-chigai* step pier (`+0.45 m` taller and `+0.61 m` thicker shaft than `W1-A`). Live on **`#062` Magistrate's West Garden**, **`#063`–`#064` Kakita Estate**, and **`#067`–`#068` Kakita Dueling Academy**.
+2. **`W2` Amaterasu *Ishigaki* Terraced Sanctuary Fortress Kit (`~190.6 m` across 2 runs: `#065`, `#066`):**
+   - **`W2-A` (`assets/models/tsuma_065_wall_sanctuary_bay.glb`, `6.14 MB` / `6,438,744 B`, `4,661` tris, `8.00 × 2.15 × 4.55 m` above grade, `-3.20 m` granite skirt):** Fortified battered dressed-granite retaining base supporting recessed *shikkui* plaster gallery with slatted samurai arrow slits (*sama*) and blue-*kawara* tile eaves.
+   - **`W2-B` (`assets/models/tsuma_065_wall_sanctuary_pier.glb`, `5.82 MB` / `6,101,824 B`, `4,032` tris, `3.00 × 3.00 × 5.10 m` above grade, `-3.20 m` granite skirt):** Heavy battered-granite 4-way watch pier (`+0.55 m` taller and `+0.65 m` thicker shaft than `W2-A`). Live on **`#065` Amaterasu South Bastion** and **`#066` Amaterasu West Bastion** with automatic *dan-chigai* step piers across sloping terraces.
+- Verified G07 aligned orthographic concept art archived in `assets/concept_art/g07_walls/components/` (`16` PNGs).
+- Public review gallery: https://scratch.binaryloom.io/tsuma-g07-walls/
