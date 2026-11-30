@@ -60,7 +60,7 @@ Instead of generating 305 separate meshes, repeated architectural forms share a 
 | **1** | **G01 — Open Bridges (No Roofs)** (`#001`–`#008`) | 8 | **3 archetypes** (1 monolithic v2 + 5 modular components) | Path B (`HD v3.1` -> `Remesh` -> Delit PBR + Blender assembly) | 12k–44k tris | **Verified & committed (8/8 live in Metal)** |
 | **2** | **G02 — Covered Bridges & Waterwheel** (`#009`–`#013`) | 5 | **4 enclosed archetypes** (+ 3 archived open-pavilion variants; 15 modular components) | Path B (`HD v3.1` -> `Remesh` -> 2K Delit PBR + Blender assembly) | 55k–88k tris | **Verified (13/13 Tsuma bridges live in Metal; 4 enclosed archetypes + 3 kept open-pavilion variants)** |
 | **3** | **G03 — Docks, Wooden Piers & Stone Quays** (`#014`–`#024`) | 11 | **3 modular kits (6 GLBs)** | Path B + Blender normalization (`22°` + Face-Area `WN`) | 3.5k–5.5k tris/module | Verified (11/11 Live) |
-| **4** | **G04 — River & Harbor Boats** (`#025`–`#031`) | 7 | **3 craft types** | Path B (`HD v3.1` -> `Remesh`) | 4k–10k tris | Queued |
+| **4** | **G04 — River & Harbor Boats** (`#025`–`#031`) | 7 | **5 craft GLBs (3 Tripo masters + 2 Blender sail/hull variants)** | Path B (`HD v3.1` -> `Remesh` -> `2K Delit PBR`) + Blender sail/hull variants | 5.5k–10k tris | **Verified (7/7 Live)** |
 | **5** | **G05 — Torii, Estate Gates & City Gates** (`#032`–`#048`) | 17 | **6 archetypes** | Path A (`P2 symmetry`) / Path B | 4k–14k tris | Queued |
 | **6** | **G06 — Monuments, Wells, Koi Pond & Skybridge** (`#049`–`#061`) | 13 | **6 accent props** | Path B / Path A (`P2 symmetry`) | 2.5k–8k tris | Queued |
 | **7** | **G07 — Compound & Sanctuary Perimeter Walls** (`#062`–`#068`) | 7 | **2 modular wall kits** | Path B + Blender snap-joints | 2k–4k tris/module | Queued |
@@ -71,7 +71,7 @@ Instead of generating 305 separate meshes, repeated architectural forms share a 
 
 ---
 
-## 3. Starting Wave Detail: G01, G02 & G03 (Small Pieces First)
+## 3. Completed Waves Detail: G01, G02, G03 & G04
 
 ### G01 — Open Bridges (No Roofs) — 8 Placements, 3 Archetypes (Verified & Committed, 8/8 Live)
 Verified 2D concept art and orthographic views for all committed Tsuma assets (heroes, flora/rocks, and verified bridge archetypes/components) are archived alongside models in `assets/concept_art/` (excluded from runtime app bundles by `pubspec.yaml` and `hook/build.dart`).
@@ -120,3 +120,21 @@ Normalized in headless Blender 5.3.0 (`tools/asset_pipeline/assemble_g03_docks_q
 1. **Tighten `D1-A ↔ D1-B` pier joint seams:** Close the thin ~10 cm water gap between `D1-A` wharf spans and `D1-B` junction/mooring hubs (reducing `hubHalf` / end trim while keeping `+3 cm` vertical separation for zero z-fighting).
 2. **Close angled `D3-A ↔ D3-B` quay bastion corner seams:** Tuck `D3-A` seawall ends slightly deeper into `D3-B` bastions (or adjust per-bend corner trim) so angled polyline bends show zero wedge gap.
 3. **Curved docks & continuous long riverbank wharves:** Add curved wooden wharf segments and longer continuous riverbank dock strips (such as along the East Inner Harbor and South Dockland banks in the Rokugan map reference).
+
+### G04 — River & Harbor Boats — 7 Placements, 5 Distinct Craft GLBs (Verified, 7/7 Live in Metal)
+Normalized in headless Blender 5.3.0 (`tools/asset_pipeline/assemble_g04_boats.py`) from **3 bespoke Tripo HD v3.1 + Remesh + 2K Delit PBR craft masters** (`~105` reference credits total, `0` retries) plus **2 zero-credit Blender sail-and-hull variants** (`5` distinct craft GLBs, `33.17 MB` combined, `1` shared 2K PBR material per GLB, `22°` auto-smooth + Face-Area `WEIGHTED_NORMAL`, `bad_normals == 0`, waterline pivot at `Z = 0` with submerged keel/rudder depth `-0.42 m` to `-1.05 m`). All `7/7` boats are hooked into live harbor wave heave/roll (`_vesselRigs`, `shadowStatic: false`) in `lib/shukuba/world/edo_world_driver.dart` and verified live across **all `38/38` Tsuma Metal presets** (`shukuba_cap_g04_v2`: `allPassed: true`, `coplanarOverlapCount == 0`, `depthConflictCount == 0`):
+1. **`B1-SKIFF` — Open *Wasen* River Skiff** (`assets/models/tsuma_025_boat_river_skiff.glb`, `5.21 MB` / `5,458,640 B`, `5,500` tris, `8.00 × 2.20 × 1.90 m`, `z = [-0.42, 1.48]`):
+   - Sleek dark-cedar double-ended river skiff with upturned bow, sculling *ro* stern oar, wooden cargo crates, and burlap rice sacks. Live on **`#025` West River Skiff** (`8.0 × 2.0 m`) and scaled to **`#029` East Pier Skiff** (`7.0 × 1.9 m`, tucked beside `#017` East Dogleg Pier).
+2. **`B2-MERCHANT` — Crane Indigo-Slate Twin-Sail Merchant** (`assets/models/tsuma_027_boat_merchant_sail.glb`, `4.72 MB` / `4,948,128 B`, `8,000` tris, `13.50 × 3.50 × 10.80 m`, `z = [-0.85, 9.95]`):
+   - Curved-hull harbor merchant with twin bamboo-battened indigo-slate lug sails, deck cargo barrels, lashed white rice bales, central cargo hatch, and submerged rudder. Live on **`#027` Central Merchant Sail** (`13.5 × 3.4 m`, open central harbor channel) and scaled to **`#026` Peninsula South Sailer** (`10.5 × 2.6 m`, moored cleanly along the open waterward south berth of `#015` Pagoda Peninsula T-Pier).
+3. **`B2-R-ESTUARY` — SW Estuary Broad-Billow Russet-Terracotta Sailer** (`assets/models/tsuma_030_boat_estuary_sail.glb`, `8.55 MB` / `8,969,136 B`, `8,000` tris, `16.85 × 4.30 × 11.40 m`, `z = [-0.95, 10.45]`, zero-credit Blender variant):
+   - Larger open-water estuary trader with broadened sail chord (`+11%`), deeper wind belly (`+0.52 m`), and weathered russet-terracotta bamboo-battened sails contrasting strongly against the Crane blue harbor palette. Live on **`#030` SW Estuary Sail** (`16.0 × 3.8 m`).
+4. **`B2-L-LIGHTER` — East Inner Basin Reefed Cream-Hemp Cargo Lighter** (`assets/models/tsuma_031_boat_harbor_lighter.glb`, `8.61 MB` / `9,032,432 B`, `8,000` tris, `11.00 × 3.10 × 6.00 m`, `z = [-0.75, 5.25]`, zero-credit Blender variant):
+   - Compact dockside cargo lighter with `52%`-reefed warm cream-hemp battened sails lowered for berthing clearance. Live on **`#031` East Inner Basin** (`11.0 × 2.8 m`, moored cleanly alongside `#020` East Inner Harbor North Wharf).
+5. **`B3-BARGE` — Noble Crane Covered *Yakatabune* Pleasure Barge** (`assets/models/tsuma_028_boat_covered_barge.glb`, `6.07 MB` / `6,369,124 B`, `10,000` tris, `26.00 × 6.20 × 6.60 m`, `z = [-1.05, 5.55]`):
+   - Grand `26 m` noble river barge with twin-beam upturned prow (facing WSW toward the harbor mouth, matching the Tsuma map 1:1), full-length enclosed cabin with Crane blue-slate *kawara* tile roof, *koshi* lattice shutters, warm hanging paper eaves lanterns, and trailing stern rudder. Live on **`#028` South Covered Barge** (`26.0 × 5.4 m`).
+   - Verified G04 aligned orthographic concept art archived in `assets/concept_art/g04_boats/components/` (`12` PNGs).
+   - Public review gallery: https://scratch.binaryloom.io/tsuma-g04-boats/
+
+#### Future Craftsmanship Backlog Notes (from Jason — Post-G04 Polish)
+1. **Declutter deck cargo & crew the boats:** Remove some of the bags/boxes from the boat decks and populate them with boatmen/passengers once Tsuma character/NPC passes are ready.

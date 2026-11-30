@@ -2918,6 +2918,50 @@ class CameraPreset {
     farMeters: 1600,
   );
 
+  static const CameraPreset tsumaTacticalSouthBarge = CameraPreset(
+    id: 'tsuma_tactical_south_barge',
+    label: 'Tactical Isometric — Noble Crane Covered Pleasure Barge (46 m)',
+    eye: Vec3(-88, 24, -242),
+    target: Vec3(-110, 2.2, -196),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalSouthBargeNight = CameraPreset(
+    id: 'tsuma_tactical_south_barge_night',
+    label: 'Tactical Isometric — Noble Covered Barge Blue-Hour Night (46 m)',
+    eye: Vec3(-88, 24, -242),
+    target: Vec3(-110, 2.2, -196),
+    timeOfDay: TimeOfDayRig.blueHourNight,
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalEstuaryBoats = CameraPreset(
+    id: 'tsuma_tactical_estuary_boats',
+    label: 'Tactical Isometric — SW Estuary Sailer & Harbor Fleet (64 m)',
+    eye: Vec3(-166, 36, -288),
+    target: Vec3(-164, 2.5, -210),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalWestRiverSkiff = CameraPreset(
+    id: 'tsuma_tactical_west_river_skiff',
+    label: 'Tactical Isometric — West River Wasen Skiff (32 m)',
+    eye: Vec3(-156, 17, -172),
+    target: Vec3(-170, 0.8, -144),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
   static const CameraPreset tsumaHeroMasakoCloseup = CameraPreset(
     id: 'tsuma_hero_masako_closeup',
     label: 'Hero Character Close-Up — Rokugan Warrior (4.8 m)',
@@ -2951,6 +2995,10 @@ class CameraPreset {
     tsumaTacticalEastInnerWharf,
     tsumaTacticalEastInnerWharfNight,
     tsumaTacticalSwOuterDock,
+    tsumaTacticalSouthBarge,
+    tsumaTacticalSouthBargeNight,
+    tsumaTacticalEstuaryBoats,
+    tsumaTacticalWestRiverSkiff,
     tsumaHeroMasakoCloseup,
   ];
 

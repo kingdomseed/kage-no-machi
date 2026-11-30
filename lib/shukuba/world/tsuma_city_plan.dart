@@ -212,6 +212,37 @@ class TsumaCityPlan {
   static const String quayWaterStepsAssetPath =
       'assets/models/tsuma_022_quay_water_steps.glb';
 
+  /// Group G04 (`B1`) open crescent *wasen* river & harbor skiff (`8.0 m`).
+  static const String boatRiverSkiffAssetPath =
+      'assets/models/tsuma_025_boat_river_skiff.glb';
+
+  /// Group G04 (`B2`) Crane indigo-slate twin-sail merchant craft (`13.5 m`).
+  static const String boatMerchantSailAssetPath =
+      'assets/models/tsuma_027_boat_merchant_sail.glb';
+
+  /// Group G04 (`B3`) 26 m Noble Crane covered pleasure barge (*yakatabune*).
+  static const String boatCoveredBargeAssetPath =
+      'assets/models/tsuma_028_boat_covered_barge.glb';
+
+  /// Group G04 (`B2-R`) SW estuary russet-terracotta broad-billow sailer.
+  static const String boatEstuarySailAssetPath =
+      'assets/models/tsuma_030_boat_estuary_sail.glb';
+
+  /// Group G04 (`B2-L`) East Inner Basin reefed cream-hemp cargo lighter.
+  static const String boatHarborLighterAssetPath =
+      'assets/models/tsuma_031_boat_harbor_lighter.glb';
+
+  /// Procedural boat IDs replaced by sculpted Group G04 river & harbor craft.
+  static const Set<String> replacedBoatIds = {
+    'boat_west_river_skiff',
+    'boat_peninsula_south_skiff',
+    'boat_central_merchant_sail',
+    'boat_south_covered_barge',
+    'boat_east_pier_skiff',
+    'boat_sw_estuary_sail',
+    'boat_east_inner_basin',
+  };
+
   /// Procedural span IDs replaced by sculpted Tripo `.glb` models (all 13/13
   /// Tsuma map bridges across G01 & G02 plus all 8/8 wooden piers in G03).
   static const Set<String> replacedSpanIds = {
@@ -883,6 +914,102 @@ class TsumaCityPlan {
       scaleY: 1,
       scaleZ: s21.widthMeters / 3.1,
     ));
+
+    // -------------------------------------------------------------------------
+    // GROUP G04: RIVER & HARBOR BOATS (#025-#031, waterline pivot at Y = 0)
+    // -------------------------------------------------------------------------
+    for (final boat in boats) {
+      if (!replacedBoatIds.contains(boat.id)) {
+        continue;
+      }
+      final bx = TsumaTerrain.mapUToX(boat.u);
+      final bz = TsumaTerrain.mapVToZ(boat.v);
+      final spec = switch (boat.id) {
+        'boat_west_river_skiff' => (
+          assetPath: boatRiverSkiffAssetPath,
+          x: bx,
+          z: bz,
+          yaw: boat.yawRadians,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 2.0 / 2.2,
+        ),
+        'boat_peninsula_south_skiff' => (
+          assetPath: boatMerchantSailAssetPath,
+          x: -135.65,
+          z: -195.95,
+          yaw: -0.322,
+          scaleX: 10.5 / 13.5,
+          scaleY: 0.78,
+          scaleZ: 2.6 / 3.5,
+        ),
+        'boat_central_merchant_sail' => (
+          assetPath: boatMerchantSailAssetPath,
+          x: bx,
+          z: bz,
+          yaw: boat.yawRadians,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 3.4 / 3.5,
+        ),
+        'boat_south_covered_barge' => (
+          assetPath: boatCoveredBargeAssetPath,
+          x: bx,
+          z: bz,
+          yaw: boat.yawRadians,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 5.4 / 6.2,
+        ),
+        'boat_east_pier_skiff' => (
+          assetPath: boatRiverSkiffAssetPath,
+          x: bx,
+          z: bz,
+          yaw: boat.yawRadians,
+          scaleX: 7.0 / 8.0,
+          scaleY: 0.92,
+          scaleZ: 1.9 / 2.2,
+        ),
+        'boat_sw_estuary_sail' => (
+          assetPath: boatEstuarySailAssetPath,
+          x: bx,
+          z: bz,
+          yaw: boat.yawRadians,
+          scaleX: 16.0 / 16.85,
+          scaleY: 0.98,
+          scaleZ: 3.8 / 4.3,
+        ),
+        'boat_east_inner_basin' => (
+          assetPath: boatHarborLighterAssetPath,
+          x: 32.0,
+          z: -125.0,
+          yaw: -0.265,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 2.8 / 3.1,
+        ),
+        _ => (
+          assetPath: boatRiverSkiffAssetPath,
+          x: bx,
+          z: bz,
+          yaw: boat.yawRadians,
+          scaleX: 1.0,
+          scaleY: 1.0,
+          scaleZ: 1.0,
+        ),
+      };
+      placements.add((
+        name: 'tsuma_${boat.id}',
+        assetPath: spec.assetPath,
+        x: spec.x,
+        y: 0,
+        z: spec.z,
+        yaw: spec.yaw,
+        scaleX: spec.scaleX,
+        scaleY: spec.scaleY,
+        scaleZ: spec.scaleZ,
+      ));
+    }
 
     return placements;
   }
@@ -6306,6 +6433,9 @@ class TsumaCityPlan {
     // 5. SCALE-REFERENCE BOATS
     // -------------------------------------------------------------------------
     for (final boat in boats) {
+      if (replacedBoatIds.contains(boat.id)) {
+        continue;
+      }
       final bx = TsumaTerrain.mapUToX(boat.u);
       final bz = TsumaTerrain.mapVToZ(boat.v);
 

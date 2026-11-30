@@ -2447,7 +2447,24 @@ class EdoWorldDriver implements ShukubaWorldDriver {
           ..rotation = Quaternion.axisAngle(Vector3(0, 1, 0), model.yaw)
           ..scale = Vector3(model.scaleX, model.scaleY, model.scaleZ)
           ..add(proto.clone());
-        markSubtreeShadowStatic(archNode);
+        final isBoat = model.assetPath.contains('_boat_');
+        if (isBoat) {
+          markSubtreeShadowStatic(archNode, shadowStatic: false);
+          _vesselRigs.add(
+            _HarborVesselRig(
+              node: archNode,
+              baseX: model.x,
+              baseY: model.y,
+              baseZ: model.z,
+              baseYaw: model.yaw,
+              isLargeShip:
+                  model.assetPath.contains('covered_barge') ||
+                  model.assetPath.contains('estuary_sail'),
+            ),
+          );
+        } else {
+          markSubtreeShadowStatic(archNode);
+        }
         _heroPropsNode.add(archNode);
       }
 

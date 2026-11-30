@@ -1058,13 +1058,36 @@
           "dims": "8.0 m \u00d7 2.0 m \u00b7 Sailboat / Skiff",
           "u": 0.276,
           "v": 0.798,
-          "status": "not_started",
-          "archetype": "BOAT-KIT",
+          "status": "verified",
+          "archetype": "B1-SKIFF",
           "buildRole": "archetype",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
-          "faceBudget": "5k-10k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (5.5k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "5.5k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_025_boat_river_skiff.glb",
+          "triangles": 5500,
+          "bboxMeters": [
+            8.0,
+            2.2,
+            1.9
+          ],
+          "pbrGlbBytes": 5458640,
+          "components": {
+            "B1": {
+              "role": "B1 Open Wasen River Skiff (8.0x2.2x1.90m, waterline pivot Z=0)",
+              "hdModelId": "01a22c38-0451-75fa-9616-83ba33d3cc04",
+              "remeshModelId": "01a22c39-546d-71f7-b49a-a5f01f10260f",
+              "texturedModelId": "01a22c3d-ddf1-7dc6-a4e3-17a017dc7e1a",
+              "pbrModelId": "01a22c3e-a441-7cd6-a691-dc7fe2b8b61b",
+              "conceptArt": [
+                "assets/concept_art/g04_boats/components/b1_river_skiff/front.png",
+                "assets/concept_art/g04_boats/components/b1_river_skiff/back.png",
+                "assets/concept_art/g04_boats/components/b1_river_skiff/left.png",
+                "assets/concept_art/g04_boats/components/b1_river_skiff/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#026",
@@ -1074,13 +1097,36 @@
           "dims": "10.5 m \u00d7 2.6 m \u00b7 Sailboat / Skiff",
           "u": 0.312,
           "v": 0.868,
-          "status": "not_started",
-          "archetype": "BOAT-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
-          "faceBudget": "5k-10k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "B2-MERCHANT",
+          "buildRole": "instance_scaled",
+          "tripoPath": "Scaled instance of B2 Crane Indigo-Slate Twin-Sail Merchant (10.5x2.6m, waterward berth off #015)",
+          "faceBudget": "8k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_027_boat_merchant_sail.glb",
+          "triangles": 8000,
+          "bboxMeters": [
+            13.5,
+            3.5,
+            10.8
+          ],
+          "pbrGlbBytes": 4948128,
+          "components": {
+            "B2": {
+              "role": "B2 Crane Indigo-Slate Twin-Sail Merchant (13.5x3.5x10.80m, waterline pivot Z=0)",
+              "hdModelId": "01a22c38-460c-71d7-8f7f-ad0fe553154a",
+              "remeshModelId": "01a22c3a-1472-7554-a237-dd50ba873eee",
+              "texturedModelId": "01a22c3e-008d-725c-a7c2-00355f4fb5c6",
+              "pbrModelId": "01a22c3f-7356-7ae9-a1cc-f5fdd349828c",
+              "conceptArt": [
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/front.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/back.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/left.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#027",
@@ -1090,13 +1136,36 @@
           "dims": "13.5 m \u00d7 3.4 m \u00b7 Sailboat / Skiff",
           "u": 0.402,
           "v": 0.842,
-          "status": "not_started",
-          "archetype": "BOAT-KIT",
+          "status": "verified",
+          "archetype": "B2-MERCHANT",
           "buildRole": "archetype",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
-          "faceBudget": "5k-10k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (8k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "8k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_027_boat_merchant_sail.glb",
+          "triangles": 8000,
+          "bboxMeters": [
+            13.5,
+            3.5,
+            10.8
+          ],
+          "pbrGlbBytes": 4948128,
+          "components": {
+            "B2": {
+              "role": "B2 Crane Indigo-Slate Twin-Sail Merchant (13.5x3.5x10.80m, waterline pivot Z=0)",
+              "hdModelId": "01a22c38-460c-71d7-8f7f-ad0fe553154a",
+              "remeshModelId": "01a22c3a-1472-7554-a237-dd50ba873eee",
+              "texturedModelId": "01a22c3e-008d-725c-a7c2-00355f4fb5c6",
+              "pbrModelId": "01a22c3f-7356-7ae9-a1cc-f5fdd349828c",
+              "conceptArt": [
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/front.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/back.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/left.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#028",
@@ -1106,13 +1175,36 @@
           "dims": "26.0 m \u00d7 5.0 m \u00b7 Covered Barge",
           "u": 0.356,
           "v": 0.88,
-          "status": "not_started",
-          "archetype": "BOAT-KIT",
+          "status": "verified",
+          "archetype": "B3-BARGE",
           "buildRole": "archetype",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
-          "faceBudget": "5k-10k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Path B: HD v3.1 untextured -> Remesh (10k tris) -> 2K Delit Texture + PBR (1 shared mat)",
+          "faceBudget": "10k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_028_boat_covered_barge.glb",
+          "triangles": 10000,
+          "bboxMeters": [
+            26.0,
+            6.2,
+            6.6
+          ],
+          "pbrGlbBytes": 6369124,
+          "components": {
+            "B3": {
+              "role": "B3 Noble Crane Covered Yakatabune Pleasure Barge (26.0x6.2x6.60m, waterline pivot Z=0)",
+              "hdModelId": "01a22c39-5a81-74a5-9933-9992ab9a812c",
+              "remeshModelId": "01a22c3a-2afb-7e37-b981-567aeb07ce99",
+              "texturedModelId": "01a22c3e-c7b7-7882-9963-5bb5356146fa",
+              "pbrModelId": "01a22c3f-678f-76e6-916a-f85c454618dc",
+              "conceptArt": [
+                "assets/concept_art/g04_boats/components/b3_covered_barge/front.png",
+                "assets/concept_art/g04_boats/components/b3_covered_barge/back.png",
+                "assets/concept_art/g04_boats/components/b3_covered_barge/left.png",
+                "assets/concept_art/g04_boats/components/b3_covered_barge/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#029",
@@ -1122,13 +1214,36 @@
           "dims": "7.0 m \u00d7 1.9 m \u00b7 Sailboat / Skiff",
           "u": 0.448,
           "v": 0.834,
-          "status": "not_started",
-          "archetype": "BOAT-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
-          "faceBudget": "5k-10k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "B1-SKIFF",
+          "buildRole": "instance_scaled",
+          "tripoPath": "Scaled instance of B1 Open Wasen River Skiff (7.0x1.9m, cove beside #017 dogleg pier)",
+          "faceBudget": "5.5k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_025_boat_river_skiff.glb",
+          "triangles": 5500,
+          "bboxMeters": [
+            8.0,
+            2.2,
+            1.9
+          ],
+          "pbrGlbBytes": 5458640,
+          "components": {
+            "B1": {
+              "role": "B1 Open Wasen River Skiff (8.0x2.2x1.90m, waterline pivot Z=0)",
+              "hdModelId": "01a22c38-0451-75fa-9616-83ba33d3cc04",
+              "remeshModelId": "01a22c39-546d-71f7-b49a-a5f01f10260f",
+              "texturedModelId": "01a22c3d-ddf1-7dc6-a4e3-17a017dc7e1a",
+              "pbrModelId": "01a22c3e-a441-7cd6-a691-dc7fe2b8b61b",
+              "conceptArt": [
+                "assets/concept_art/g04_boats/components/b1_river_skiff/front.png",
+                "assets/concept_art/g04_boats/components/b1_river_skiff/back.png",
+                "assets/concept_art/g04_boats/components/b1_river_skiff/left.png",
+                "assets/concept_art/g04_boats/components/b1_river_skiff/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#030",
@@ -1138,13 +1253,36 @@
           "dims": "16.0 m \u00d7 3.8 m \u00b7 Sailboat / Skiff",
           "u": 0.262,
           "v": 0.912,
-          "status": "not_started",
-          "archetype": "BOAT-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
-          "faceBudget": "5k-10k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "B2-R-ESTUARY",
+          "buildRole": "variant_blender",
+          "tripoPath": "Zero-credit Blender hull/sail variant of B2 (broad-billow russet-terracotta twin-sail, +11% chord, +0.52m belly)",
+          "faceBudget": "8k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_030_boat_estuary_sail.glb",
+          "triangles": 8000,
+          "bboxMeters": [
+            16.85,
+            4.3,
+            11.4
+          ],
+          "pbrGlbBytes": 8969136,
+          "components": {
+            "B2": {
+              "role": "B2 Crane Indigo-Slate Twin-Sail Merchant (13.5x3.5x10.80m, waterline pivot Z=0)",
+              "hdModelId": "01a22c38-460c-71d7-8f7f-ad0fe553154a",
+              "remeshModelId": "01a22c3a-1472-7554-a237-dd50ba873eee",
+              "texturedModelId": "01a22c3e-008d-725c-a7c2-00355f4fb5c6",
+              "pbrModelId": "01a22c3f-7356-7ae9-a1cc-f5fdd349828c",
+              "conceptArt": [
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/front.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/back.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/left.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/right.png"
+              ]
+            }
+          }
         },
         {
           "number": "#031",
@@ -1154,13 +1292,36 @@
           "dims": "11.0 m \u00d7 2.8 m \u00b7 Sailboat / Skiff",
           "u": 0.545,
           "v": 0.768,
-          "status": "not_started",
-          "archetype": "BOAT-KIT",
-          "buildRole": "archetype",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
-          "faceBudget": "5k-10k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "status": "verified",
+          "archetype": "B2-L-LIGHTER",
+          "buildRole": "variant_blender",
+          "tripoPath": "Zero-credit Blender hull/sail variant of B2 (52%-reefed warm cream-hemp dockside harbor cargo lighter)",
+          "faceBudget": "8k tris",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_031_boat_harbor_lighter.glb",
+          "triangles": 8000,
+          "bboxMeters": [
+            11.0,
+            3.1,
+            6.0
+          ],
+          "pbrGlbBytes": 9032432,
+          "components": {
+            "B2": {
+              "role": "B2 Crane Indigo-Slate Twin-Sail Merchant (13.5x3.5x10.80m, waterline pivot Z=0)",
+              "hdModelId": "01a22c38-460c-71d7-8f7f-ad0fe553154a",
+              "remeshModelId": "01a22c3a-1472-7554-a237-dd50ba873eee",
+              "texturedModelId": "01a22c3e-008d-725c-a7c2-00355f4fb5c6",
+              "pbrModelId": "01a22c3f-7356-7ae9-a1cc-f5fdd349828c",
+              "conceptArt": [
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/front.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/back.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/left.png",
+                "assets/concept_art/g04_boats/components/b2_merchant_sail/right.png"
+              ]
+            }
+          }
         }
       ]
     },
