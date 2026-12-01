@@ -5,22 +5,32 @@ import 'package:kage_no_machi/shukuba/world/scene_shadow_helper.dart'
     show markSubtreeShadowStatic;
 import 'package:vector_math/vector_math.dart';
 
-/// Architectural style for a continuous mitered Edo perimeter wall.
+/// Architectural style for a continuous perimeter wall, sanctuary terrace
+/// bastion, or raised timber promenade.
 enum TsumaWallStyle {
-  /// Estate & Academy *tsujibei* compound wall (`~3.62 m` ridge):
-  /// mossy granite plinth, cut coping, vertical *tate-ita* charred-cedar
-  /// wainscotting, cream *shikkui* plaster, exposed rafters, and 3D tiles.
-  estateTsujibei,
+  /// Estate *tsujibei* Option 1A: slim ~22 cm fine cut-stone curb, cedar sill,
+  /// full-height cream *shikkui* plaster panels, exposed rafters, and 3D tiles.
+  estateTsujibeiPlaster,
 
-  /// Amaterasu *ishigaki* sanctuary bastion (`~4.54 m` ridge, `1.96 m` plinth):
-  /// monumental battered mossy castle *ishigaki*, 6-course alternating
-  /// *sangi-zumi* corner quoins, granite coping, recessed barred *renji-koshi*
-  /// fortress windows, and heavy concave *kawara* eaves.
-  sanctuaryIshigaki,
+  /// Estate *tsujibei* Option 1B: slim ~22 cm fine cut-stone curb, cedar sill,
+  /// short ~0.60 m charred-cedar battened *tate-ita* wainscot, cream *shikkui*
+  /// plaster panels, exposed rafters, and 3D tiles.
+  estateTsujibeiWainscot,
+
+  /// Temple to Amaterasu elevated fine-ashlar retaining escarpment: outer
+  /// battered coursed stone cliff with dressed *sangi-zumi* corner quoins and
+  /// granite coping supporting a flush-grade courtyard *shikkui* parapet with
+  /// centered barred *renji-koshi* windows.
+  sanctuaryTerraceAshlar,
+
+  /// Kakita Dueling Academy raised wooden piling boardwalk: curved 2.8 m timber
+  /// plank promenade carried on marsh pilings, X-braced bents, exterior
+  /// *ran-kan* railings, iron-capped newels, and integrated descending stairs.
+  academyPilingBoardwalk,
 }
 
-/// High-level polyline definition for a compound wall run (used for both static
-/// Tsuma city walls and interactive drag-to-build wall placement).
+/// High-level polyline definition for a continuous perimeter wall, terrace
+/// bastion, or boardwalk run.
 class TsumaWallRunSpec {
   const new({
     required this.id,
@@ -28,6 +38,12 @@ class TsumaWallRunSpec {
     required this.style,
     this.heightScale = 1.0,
     this.widthScale = 1.0,
+    this.exteriorNormalSign = 1.0,
+    this.steppedFlights = false,
+    this.roundedCornerIndices = const [],
+    this.cornerFilletRadiusMeters = 8.0,
+    this.stairFractions = const [],
+    this.minTerraceHeightMeters = 4.8,
   });
 
   final String id;
@@ -35,18 +51,43 @@ class TsumaWallRunSpec {
   final TsumaWallStyle style;
   final double heightScale;
   final double widthScale;
+
+  /// Sign of the polyline normal (`(-tz, tx)`) that faces outside/downhill
+  /// (`+1.0` or `-1.0`).
+  final double exteriorNormalSign;
+
+  /// Smooth terrain-following sweep is the default (`false`); explicit `true`
+  /// preserves *dan-chigai* stepped horizontal flights when needed.
+  final bool steppedFlights;
+
+  /// Vertex indices along [pointsXZ] to fillet into smooth circular arcs.
+  final List<int> roundedCornerIndices;
+
+  final double cornerFilletRadiusMeters;
+
+  /// Normalized arc-length `[0..1]` positions for integrated descending stairs
+  /// on [TsumaWallStyle.academyPilingBoardwalk].
+  final List<double> stairFractions;
+
+  /// Minimum exposed outer escarpment drop on
+  /// [TsumaWallStyle.sanctuaryTerraceAshlar].
+  final double minTerraceHeightMeters;
 }
 
-/// One level or gently rolling continuous mitered wall flight derived from a
-/// [TsumaWallRunSpec], with explicit open-gable vs buried-step end handling.
+/// One continuous or stepped structural flight derived from a
+/// [TsumaWallRunSpec].
 class TsumaWallFlight {
   const new({
     required this.id,
     required this.style,
     required this.pointsXZ,
-    required this.baseY,
+    required this.baseYPerPoint,
     required this.startOpen,
     required this.endOpen,
+    this.outerFootYPerPoint,
+    this.exteriorNormalSign = 1.0,
+    this.stairFractions = const [],
+    this.isSmoothTerrainRun = true,
     this.heightScale = 1.0,
     this.widthScale = 1.0,
     this.lateralOffsetMeters = 0.0,
@@ -55,54 +96,60 @@ class TsumaWallFlight {
   final String id;
   final TsumaWallStyle style;
   final List<Vector2> pointsXZ;
-  final double baseY;
+  final List<double> baseYPerPoint;
+  final List<double>? outerFootYPerPoint;
   final bool startOpen;
   final bool endOpen;
+  final double exteriorNormalSign;
+  final List<double> stairFractions;
+  final bool isSmoothTerrainRun;
   final double heightScale;
   final double widthScale;
   final double lateralOffsetMeters;
+
+  double get baseY => baseYPerPoint.isEmpty ? 0.0 : baseYPerPoint.first;
 }
 
 /// Accumulated geometry buckets matching the calibrated PBR material palette.
 class TsumaWallMeshBuffers {
   new()
-    : w1StonePlinth = GeometryBuilder(deduplicate: false),
-      w1StoneCoping = GeometryBuilder(deduplicate: false),
-      w2CastleIshigaki = GeometryBuilder(deduplicate: false),
-      w2StoneQuoinCoping = GeometryBuilder(deduplicate: false),
+    : ashlarTerrace = GeometryBuilder(deduplicate: false),
+      dressedGranite = GeometryBuilder(deduplicate: false),
       charredCedar = GeometryBuilder(deduplicate: false),
+      warmTimber = GeometryBuilder(deduplicate: false),
+      boardwalkPlanks = GeometryBuilder(deduplicate: false),
       shikkuiPlaster = GeometryBuilder(deduplicate: false),
       kawaraTile = GeometryBuilder(deduplicate: false),
       smoothSlate = GeometryBuilder(deduplicate: false),
       windowShadow = GeometryBuilder(deduplicate: false);
 
-  final GeometryBuilder w1StonePlinth;
-  final GeometryBuilder w1StoneCoping;
-  final GeometryBuilder w2CastleIshigaki;
-  final GeometryBuilder w2StoneQuoinCoping;
+  final GeometryBuilder ashlarTerrace;
+  final GeometryBuilder dressedGranite;
   final GeometryBuilder charredCedar;
+  final GeometryBuilder warmTimber;
+  final GeometryBuilder boardwalkPlanks;
   final GeometryBuilder shikkuiPlaster;
   final GeometryBuilder kawaraTile;
   final GeometryBuilder smoothSlate;
   final GeometryBuilder windowShadow;
 
   int get totalVertexCount =>
-      w1StonePlinth.vertexCount +
-      w1StoneCoping.vertexCount +
-      w2CastleIshigaki.vertexCount +
-      w2StoneQuoinCoping.vertexCount +
+      ashlarTerrace.vertexCount +
+      dressedGranite.vertexCount +
       charredCedar.vertexCount +
+      warmTimber.vertexCount +
+      boardwalkPlanks.vertexCount +
       shikkuiPlaster.vertexCount +
       kawaraTile.vertexCount +
       smoothSlate.vertexCount +
       windowShadow.vertexCount;
 
   int get totalTriangleCount =>
-      w1StonePlinth.triangleCount +
-      w1StoneCoping.triangleCount +
-      w2CastleIshigaki.triangleCount +
-      w2StoneQuoinCoping.triangleCount +
+      ashlarTerrace.triangleCount +
+      dressedGranite.triangleCount +
       charredCedar.triangleCount +
+      warmTimber.triangleCount +
+      boardwalkPlanks.triangleCount +
       shikkuiPlaster.triangleCount +
       kawaraTile.triangleCount +
       smoothSlate.triangleCount +
@@ -113,22 +160,22 @@ class TsumaWallMeshBuffers {
 /// seamless 2K hand-painted albedo and normal texture maps.
 class TsumaWallMaterialPalette {
   const new({
-    required this.w1StonePlinth,
-    required this.w1StoneCoping,
-    required this.w2CastleIshigaki,
-    required this.w2StoneQuoinCoping,
+    required this.ashlarTerrace,
+    required this.dressedGranite,
     required this.charredCedar,
+    required this.warmTimber,
+    required this.boardwalkPlanks,
     required this.shikkuiPlaster,
     required this.kawaraTile,
     required this.smoothSlate,
     required this.windowShadow,
   });
 
-  final PhysicallyBasedMaterial w1StonePlinth;
-  final PhysicallyBasedMaterial w1StoneCoping;
-  final PhysicallyBasedMaterial w2CastleIshigaki;
-  final PhysicallyBasedMaterial w2StoneQuoinCoping;
+  final PhysicallyBasedMaterial ashlarTerrace;
+  final PhysicallyBasedMaterial dressedGranite;
   final PhysicallyBasedMaterial charredCedar;
+  final PhysicallyBasedMaterial warmTimber;
+  final PhysicallyBasedMaterial boardwalkPlanks;
   final PhysicallyBasedMaterial shikkuiPlaster;
   final PhysicallyBasedMaterial kawaraTile;
   final PhysicallyBasedMaterial smoothSlate;
@@ -167,57 +214,43 @@ class TsumaWallMaterialPalette {
 
   static Future<TsumaWallMaterialPalette> _createPalette() async {
     final results = await Future.wait([
-      _tryLoadTexture('assets/textures/ishigaki_stone.png'),
-      _tryLoadTexture('assets/textures/ishigaki_stone_normal.png'),
-      _tryLoadTexture('assets/textures/castle_ishigaki.png'),
-      _tryLoadTexture('assets/textures/castle_ishigaki_normal.png'),
+      _tryLoadTexture('assets/textures/ashlar_terrace_stone.png'),
+      _tryLoadTexture('assets/textures/ashlar_terrace_stone_normal.png'),
       _tryLoadTexture('assets/textures/cedar_timber.png'),
       _tryLoadTexture('assets/textures/cedar_timber_normal.png'),
+      _tryLoadTexture('assets/textures/harbor_planks.png'),
+      _tryLoadTexture('assets/textures/harbor_planks_normal.png'),
       _tryLoadTexture('assets/textures/shikkui_plaster.png'),
       _tryLoadTexture('assets/textures/shikkui_plaster_normal.png'),
       _tryLoadTexture('assets/textures/kawara_tile.png'),
       _tryLoadTexture('assets/textures/kawara_tile_normal.png'),
     ]);
 
-    final ishigakiAlb = results[0];
-    final ishigakiNrm = results[1];
-    final castleAlb = results[2];
-    final castleNrm = results[3];
-    final cedarAlb = results[4];
-    final cedarNrm = results[5];
+    final ashlarAlb = results[0];
+    final ashlarNrm = results[1];
+    final cedarAlb = results[2];
+    final cedarNrm = results[3];
+    final planksAlb = results[4];
+    final planksNrm = results[5];
     final shikkuiAlb = results[6];
     final shikkuiNrm = results[7];
     final kawaraAlb = results[8];
     final kawaraNrm = results[9];
 
     return TsumaWallMaterialPalette(
-      w1StonePlinth: _makePbr(
-        albedo: ishigakiAlb,
-        normal: ishigakiNrm,
-        baseColorFactor: Vector4(0.84, 0.79, 0.71, 1),
+      ashlarTerrace: _makePbr(
+        albedo: ashlarAlb,
+        normal: ashlarNrm,
+        baseColorFactor: Vector4(0.96, 0.88, 0.74, 1),
         roughness: 0.88,
-        normalScale: 1.05,
+        normalScale: 1.15,
       ),
-      w1StoneCoping: _makePbr(
-        albedo: castleAlb,
-        normal: castleNrm,
-        baseColorFactor: Vector4(0.86, 0.80, 0.70, 1),
-        roughness: 0.84,
+      dressedGranite: _makePbr(
+        albedo: shikkuiAlb,
+        normal: shikkuiNrm,
+        baseColorFactor: Vector4(0.60, 0.55, 0.48, 1),
+        roughness: 0.86,
         normalScale: 0.75,
-      ),
-      w2CastleIshigaki: _makePbr(
-        albedo: castleAlb,
-        normal: castleNrm,
-        baseColorFactor: Vector4(1, 0.89, 0.69, 1),
-        roughness: 0.88,
-        normalScale: 1.10,
-      ),
-      w2StoneQuoinCoping: _makePbr(
-        albedo: castleAlb,
-        normal: castleNrm,
-        baseColorFactor: Vector4(0.80, 0.76, 0.68, 1),
-        roughness: 0.84,
-        normalScale: 0.90,
       ),
       charredCedar: _makePbr(
         albedo: cedarAlb,
@@ -225,6 +258,20 @@ class TsumaWallMaterialPalette {
         baseColorFactor: Vector4(0.22, 0.18, 0.16, 1),
         roughness: 0.78,
         normalScale: 0.90,
+      ),
+      warmTimber: _makePbr(
+        albedo: cedarAlb,
+        normal: cedarNrm,
+        baseColorFactor: Vector4(0.62, 0.45, 0.31, 1),
+        roughness: 0.80,
+        normalScale: 0.92,
+      ),
+      boardwalkPlanks: _makePbr(
+        albedo: planksAlb,
+        normal: planksNrm,
+        baseColorFactor: Vector4(0.84, 0.70, 0.52, 1),
+        roughness: 0.82,
+        normalScale: 0.95,
       ),
       shikkuiPlaster: _makePbr(
         albedo: shikkuiAlb,
@@ -243,8 +290,8 @@ class TsumaWallMaterialPalette {
       smoothSlate: _makePbr(
         albedo: shikkuiAlb,
         normal: shikkuiNrm,
-        baseColorFactor: Vector4(0.052, 0.082, 0.138, 1),
-        roughness: 0.44,
+        baseColorFactor: Vector4(0.038, 0.064, 0.115, 1),
+        roughness: 0.58,
         normalScale: 0.28,
       ),
       windowShadow: _makePbr(
@@ -256,19 +303,9 @@ class TsumaWallMaterialPalette {
   }
 }
 
-/// Moss-free interior stone UV patches inside `castle_ishigaki.png`
-/// in glTF top-down texture coordinates (`v = 0` top, `v = 1` bottom).
-const List<(double, double, double, double)> _kGraniteQuoinPatches = [
-  (0.73, 0.17, 0.91, 0.30),
-  (0.27, 0.44, 0.45, 0.57),
-  (0.73, 0.43, 0.90, 0.56),
-  (0.45, 0.65, 0.62, 0.77),
-  (0.46, 0.04, 0.65, 0.14),
-];
-
-/// Plans continuous mitered wall flights from a planar XZ polyline, splitting
-/// into overlapping *dan-chigai* terrace steps only where terrain slope exceeds
-/// threshold while keeping level corners continuously mitered.
+/// Plans either one smooth terrain-following continuous sweep (default) or
+/// discrete *dan-chigai* stepped horizontal flights when `run.steppedFlights`
+/// is explicitly enabled.
 List<TsumaWallFlight> planMiteredWallFlights({
   required TsumaWallRunSpec run,
   required double Function(double x, double z) sampleGroundY,
@@ -277,27 +314,214 @@ List<TsumaWallFlight> planMiteredWallFlights({
     return const [];
   }
 
-  final isW2 = run.style == TsumaWallStyle.sanctuaryIshigaki;
-  final maxDelta = isW2 ? 0.90 : 0.55;
-  final minStepLen = isW2 ? 9.0 : 7.0;
+  if (run.steppedFlights) {
+    return _planSteppedFlights(run: run, sampleGroundY: sampleGroundY);
+  }
 
-  // 1. Subdivide long sloping edges wherever terrain delta exceeds maxDelta.
+  final maxStep = run.style == TsumaWallStyle.academyPilingBoardwalk
+      ? 3.2
+      : 2.6;
+  final smoothPts = _subdivideAndFilletPolyline(
+    run.pointsXZ,
+    roundedIndices: run.roundedCornerIndices.toSet(),
+    filletRadius: run.cornerFilletRadiusMeters,
+    maxStep: maxStep,
+  );
+  if (smoothPts.length < 2) {
+    return const [];
+  }
+
+  final n = smoothPts.length;
+  final geom = _computePolylineMetrics(smoothPts);
+
+  Vector2 vertexNormalAt(int i) {
+    if (i == 0) return geom.normals.first;
+    if (i == n - 1) return geom.normals.last;
+    return geom.miters[i].normalized();
+  }
+
+  late final List<double> baseYPerPoint;
+  List<double>? outerFootYPerPoint;
+
+  if (run.style == TsumaWallStyle.sanctuaryTerraceAshlar) {
+    final rawRim = List<double>.filled(n, 0);
+    final rawOut = List<double>.filled(n, 0);
+    for (var i = 0; i < n; i++) {
+      final p = smoothPts[i];
+      final outN = vertexNormalAt(i) * run.exteriorNormalSign;
+      final inN = -outN;
+      final yCenter = sampleGroundY(p.x, p.y);
+      final yIn0 = sampleGroundY(p.x + inN.x * 2.4, p.y + inN.y * 2.4);
+      final yIn1 = sampleGroundY(p.x + inN.x * 4.2, p.y + inN.y * 4.2);
+      final yIn2 = sampleGroundY(p.x + inN.x * 5.6, p.y + inN.y * 5.6);
+      final yOut = sampleGroundY(p.x + outN.x * 3.6, p.y + outN.y * 3.6);
+      rawRim[i] =
+          math.max(math.max(yCenter, yIn0), math.max(yIn1, yIn2)) + 0.02;
+      rawOut[i] = yOut - 0.35;
+    }
+    baseYPerPoint = _laplacianSmoothY(
+      rawRim,
+      passes: 4,
+      minPerPoint: [for (final r in rawRim) r - 0.03],
+    );
+    outerFootYPerPoint = [
+      for (var i = 0; i < n; i++)
+        math.min(rawOut[i], baseYPerPoint[i] - run.minTerraceHeightMeters),
+    ];
+  } else if (run.style == TsumaWallStyle.academyPilingBoardwalk) {
+    final rawDeck = List<double>.filled(n, 0);
+    for (var i = 0; i < n; i++) {
+      final p = smoothPts[i];
+      final inN = -vertexNormalAt(i) * run.exteriorNormalSign;
+      final yCenter = sampleGroundY(p.x, p.y);
+      final yIn1 = sampleGroundY(p.x + inN.x * 1.5, p.y + inN.y * 1.5);
+      final yIn2 = sampleGroundY(p.x + inN.x * 2.4, p.y + inN.y * 2.4);
+      final yOut = sampleGroundY(p.x - inN.x * 2.6, p.y - inN.y * 2.6);
+      rawDeck[i] = math.max(
+        math.max(yCenter + 1.20, yIn1 + 0.62),
+        math.max(yIn2 + 0.35, yOut + 1.30),
+      );
+    }
+    baseYPerPoint = _laplacianSmoothY(
+      rawDeck,
+      passes: 4,
+      minPerPoint: [for (final r in rawDeck) r - 0.08],
+    );
+  } else {
+    final rawY = List<double>.filled(n, 0);
+    for (var i = 0; i < n; i++) {
+      final p = smoothPts[i];
+      rawY[i] = sampleGroundY(p.x, p.y) - 0.04;
+    }
+    baseYPerPoint = _laplacianSmoothY(
+      rawY,
+      passes: 3,
+      minPerPoint: [for (final r in rawY) r - 0.14],
+    );
+  }
+
+  return [
+    TsumaWallFlight(
+      id: '${run.id}_f0',
+      style: run.style,
+      pointsXZ: smoothPts,
+      baseYPerPoint: baseYPerPoint,
+      outerFootYPerPoint: outerFootYPerPoint,
+      startOpen: true,
+      endOpen: true,
+      exteriorNormalSign: run.exteriorNormalSign,
+      stairFractions: run.stairFractions,
+      heightScale: run.heightScale,
+      widthScale: run.widthScale,
+      lateralOffsetMeters: 0,
+    ),
+  ];
+}
+
+List<double> _laplacianSmoothY(
+  List<double> raw, {
+  required int passes,
+  required List<double> minPerPoint,
+}) {
+  final n = raw.length;
+  var cur = List<double>.from(raw);
+  for (var p = 0; p < passes; p++) {
+    final next = List<double>.from(cur);
+    for (var i = 1; i < n - 1; i++) {
+      final avg = 0.25 * cur[i - 1] + 0.50 * cur[i] + 0.25 * cur[i + 1];
+      next[i] = math.max(minPerPoint[i], avg);
+    }
+    cur = next;
+  }
+  return cur;
+}
+
+List<Vector2> _subdivideAndFilletPolyline(
+  List<Vector2> anchors, {
+  required Set<int> roundedIndices,
+  required double filletRadius,
+  required double maxStep,
+}) {
+  final n = anchors.length;
+  final coarse = <Vector2>[Vector2.copy(anchors.first)];
+
+  for (var i = 1; i < n - 1; i++) {
+    final prev = anchors[i - 1];
+    final cur = anchors[i];
+    final next = anchors[i + 1];
+    final vIn = cur - prev;
+    final vOut = next - cur;
+    final lIn = vIn.length;
+    final lOut = vOut.length;
+
+    if (roundedIndices.contains(i) &&
+        filletRadius > 0.2 &&
+        lIn > 0.5 &&
+        lOut > 0.5) {
+      final tIn = vIn / lIn;
+      final tOut = vOut / lOut;
+      final dot = tIn.dot(tOut).clamp(-0.999, 0.999);
+      final turnAng = math.acos(dot);
+      if (turnAng > 0.08 && turnAng < math.pi - 0.08) {
+        final halfTan = math.tan(turnAng * 0.5);
+        final maxSetback = 0.38 * math.min(lIn, lOut);
+        final setback = math.min(maxSetback, filletRadius * halfTan);
+        final arcStart = cur - tIn * setback;
+        final arcEnd = cur + tOut * setback;
+        coarse.add(arcStart);
+        const arcSegs = 6;
+        for (var s = 1; s < arcSegs; s++) {
+          final u = s / arcSegs;
+          // Quadratic Bezier fillet tangent cleanly to both incoming legs.
+          final p01 = arcStart + (cur - arcStart) * u;
+          final p12 = cur + (arcEnd - cur) * u;
+          coarse.add(p01 + (p12 - p01) * u);
+        }
+        coarse.add(arcEnd);
+        continue;
+      }
+    }
+    coarse.add(Vector2.copy(cur));
+  }
+  coarse.add(Vector2.copy(anchors.last));
+
+  // Subdivide straight spans so terrain contours curve cleanly.
+  final out = <Vector2>[Vector2.copy(coarse.first)];
+  for (var i = 0; i < coarse.length - 1; i++) {
+    final a = coarse[i];
+    final b = coarse[i + 1];
+    final L = (b - a).length;
+    if (L < 0.04) continue;
+    final nSub = math.max(1, (L / maxStep).ceil());
+    for (var s = 1; s < nSub; s++) {
+      out.add(a + (b - a) * (s / nSub));
+    }
+    out.add(Vector2.copy(b));
+  }
+  return out;
+}
+
+List<TsumaWallFlight> _planSteppedFlights({
+  required TsumaWallRunSpec run,
+  required double Function(double x, double z) sampleGroundY,
+}) {
+  final isTerrace = run.style == TsumaWallStyle.sanctuaryTerraceAshlar;
+  final maxDelta = isTerrace ? 0.90 : 0.55;
+  final minStepLen = isTerrace ? 9.0 : 7.0;
+
   final subdivided = <Vector2>[Vector2.copy(run.pointsXZ.first)];
   for (var i = 0; i < run.pointsXZ.length - 1; i++) {
     final a = run.pointsXZ[i];
     final b = run.pointsXZ[i + 1];
     final d = b - a;
     final len = d.length;
-    if (len < 1e-4) {
-      continue;
-    }
+    if (len < 1e-4) continue;
     var sStart = 0.0;
     var minY = sampleGroundY(a.x, a.y);
     var maxY = minY;
     const step = 2.0;
     for (var s = step; s < len - 0.5; s += step) {
-      final t = s / len;
-      final p = a + d * t;
+      final p = a + d * (s / len);
       final y = sampleGroundY(p.x, p.y);
       minY = math.min(minY, y);
       maxY = math.max(maxY, y);
@@ -312,12 +536,8 @@ List<TsumaWallFlight> planMiteredWallFlights({
     }
     subdivided.add(Vector2.copy(b));
   }
+  if (subdivided.length < 2) return const [];
 
-  if (subdivided.length < 2) {
-    return const [];
-  }
-
-  // Sample ground min/max along each edge.
   final edgeCount = subdivided.length - 1;
   final edgeMinY = List<double>.filled(edgeCount, 0);
   final edgeMaxY = List<double>.filled(edgeCount, 0);
@@ -337,8 +557,6 @@ List<TsumaWallFlight> planMiteredWallFlights({
     edgeMaxY[e] = hi;
   }
 
-  // 2. Group consecutive edges with combined terrain delta <= maxDelta into
-  // continuous mitered flights.
   final rawFlights = <({List<Vector2> pts, double baseY})>[];
   var gStart = 0;
   var gMin = edgeMinY[0];
@@ -366,38 +584,29 @@ List<TsumaWallFlight> planMiteredWallFlights({
     baseY: gMax - 0.06,
   ));
 
-  // 3. Resolve dan-chigai stepped junctions cleanly at pStep with zero
-  // overlapping tuck on straight runs (angled bends still wrap cornerCover).
   final nFlights = rawFlights.length;
   final ptsPerFlight = [
     for (final f in rawFlights) [for (final p in f.pts) Vector2.copy(p)],
   ];
   final startOpen = List<bool>.filled(nFlights, true);
   final endOpen = List<bool>.filled(nFlights, true);
-  final cornerCover = (isW2 ? 0.78 : 0.55) * run.widthScale;
+  final cornerCover = (isTerrace ? 0.78 : 0.55) * run.widthScale;
 
   for (var i = 0; i < nFlights - 1; i++) {
     final ptsA = ptsPerFlight[i];
     final ptsB = ptsPerFlight[i + 1];
     final tIn = (ptsA.last - ptsA[ptsA.length - 2]).normalized();
     final tOut = (ptsB[1] - ptsB.first).normalized();
-    final dot = tIn.dot(tOut).clamp(-1.0, 1.0);
-    final angleRad = math.acos(dot);
+    final angleRad = math.acos(tIn.dot(tOut).clamp(-1.0, 1.0));
     final angledStep = angleRad > (15.0 * math.pi / 180.0);
 
     if (rawFlights[i + 1].baseY > rawFlights[i].baseY) {
-      // Stepping UP: lower flight i abuts higher flight i+1 cleanly at pStep.
       endOpen[i] = false;
       startOpen[i + 1] = true;
-      if (angledStep) {
-        ptsB.first -= tOut * cornerCover;
-      }
+      if (angledStep) ptsB.first -= tOut * cornerCover;
     } else {
-      // Stepping DOWN: lower flight i+1 abuts higher flight i cleanly at pStep.
       endOpen[i] = true;
-      if (angledStep) {
-        ptsA.last += tIn * cornerCover;
-      }
+      if (angledStep) ptsA.last += tIn * cornerCover;
       startOpen[i + 1] = false;
     }
   }
@@ -408,9 +617,14 @@ List<TsumaWallFlight> planMiteredWallFlights({
         id: '${run.id}_f$i',
         style: run.style,
         pointsXZ: ptsPerFlight[i],
-        baseY: rawFlights[i].baseY,
+        baseYPerPoint: List<double>.filled(
+          ptsPerFlight[i].length,
+          rawFlights[i].baseY,
+        ),
         startOpen: startOpen[i],
         endOpen: endOpen[i],
+        exteriorNormalSign: run.exteriorNormalSign,
+        isSmoothTerrainRun: false,
         heightScale: run.heightScale,
         widthScale: run.widthScale,
         lateralOffsetMeters: 0,
@@ -432,7 +646,7 @@ Future<Node> buildMiteredWallsNode({
       sampleGroundY: sampleGroundY,
     );
     for (final flight in flights) {
-      appendMiteredWallFlight(buffers, flight);
+      appendMiteredWallFlight(buffers, flight, sampleGroundY: sampleGroundY);
     }
   }
 
@@ -447,26 +661,22 @@ Future<Node> buildMiteredWallsNode({
   }
 
   addBucket(
-    'tsuma_g07_w1_stone_plinth',
-    buffers.w1StonePlinth,
-    mat.w1StonePlinth,
+    'tsuma_g07_ashlar_terrace',
+    buffers.ashlarTerrace,
+    mat.ashlarTerrace,
   );
   addBucket(
-    'tsuma_g07_w1_stone_coping',
-    buffers.w1StoneCoping,
-    mat.w1StoneCoping,
-  );
-  addBucket(
-    'tsuma_g07_w2_ishigaki',
-    buffers.w2CastleIshigaki,
-    mat.w2CastleIshigaki,
-  );
-  addBucket(
-    'tsuma_g07_w2_quoins_coping',
-    buffers.w2StoneQuoinCoping,
-    mat.w2StoneQuoinCoping,
+    'tsuma_g07_dressed_granite',
+    buffers.dressedGranite,
+    mat.dressedGranite,
   );
   addBucket('tsuma_g07_charred_cedar', buffers.charredCedar, mat.charredCedar);
+  addBucket('tsuma_g07_warm_timber', buffers.warmTimber, mat.warmTimber);
+  addBucket(
+    'tsuma_g07_boardwalk_planks',
+    buffers.boardwalkPlanks,
+    mat.boardwalkPlanks,
+  );
   addBucket(
     'tsuma_g07_shikkui_plaster',
     buffers.shikkuiPlaster,
@@ -479,20 +689,35 @@ Future<Node> buildMiteredWallsNode({
   return markSubtreeShadowStatic(root);
 }
 
-/// Appends one continuous mitered [flight] directly into [buffers].
+/// Appends one continuous or stepped [flight] directly into [buffers].
 void appendMiteredWallFlight(
   TsumaWallMeshBuffers buffers,
-  TsumaWallFlight flight,
-) {
+  TsumaWallFlight flight, {
+  double Function(double x, double z)? sampleGroundY,
+}) {
   if (flight.pointsXZ.length < 2) {
     return;
   }
 
-  // Deduplicate accidental near-zero segments while keeping flight endpoints.
-  final cleanPts = <Vector2>[Vector2.copy(flight.pointsXZ.first)];
-  for (var i = 1; i < flight.pointsXZ.length; i++) {
-    if ((flight.pointsXZ[i] - cleanPts.last).length > 0.05) {
-      cleanPts.add(Vector2.copy(flight.pointsXZ[i]));
+  final cleanPts = <Vector2>[];
+  final cleanY = <double>[];
+  final cleanFootY = flight.outerFootYPerPoint != null ? <double>[] : null;
+  for (var i = 0; i < flight.pointsXZ.length; i++) {
+    final p = flight.pointsXZ[i];
+    final y = i < flight.baseYPerPoint.length
+        ? flight.baseYPerPoint[i]
+        : flight.baseY;
+    if (cleanPts.isEmpty ||
+        i == flight.pointsXZ.length - 1 ||
+        (p - cleanPts.last).length > 0.05) {
+      cleanPts.add(Vector2.copy(p));
+      cleanY.add(y);
+      if (cleanFootY != null) {
+        final fy = i < flight.outerFootYPerPoint!.length
+            ? flight.outerFootYPerPoint![i]
+            : y - 4.8;
+        cleanFootY.add(fy);
+      }
     }
   }
   if (cleanPts.length < 2) {
@@ -506,67 +731,85 @@ void appendMiteredWallFlight(
   ];
   final geom = _computePolylineMetrics(pts);
 
-  if (flight.style == TsumaWallStyle.estateTsujibei) {
-    _appendEstateTsujibeiFlight(buffers, flight, pts, geom);
-  } else {
-    _appendSanctuaryIshigakiFlight(buffers, flight, pts, geom);
+  switch (flight.style) {
+    case TsumaWallStyle.estateTsujibeiPlaster:
+      _appendEstateWallFlight(
+        buffers,
+        flight,
+        pts,
+        cleanY,
+        geom,
+        withWainscot: false,
+      );
+    case TsumaWallStyle.estateTsujibeiWainscot:
+      _appendEstateWallFlight(
+        buffers,
+        flight,
+        pts,
+        cleanY,
+        geom,
+        withWainscot: true,
+      );
+    case TsumaWallStyle.sanctuaryTerraceAshlar:
+      _appendSanctuaryTerraceFlight(
+        buffers,
+        flight,
+        pts,
+        cleanY,
+        cleanFootY ?? [for (final y in cleanY) y - 4.8],
+        geom,
+      );
+    case TsumaWallStyle.academyPilingBoardwalk:
+      _appendAcademyBoardwalkFlight(
+        buffers,
+        flight,
+        pts,
+        cleanY,
+        geom,
+        sampleGroundY: sampleGroundY,
+      );
   }
 }
 
 // ---------------------------------------------------------------------------
-// KIT W1: ESTATE TSUJIBEI CONTINUOUS MITERED WALL
+// KIT W1: ESTATE TSUJIBEI CONTINUOUS TERRAIN-FOLLOWING WALL (OPTION 1A / 1B)
 // ---------------------------------------------------------------------------
-void _appendEstateTsujibeiFlight(
+void _appendEstateWallFlight(
   TsumaWallMeshBuffers b,
   TsumaWallFlight flight,
   List<Vector2> pts,
-  _PolylineMetrics geom,
-) {
+  List<double> yBase,
+  _PolylineMetrics geom, {
+  required bool withWainscot,
+}) {
   final nPts = pts.length;
-  final baseY = flight.baseY;
   final hs = flight.heightScale;
   final ws = flight.widthScale;
-  double dy(double z) => baseY + (z > 0 ? z * hs : z);
+  double dy(double base, double z) => base + (z > 0 ? z * hs : z);
 
-  // 1. Full-depth battered mossy granite plinth (-2.80 .. +0.64 m)
-  final stoneProf = <(double, double)>[
-    (-0.56 * ws, dy(-2.80)),
-    (0.56 * ws, dy(-2.80)),
-    (0.48 * ws, dy(0.64)),
-    (-0.48 * ws, dy(0.64)),
-  ];
-  _addSweptClosedStrip(
-    b.w1StonePlinth,
+  // 1. Slim ~22 cm fine cut-ashlar curb (extending deeply underground)
+  _addTerrainSweptStrip(
+    b.ashlarTerrace,
     pts,
     geom,
-    stoneProf,
-    uScale: 0.45,
-    vScale: 0.45,
+    yBase,
+    (i, p, bz) => [
+      (-0.46 * ws, dy(bz, -1.50)),
+      (0.46 * ws, dy(bz, -1.50)),
+      (0.44 * ws, dy(bz, 0.19)),
+      (0.39 * ws, dy(bz, 0.240)),
+      (-0.39 * ws, dy(bz, 0.240)),
+      (-0.44 * ws, dy(bz, 0.19)),
+    ],
+    uScale: 0.52,
+    vScale: 0.52,
+    levelWorldV: true,
+    vRefList: yBase,
     capStart: flight.startOpen,
     capEnd: flight.endOpen,
   );
 
-  // 2. Cut granite water-table coping (+0.64 .. +0.74 m), subdivided per slab
-  final copingProf = <(double, double)>[
-    (-0.53 * ws, dy(0.64)),
-    (0.53 * ws, dy(0.64)),
-    (0.51 * ws, dy(0.71)),
-    (0.46 * ws, dy(0.74)),
-    (-0.46 * ws, dy(0.74)),
-    (-0.51 * ws, dy(0.71)),
-  ];
-  _addSweptClosedStrip(
-    b.w1StoneCoping,
-    pts,
-    geom,
-    copingProf,
-    slabPatches: _kGraniteQuoinPatches,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-
-  // Inset trim/wainscot sweeps by +0.025 m ONLY on open ends so they sit
-  // inside corner/end hashira posts, while keeping closed abutting ends flush.
+  // 2. Cedar ground sill (+0.242 .. +0.340 m)
   final trimPts = _insetOpenEnds(
     pts,
     geom,
@@ -574,50 +817,16 @@ void _appendEstateTsujibeiFlight(
     flight.endOpen ? 0.025 : 0.0,
   );
   final trimGeom = _computePolylineMetrics(trimPts);
-
-  // 3. Charred-cedar lower tate-ita wainscotting
-  _addSweptClosedStrip(
+  _addTerrainSweptStrip(
     b.charredCedar,
     trimPts,
     trimGeom,
-    [
-      (-0.44 * ws, dy(0.742)),
-      (0.44 * ws, dy(0.742)),
-      (0.44 * ws, dy(0.86)),
-      (-0.44 * ws, dy(0.86)),
-    ],
-    uScale: 0.55,
-    vScale: 0.55,
-    capStart: false,
-    capEnd: false,
-  );
-  _addSweptClosedStrip(
-    b.charredCedar,
-    trimPts,
-    trimGeom,
-    [
-      (-0.40 * ws, dy(0.86)),
-      (0.40 * ws, dy(0.86)),
-      (0.40 * ws, dy(1.44)),
-      (-0.40 * ws, dy(1.44)),
-    ],
-    uScale: 0.80,
-    vScale: 0.80,
-    swapUv: true,
-    capStart: false,
-    capEnd: false,
-  );
-  _addSweptClosedStrip(
-    b.charredCedar,
-    trimPts,
-    trimGeom,
-    [
-      (-0.46 * ws, dy(1.43)),
-      (0.46 * ws, dy(1.43)),
-      (0.46 * ws, dy(1.49)),
-      (0.42 * ws, dy(1.53)),
-      (-0.42 * ws, dy(1.53)),
-      (-0.46 * ws, dy(1.49)),
+    yBase,
+    (i, p, bz) => [
+      (-0.43 * ws, dy(bz, 0.242)),
+      (0.43 * ws, dy(bz, 0.242)),
+      (0.43 * ws, dy(bz, 0.340)),
+      (-0.43 * ws, dy(bz, 0.340)),
     ],
     uScale: 0.55,
     vScale: 0.55,
@@ -625,329 +834,1294 @@ void _appendEstateTsujibeiFlight(
     capEnd: false,
   );
 
-  // 4. Shikkui plaster core + gable peak + mid tie beam + top plate
-  _addSweptClosedStrip(
-    b.shikkuiPlaster,
-    pts,
-    geom,
-    [
-      (-0.37 * ws, dy(1.535)),
-      (0.37 * ws, dy(1.535)),
-      (0.37 * ws, dy(2.74)),
-      (0.00, dy(3.28)),
-      (-0.37 * ws, dy(2.74)),
-    ],
-    uScale: 0.34,
-    vScale: 0.34,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-  _addSweptClosedStrip(
-    b.charredCedar,
-    trimPts,
-    trimGeom,
-    [
-      (-0.41 * ws, dy(2.40)),
-      (0.41 * ws, dy(2.40)),
-      (0.41 * ws, dy(2.50)),
-      (-0.41 * ws, dy(2.50)),
-    ],
-    uScale: 0.55,
-    vScale: 0.55,
-    capStart: false,
-    capEnd: false,
-  );
-  _addSweptClosedStrip(
-    b.charredCedar,
-    trimPts,
-    trimGeom,
-    [
-      (-0.43 * ws, dy(2.66)),
-      (0.43 * ws, dy(2.66)),
-      (0.43 * ws, dy(2.78)),
-      (-0.43 * ws, dy(2.78)),
-    ],
-    uScale: 0.55,
-    vScale: 0.55,
-    capStart: false,
-    capEnd: false,
-  );
-
-  // Corner & open-end hashira posts (vertical grain, angle-invariant corners)
-  _emitCornerAndEndPosts(
-    b.charredCedar,
-    pts: pts,
-    geom: geom,
-    startOpen: flight.startOpen,
-    endOpen: flight.endOpen,
-    postCenterY: dy(1.74),
-    postHeight: 1.98 * hs,
-    postSize: 0.16,
-    cornerPlasterHalfW: 0.37 * ws,
-    lowerEndSealCenterY: dy(1.135),
-    lowerEndSealHeight: 0.78 * hs,
-    lowerEndSealWidth: 0.78 * ws,
-  );
-
-  // 5. Concave kawara roof + soffit fascia + stepped mune ridge
-  final fasciaPts = _extendOpenEnds(
-    pts,
-    geom,
-    flight.startOpen ? 0.165 : 0.0,
-    flight.endOpen ? 0.165 : 0.0,
-  );
-  final roofPts = _extendOpenEnds(
-    pts,
-    geom,
-    flight.startOpen ? 0.235 : 0.0,
-    flight.endOpen ? 0.235 : 0.0,
-  );
-  final munePts = _extendOpenEnds(
-    pts,
-    geom,
-    flight.startOpen ? 0.270 : 0.0,
-    flight.endOpen ? 0.270 : 0.0,
-  );
-
-  _addSweptClosedStrip(
-    b.charredCedar,
-    fasciaPts,
-    _computePolylineMetrics(fasciaPts),
-    [
-      (-0.95 * ws, dy(2.73)),
-      (-0.65 * ws, dy(2.87)),
-      (-0.36 * ws, dy(3.04)),
-      (0.00, dy(3.34)),
-      (0.36 * ws, dy(3.04)),
-      (0.65 * ws, dy(2.87)),
-      (0.95 * ws, dy(2.73)),
-      (0.96 * ws, dy(2.79)),
-      (0.65 * ws, dy(2.94)),
-      (0.34 * ws, dy(3.15)),
-      (0.00, dy(3.39)),
-      (-0.34 * ws, dy(3.15)),
-      (-0.65 * ws, dy(2.94)),
-      (-0.96 * ws, dy(2.79)),
-    ],
-    uScale: 0.55,
-    vScale: 0.55,
-    concavePairs: 6,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-
-  _addSweptClosedStrip(
-    b.kawaraTile,
-    roofPts,
-    _computePolylineMetrics(roofPts),
-    [
-      (-0.98 * ws, dy(2.81)),
-      (-0.66 * ws, dy(2.96)),
-      (-0.34 * ws, dy(3.18)),
-      (0.00, dy(3.43)),
-      (0.34 * ws, dy(3.18)),
-      (0.66 * ws, dy(2.96)),
-      (0.98 * ws, dy(2.81)),
-      (0.98 * ws, dy(2.86)),
-      (0.66 * ws, dy(3.01)),
-      (0.34 * ws, dy(3.23)),
-      (0.00, dy(3.47)),
-      (-0.34 * ws, dy(3.23)),
-      (-0.66 * ws, dy(3.01)),
-      (-0.98 * ws, dy(2.86)),
-    ],
-    uScale: 0.45,
-    vScale: 0.75,
-    concavePairs: 6,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-
-  _addSweptClosedStrip(
-    b.smoothSlate,
-    munePts,
-    _computePolylineMetrics(munePts),
-    [
-      (-0.115 * ws, dy(3.45)),
-      (0.115 * ws, dy(3.45)),
-      (0.108 * ws, dy(3.52)),
-      (0.088 * ws, dy(3.535)),
-      (0.078 * ws, dy(3.56)),
-      (0.056 * ws, dy(3.60)),
-      (0.00, dy(3.622)),
-      (-0.056 * ws, dy(3.60)),
-      (-0.078 * ws, dy(3.56)),
-      (-0.088 * ws, dy(3.535)),
-      (-0.108 * ws, dy(3.52)),
-    ],
-    uScale: 0.60,
-    vScale: 0.60,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-
-  double slopeZ(double w) =>
-      _lerpPiecewise(w, const [
-        (0.06, 3.458),
-        (0.35, 3.230),
-        (0.67, 3.015),
-        (1.00, 2.852),
-      ]) *
-      hs;
-
-  final ribProf = <(double, double)>[
-    (-0.036 * ws, -0.005),
-    (-0.020 * ws, 0.028 * hs),
-    (0.020 * ws, 0.028 * hs),
-    (0.036 * ws, -0.005),
-  ];
-
-  // 6. Segment bay posts, wainscot battens, exposed taruki rafters & 3D tiles
-  for (var k = 0; k < nPts - 1; k++) {
-    final p0 = pts[k];
-    final tk = geom.tangents[k];
-    final nk = geom.normals[k];
-    final L = geom.segLengths[k];
-    final t3 = Vector3(tk.x, 0, tk.y);
-    final n3 = Vector3(nk.x, 0, nk.y);
+  late final double plasterBot;
+  if (withWainscot) {
+    // Option 1B: short ~0.60 m charred-cedar vertical wainscot + beveled rail
+    _addTerrainSweptStrip(
+      b.charredCedar,
+      trimPts,
+      trimGeom,
+      yBase,
+      (i, p, bz) => [
+        (-0.40 * ws, dy(bz, 0.342)),
+        (0.40 * ws, dy(bz, 0.342)),
+        (0.40 * ws, dy(bz, 0.900)),
+        (-0.40 * ws, dy(bz, 0.900)),
+      ],
+      uScale: 0.80,
+      vScale: 0.80,
+      swapUv: true,
+      capStart: false,
+      capEnd: false,
+    );
+    _addTerrainSweptStrip(
+      b.charredCedar,
+      trimPts,
+      trimGeom,
+      yBase,
+      (i, p, bz) => [
+        (-0.44 * ws, dy(bz, 0.902)),
+        (0.44 * ws, dy(bz, 0.902)),
+        (0.44 * ws, dy(bz, 0.942)),
+        (0.40 * ws, dy(bz, 0.980)),
+        (-0.40 * ws, dy(bz, 0.980)),
+        (-0.44 * ws, dy(bz, 0.942)),
+      ],
+      uScale: 0.55,
+      vScale: 0.55,
+      capStart: false,
+      capEnd: false,
+    );
+    // Vertical battens spaced cleanly along smooth arc length
+    final nBat = math.max(6, (geom.totalS / 0.50).floor());
     final up3 = Vector3(0, 1, 0);
-
-    final (pLo, pHi) = _safeSBounds(pts, geom, k, 0.44 * ws, 0.35);
-    if (pHi > pLo + 0.5) {
-      final nBays = math.max(1, ((pHi - pLo) / 2.6).round());
-      for (var bi = 1; bi < nBays; bi++) {
-        final s = pLo + (pHi - pLo) * (bi / nBays);
-        final pos = p0 + tk * s;
+    for (var ib = 1; ib < nBat; ib++) {
+      final sq = geom.totalS * (ib / nBat);
+      if (_isNearSharpCorner(geom, sq, 0.36)) continue;
+      final smp = _samplePolylineAtS(pts, yBase, geom, sq);
+      final t3 = Vector3(smp.tangent.x, 0, smp.tangent.y);
+      final n3 = Vector3(smp.normal.x, 0, smp.normal.y);
+      for (final side in const [-1.0, 1.0]) {
+        final bp = smp.posXZ + smp.normal * (side * 0.412 * ws);
         _addOrientedBox(
           b.charredCedar,
-          center: Vector3(pos.x, dy(2.10), pos.y),
+          center: Vector3(bp.x, dy(smp.y, 0.62), bp.y),
           xAxis: t3,
           yAxis: up3,
           zAxis: n3,
-          sx: 0.16,
-          sy: 1.24 * hs,
-          sz: 0.84 * ws,
-          uvScale: 0.55,
+          sx: 0.040,
+          sy: 0.54 * hs,
+          sz: 0.024,
+          uvScale: 0.75,
           verticalGrain: true,
         );
       }
     }
+    plasterBot = 0.982;
+  } else {
+    plasterBot = 0.342;
+  }
 
-    for (final side in const [-1.0, 1.0]) {
-      final (bLo, bHi) = _safeSBounds(pts, geom, k, side * 0.42 * ws, 0.22);
-      if (bHi > bLo + 0.3) {
-        final cnt = math.max(2, ((bHi - bLo) / 0.48).floor());
-        for (var ib = 0; ib <= cnt; ib++) {
-          final s = bLo + (bHi - bLo) * (ib / cnt);
-          final pos = p0 + tk * s + nk * (side * 0.412 * ws);
+  // 3. Cream shikkui plaster panel + tie beam + top plate
+  _addTerrainSweptStrip(
+    b.shikkuiPlaster,
+    pts,
+    geom,
+    yBase,
+    (i, p, bz) => [
+      (-0.37 * ws, dy(bz, plasterBot)),
+      (0.37 * ws, dy(bz, plasterBot)),
+      (0.37 * ws, dy(bz, 2.74)),
+      (0.00, dy(bz, 3.28)),
+      (-0.37 * ws, dy(bz, 2.74)),
+    ],
+    uScale: 0.34,
+    vScale: 0.34,
+    levelWorldV: true,
+    vRefList: yBase,
+    capStart: flight.startOpen,
+    capEnd: flight.endOpen,
+  );
+  _addTerrainSweptStrip(
+    b.charredCedar,
+    trimPts,
+    trimGeom,
+    yBase,
+    (i, p, bz) => [
+      (-0.41 * ws, dy(bz, 2.18)),
+      (0.41 * ws, dy(bz, 2.18)),
+      (0.41 * ws, dy(bz, 2.28)),
+      (-0.41 * ws, dy(bz, 2.28)),
+    ],
+    uScale: 0.55,
+    vScale: 0.55,
+    capStart: false,
+    capEnd: false,
+  );
+  _addTerrainSweptStrip(
+    b.charredCedar,
+    trimPts,
+    trimGeom,
+    yBase,
+    (i, p, bz) => [
+      (-0.43 * ws, dy(bz, 2.66)),
+      (0.43 * ws, dy(bz, 2.66)),
+      (0.43 * ws, dy(bz, 2.78)),
+      (-0.43 * ws, dy(bz, 2.78)),
+    ],
+    uScale: 0.55,
+    vScale: 0.55,
+    capStart: false,
+    capEnd: false,
+  );
+
+  // Corner & open-end hashira posts (full wall height above sill)
+  _emitContinuousCornerAndEndPosts(
+    b.charredCedar,
+    pts: pts,
+    yBase: yBase,
+    geom: geom,
+    startOpen: flight.startOpen,
+    endOpen: flight.endOpen,
+    postBotZ: 0.345 * hs,
+    postTopZ: 2.735 * hs,
+    postSize: 0.16,
+    postHalfW: 0.385 * ws,
+    endSealBotZ: withWainscot ? 0.345 * hs : null,
+    endSealTopZ: withWainscot ? 0.985 * hs : null,
+    endSealWidth: withWainscot ? 0.80 * ws : null,
+  );
+
+  // Regular plumb bay posts spaced evenly between sharp corners/ends
+  final bayPostBot = (withWainscot ? 0.985 : 0.345) * hs;
+  final bayPostTop = 2.655 * hs;
+  final up3 = Vector3(0, 1, 0);
+  final marks = _sharpCornerMarks(nPts, geom);
+  for (var mi = 0; mi < marks.length - 1; mi++) {
+    final sA = geom.cumS[marks[mi]];
+    final sB = geom.cumS[marks[mi + 1]];
+    final span = sB - sA;
+    if (span <= 1.2) continue;
+    final nBays = math.max(1, (span / 2.65).round());
+    for (var bi = 1; bi < nBays; bi++) {
+      final sq = sA + span * (bi / nBays);
+      final smp = _samplePolylineAtS(pts, yBase, geom, sq);
+      final t3 = Vector3(smp.tangent.x, 0, smp.tangent.y);
+      final n3 = Vector3(smp.normal.x, 0, smp.normal.y);
+      _addOrientedBox(
+        b.charredCedar,
+        center: Vector3(
+          smp.posXZ.x,
+          smp.y + 0.5 * (bayPostBot + bayPostTop),
+          smp.posXZ.y,
+        ),
+        xAxis: t3,
+        yAxis: up3,
+        zAxis: n3,
+        sx: 0.15,
+        sy: bayPostTop - bayPostBot,
+        sz: 0.80 * ws,
+        uvScale: 0.55,
+        verticalGrain: true,
+      );
+    }
+  }
+
+  _emitContinuousRoofAndDetails(
+    b,
+    pts: pts,
+    yBase: yBase,
+    geom: geom,
+    eaveHalfW: 0.98 * ws,
+    eaveBaseZ: 2.76 * hs,
+    ridgeZ: 3.45 * hs,
+    muneH: 0.18 * hs,
+    muneW: 0.115 * ws,
+    postTopZ: 2.72 * hs,
+    postHalfW: 0.38 * ws,
+    rafterPitch: 0.46,
+    ribPitch: 0.33,
+    startOpen: flight.startOpen,
+    endOpen: flight.endOpen,
+    gableScale: 1,
+    hs: hs,
+    ws: ws,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// KIT W2: TEMPLE TO AMATERASU ELEVATED FINE-ASHLAR TERRACE + PARAPET
+// ---------------------------------------------------------------------------
+void _appendSanctuaryTerraceFlight(
+  TsumaWallMeshBuffers b,
+  TsumaWallFlight flight,
+  List<Vector2> pts,
+  List<double> rimY,
+  List<double> footY,
+  _PolylineMetrics geom,
+) {
+  final nPts = pts.length;
+  final hs = flight.heightScale;
+  final ws = flight.widthScale;
+  final sOut = flight.exteriorNormalSign >= 0 ? 1.0 : -1.0;
+
+  double terraceOuterW(double y, double fY, double rY) {
+    final zBotRef = fY - 1.80;
+    final span = math.max(0.10, rY - zBotRef);
+    final exposedH = span.clamp(3.0, 9.0);
+    final topW = 0.62 * ws;
+    final botW = (0.62 + 0.21 * exposedH) * ws;
+    final t = ((y - zBotRef) / span).clamp(0.0, 1.0);
+    return topW + (botW - topW) * math.pow(1.0 - t, 1.35);
+  }
+
+  List<(double, double)> orientProfile(List<(double, double)> outwardFirst) {
+    final mapped = [for (final (wOut, y) in outwardFirst) (sOut * wOut, y)];
+    return sOut >= 0 ? mapped : mapped.reversed.toList();
+  }
+
+  // 1. Asymmetric battered fine-ashlar retaining terrace (outside cliff only!)
+  _addTerrainSweptStrip(
+    b.ashlarTerrace,
+    pts,
+    geom,
+    rimY,
+    (i, p, rz) {
+      final fY = footY[i];
+      final zBot = fY - 1.80;
+      final prof = <(double, double)>[
+        (-0.56 * ws, zBot),
+        for (final tf in const [0.0, 0.25, 0.50, 0.75, 1.0])
+          (
+            terraceOuterW(zBot + (rz - zBot) * tf, fY, rz),
+            zBot + (rz - zBot) * tf,
+          ),
+        (-0.54 * ws, rz),
+      ];
+      return orientProfile(prof);
+    },
+    uScale: 0.68,
+    vScale: 0.68,
+    levelWorldV: true,
+    vRefList: rimY,
+    capStart: flight.startOpen,
+    capEnd: flight.endOpen,
+  );
+
+  // 2. Solid dressed granite rim coping flush with interior courtyard
+  _addTerrainSweptStrip(
+    b.dressedGranite,
+    pts,
+    geom,
+    rimY,
+    (i, p, rz) => orientProfile([
+      (-0.56 * ws, rz + 0.002),
+      (0.67 * ws, rz + 0.002),
+      (0.65 * ws, rz + 0.090),
+      (0.57 * ws, rz + 0.140),
+      (-0.50 * ws, rz + 0.140),
+      (-0.55 * ws, rz + 0.090),
+    ]),
+    uScale: 0.55,
+    vScale: 0.55,
+    capStart: flight.startOpen,
+    capEnd: flight.endOpen,
+  );
+
+  // 2b. Paved sanctuary perimeter walkway hiding interior scarp transition
+  _addTerrainSweptStrip(
+    b.dressedGranite,
+    pts,
+    geom,
+    rimY,
+    (i, p, rz) => orientProfile([
+      (-4.20 * ws, rz - 2.80),
+      (-0.57 * ws, rz - 2.80),
+      (-0.57 * ws, rz + 0.095),
+      (-3.80 * ws, rz + 0.095),
+      (-4.20 * ws, rz - 0.65),
+    ]),
+    uScale: 0.45,
+    vScale: 0.45,
+    capStart: flight.startOpen,
+    capEnd: flight.endOpen,
+  );
+
+  // 3. Full-height solid dressed sangi-zumi quoins on convex outer corners
+  for (var ci = 1; ci < nPts - 1; ci++) {
+    if (!geom.sharpCorner[ci]) continue;
+    // Convex exterior corner iff turnSign matches outward exterior normal sign.
+    if (geom.turnSigns[ci] * sOut < 0.5) continue;
+
+    final p = pts[ci];
+    final rz = rimY[ci];
+    final fY = footY[ci];
+    final mOut = geom.miters[ci] * sOut;
+    final nInOut = geom.normals[ci - 1] * sOut;
+    final nOutOut = geom.normals[ci] * sOut;
+    final tIn = geom.tangents[ci - 1];
+    final tOut = geom.tangents[ci];
+    final lenIn = geom.segLengths[ci - 1];
+    final lenOut = geom.segLengths[ci];
+
+    final zQBot = fY - 0.30;
+    final exposedH = (rz - 0.012) - zQBot;
+    if (exposedH < 1.2) continue;
+    final nCourses = (exposedH / 0.44).round().clamp(8, 14);
+    final courseH = exposedH / nCourses;
+
+    for (var c = 0; c < nCourses; c++) {
+      final y0 = zQBot + c * courseH + 0.010;
+      final y1 = math.min(rz - 0.012, zQBot + (c + 1) * courseH - 0.010);
+      if (y1 <= y0 + 0.04) continue;
+      final wb = terraceOuterW(y0, fY, rz) + 0.040 * ws;
+      final wt = terraceOuterW(y1, fY, rz) + 0.040 * ws;
+      const wBur = 0.22;
+      final lIn = math.min(c.isEven ? 0.84 : 0.44, 0.38 * lenIn);
+      final lOut = math.min(c.isEven ? 0.44 : 0.84, 0.38 * lenOut);
+      const uvBox = (0.15, 0.15, 0.85, 0.85);
+
+      final q0b = p + mOut * wb;
+      final q3b = p + mOut * wBur;
+      final q1b = p - tIn * lIn + nInOut * wb;
+      final q2b = p - tIn * lIn + nInOut * wBur;
+      final q0t = p + mOut * wt;
+      final q3t = p + mOut * wBur;
+      final q1t = p - tIn * lIn + nInOut * wt;
+      final q2t = p - tIn * lIn + nInOut * wBur;
+      _addBatteredQuadPrism(
+        b.dressedGranite,
+        botXZ: [q0b, q1b, q2b, q3b],
+        topXZ: [q0t, q1t, q2t, q3t],
+        yBot: y0,
+        yTop: y1,
+        uvBox: uvBox,
+      );
+
+      final q5b = p + tOut * lOut + nOutOut * wb;
+      final q4b = p + tOut * lOut + nOutOut * wBur;
+      final q5t = p + tOut * lOut + nOutOut * wt;
+      final q4t = p + tOut * lOut + nOutOut * wBur;
+      _addBatteredQuadPrism(
+        b.dressedGranite,
+        botXZ: [q0b, q3b, q4b, q5b],
+        topXZ: [q0t, q3t, q4t, q5t],
+        yBot: y0,
+        yTop: y1,
+        uvBox: uvBox,
+      );
+    }
+  }
+
+  // 4. Upper continuous parapet wall riding along courtyard rim (+0.14..+1.52)
+  final trimPts = _insetOpenEnds(
+    pts,
+    geom,
+    flight.startOpen ? 0.025 : 0.0,
+    flight.endOpen ? 0.025 : 0.0,
+  );
+  final trimGeom = _computePolylineMetrics(trimPts);
+  _addTerrainSweptStrip(
+    b.charredCedar,
+    trimPts,
+    trimGeom,
+    rimY,
+    (i, p, rz) => [
+      (-0.46 * ws, rz + 0.142 * hs),
+      (0.46 * ws, rz + 0.142 * hs),
+      (0.46 * ws, rz + 0.280 * hs),
+      (-0.46 * ws, rz + 0.280 * hs),
+    ],
+    uScale: 0.55,
+    vScale: 0.55,
+    capStart: false,
+    capEnd: false,
+  );
+  _addTerrainSweptStrip(
+    b.shikkuiPlaster,
+    pts,
+    geom,
+    rimY,
+    (i, p, rz) => [
+      (-0.40 * ws, rz + 0.282 * hs),
+      (0.40 * ws, rz + 0.282 * hs),
+      (0.40 * ws, rz + 1.48 * hs),
+      (0.00, rz + 2.02 * hs),
+      (-0.40 * ws, rz + 1.48 * hs),
+    ],
+    uScale: 0.34,
+    vScale: 0.34,
+    levelWorldV: true,
+    vRefList: rimY,
+    capStart: flight.startOpen,
+    capEnd: flight.endOpen,
+  );
+  _addTerrainSweptStrip(
+    b.charredCedar,
+    trimPts,
+    trimGeom,
+    rimY,
+    (i, p, rz) => [
+      (-0.44 * ws, rz + 1.12 * hs),
+      (0.44 * ws, rz + 1.12 * hs),
+      (0.44 * ws, rz + 1.22 * hs),
+      (-0.44 * ws, rz + 1.22 * hs),
+    ],
+    uScale: 0.55,
+    vScale: 0.55,
+    capStart: false,
+    capEnd: false,
+  );
+  _addTerrainSweptStrip(
+    b.charredCedar,
+    trimPts,
+    trimGeom,
+    rimY,
+    (i, p, rz) => [
+      (-0.46 * ws, rz + 1.40 * hs),
+      (0.46 * ws, rz + 1.40 * hs),
+      (0.46 * ws, rz + 1.52 * hs),
+      (-0.46 * ws, rz + 1.52 * hs),
+    ],
+    uScale: 0.55,
+    vScale: 0.55,
+    capStart: false,
+    capEnd: false,
+  );
+
+  // Corner & open-end parapet hashira posts
+  _emitContinuousCornerAndEndPosts(
+    b.charredCedar,
+    pts: pts,
+    yBase: rimY,
+    geom: geom,
+    startOpen: flight.startOpen,
+    endOpen: flight.endOpen,
+    postBotZ: 0.285 * hs,
+    postTopZ: 1.475 * hs,
+    postSize: 0.17,
+    postHalfW: 0.415 * ws,
+  );
+
+  // Equal-span bay posts & centered recessed barred renji-koshi windows
+  final up3 = Vector3(0, 1, 0);
+  final marks = _sharpCornerMarks(nPts, geom);
+  for (var mi = 0; mi < marks.length - 1; mi++) {
+    final sA = geom.cumS[marks[mi]];
+    final sB = geom.cumS[marks[mi + 1]];
+    final span = sB - sA;
+    if (span <= 1.2) continue;
+    final nBays = math.max(1, (span / 2.85).round());
+    final bayL = span / nBays;
+
+    for (var bi = 1; bi < nBays; bi++) {
+      final sq = sA + bayL * bi;
+      final smp = _samplePolylineAtS(pts, rimY, geom, sq);
+      final t3 = Vector3(smp.tangent.x, 0, smp.tangent.y);
+      final n3 = Vector3(smp.normal.x, 0, smp.normal.y);
+      _addOrientedBox(
+        b.charredCedar,
+        center: Vector3(smp.posXZ.x, smp.y + 0.84 * hs, smp.posXZ.y),
+        xAxis: t3,
+        yAxis: up3,
+        zAxis: n3,
+        sx: 0.16,
+        sy: 1.12 * hs,
+        sz: 0.88 * ws,
+        uvScale: 0.55,
+        verticalGrain: true,
+      );
+    }
+
+    if (bayL >= 1.85) {
+      for (var bi = 0; bi < nBays; bi++) {
+        final sqMid = sA + (bi + 0.5) * bayL;
+        final smp = _samplePolylineAtS(pts, rimY, geom, sqMid);
+        final t3 = Vector3(smp.tangent.x, 0, smp.tangent.y);
+        final n3 = Vector3(smp.normal.x, 0, smp.normal.y);
+        final midXZ = smp.posXZ;
+        final tk = smp.tangent;
+        final nk = smp.normal;
+        final rz = smp.y;
+
+        for (final side in const [-1.0, 1.0]) {
+          final wc = midXZ + nk * (side * 0.410 * ws);
           _addOrientedBox(
-            b.charredCedar,
-            center: Vector3(pos.x, dy(1.15), pos.y),
+            b.windowShadow,
+            center: Vector3(wc.x, rz + 0.80 * hs, wc.y),
             xAxis: t3,
             yAxis: up3,
             zAxis: n3,
-            sx: 0.042,
-            sy: 0.58 * hs,
-            sz: 0.028,
-            uvScale: 0.75,
-            verticalGrain: true,
+            sx: 0.78,
+            sy: 0.40 * hs,
+            sz: 0.016,
+            uvScale: 1,
           );
+          for (final ds in const [-0.26, -0.13, 0.0, 0.13, 0.26]) {
+            final bc = midXZ + tk * ds + nk * (side * 0.434 * ws);
+            _addOrientedBox(
+              b.charredCedar,
+              center: Vector3(bc.x, rz + 0.80 * hs, bc.y),
+              xAxis: t3,
+              yAxis: up3,
+              zAxis: n3,
+              sx: 0.036,
+              sy: 0.40 * hs,
+              sz: 0.032,
+              uvScale: 0.75,
+              verticalGrain: true,
+            );
+          }
+          final lc = midXZ + nk * (side * 0.440 * ws);
+          _addOrientedBox(
+            b.charredCedar,
+            center: Vector3(lc.x, rz + 1.02 * hs, lc.y),
+            xAxis: t3,
+            yAxis: up3,
+            zAxis: n3,
+            sx: 0.94,
+            sy: 0.068 * hs,
+            sz: 0.072,
+            uvScale: 0.65,
+          );
+          final sc = midXZ + nk * (side * 0.446 * ws);
+          _addOrientedBox(
+            b.charredCedar,
+            center: Vector3(sc.x, rz + 0.57 * hs, sc.y),
+            xAxis: t3,
+            yAxis: up3,
+            zAxis: n3,
+            sx: 0.98,
+            sy: 0.072 * hs,
+            sz: 0.088,
+            uvScale: 0.65,
+          );
+          for (final ds in const [-0.43, 0.43]) {
+            final jc = midXZ + tk * ds + nk * (side * 0.436 * ws);
+            _addOrientedBox(
+              b.charredCedar,
+              center: Vector3(jc.x, rz + 0.80 * hs, jc.y),
+              xAxis: t3,
+              yAxis: up3,
+              zAxis: n3,
+              sx: 0.072,
+              sy: 0.44 * hs,
+              sz: 0.068,
+              uvScale: 0.65,
+              verticalGrain: true,
+            );
+          }
         }
       }
+    }
+  }
 
-      var sMin = (k == 0 && flight.startOpen) ? -0.14 : 0.0;
-      if (k > 0) {
-        final alpha = side * geom.miters[k].dot(tk);
-        if (alpha < -1e-4) sMin = math.min(sMin, 1.00 * alpha * ws);
-      }
-      var sMax = (k == nPts - 2 && flight.endOpen) ? (L + 0.14) : L;
-      if (k + 1 < nPts - 1) {
-        final beta = side * geom.miters[k + 1].dot(tk);
-        if (beta > 1e-4) sMax = math.max(sMax, L + 1.00 * beta * ws);
-      }
+  _emitContinuousRoofAndDetails(
+    b,
+    pts: pts,
+    yBase: rimY,
+    geom: geom,
+    eaveHalfW: 1.08 * ws,
+    eaveBaseZ: 1.50 * hs,
+    ridgeZ: 2.22 * hs,
+    muneH: 0.20 * hs,
+    muneW: 0.125 * ws,
+    postTopZ: 1.47 * hs,
+    postHalfW: 0.41 * ws,
+    rafterPitch: 0.48,
+    ribPitch: 0.35,
+    startOpen: flight.startOpen,
+    endOpen: flight.endOpen,
+    gableScale: 1.08,
+    hs: hs,
+    ws: ws,
+  );
+}
 
-      // Exposed taruki rafters (0.48 m pitch)
-      final irStart = ((sMin + 0.08) / 0.48).ceil();
-      final irEnd = ((sMax - 0.08) / 0.48).floor();
-      for (var ir = irStart; ir <= irEnd; ir++) {
-        final s = ir * 0.48;
-        final rng = _hipClippedWRange(
-          geom,
-          k,
-          side,
-          s,
-          wLoCap: 0.38,
-          wHiCap: 0.93,
-          clearance: 0.06,
-          startOpen: flight.startOpen,
-          endOpen: flight.endOpen,
-          nPts: nPts,
-          openEndExtend: 0.14,
-        );
-        if (rng == null) continue;
-        final (rw0, rw1) = rng;
-        final pStart = Vector3(
-          p0.x + tk.x * s + nk.x * (side * rw0 * ws),
-          baseY + slopeZ(rw0) - 0.10 * hs,
-          p0.y + tk.y * s + nk.y * (side * rw0 * ws),
-        );
-        final pEnd = Vector3(
-          p0.x + tk.x * s + nk.x * (side * rw1 * ws),
-          baseY + slopeZ(rw1) - 0.10 * hs,
-          p0.y + tk.y * s + nk.y * (side * rw1 * ws),
-        );
-        final rvec = pEnd - pStart;
-        final rlen = rvec.length;
-        if (rlen < 0.15) continue;
-        final rdir = rvec / rlen;
-        var rperp = rdir.cross(t3).normalized();
-        if (rperp.y < 0) rperp = -rperp;
+// ---------------------------------------------------------------------------
+// KIT B3: KAKITA DUELING ACADEMY RAISED WOODEN PILING BOARDWALK
+// ---------------------------------------------------------------------------
+void _appendAcademyBoardwalkFlight(
+  TsumaWallMeshBuffers b,
+  TsumaWallFlight flight,
+  List<Vector2> pts,
+  List<double> deckY,
+  _PolylineMetrics geom, {
+  double Function(double x, double z)? sampleGroundY,
+}) {
+  final ws = flight.widthScale;
+  final halfW = 1.40 * ws;
+  final sOut = flight.exteriorNormalSign >= 0 ? 1.0 : -1.0;
+  final outHalfW = sOut * (halfW - 0.10 * ws);
+  final up3 = Vector3(0, 1, 0);
+
+  // 1. Continuous 2.80 m boardwalk plank deck (deckY - 0.10 .. deckY)
+  _addTerrainSweptStrip(
+    b.boardwalkPlanks,
+    pts,
+    geom,
+    deckY,
+    (i, p, dz) => [
+      (-halfW, dz - 0.10),
+      (halfW, dz - 0.10),
+      (halfW, dz),
+      (-halfW, dz),
+    ],
+    uScale: 0.55,
+    vScale: 0.55,
+  );
+
+  // 2. Longitudinal outer & inner ledger girders (2 mm below plank soffit)
+  for (final lat in [-(halfW - 0.14 * ws), (halfW - 0.14 * ws)]) {
+    _addTerrainSweptStrip(
+      b.warmTimber,
+      pts,
+      geom,
+      deckY,
+      (i, p, dz) => [
+        (lat - 0.10 * ws, dz - 0.34),
+        (lat + 0.10 * ws, dz - 0.34),
+        (lat + 0.10 * ws, dz - 0.104),
+        (lat - 0.10 * ws, dz - 0.104),
+      ],
+      uScale: 0.55,
+      vScale: 0.55,
+    );
+  }
+
+  // Compute sorted open stairhead gaps along totalS
+  const stairHalfOpen = 1.12;
+  final stairSList = <double>[
+    for (final f in flight.stairFractions) (f.clamp(0.08, 0.92)) * geom.totalS,
+  ]..sort();
+
+  bool inStairGap(double sQuery, [double pad = 0.16]) {
+    for (final sStair in stairSList) {
+      if ((sQuery - sStair).abs() < stairHalfOpen + pad) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  // 3. Outer ran-kan handrail + mid-rail split cleanly around each stairhead
+  final railSpans = <(double, double)>[];
+  var cursorS = 0.0;
+  for (final sStair in stairSList) {
+    final g0 = math.max(cursorS, sStair - stairHalfOpen);
+    final g1 = math.min(geom.totalS, sStair + stairHalfOpen);
+    if (g0 > cursorS + 0.4) {
+      railSpans.add((cursorS, g0));
+    }
+    cursorS = math.max(cursorS, g1);
+  }
+  if (geom.totalS > cursorS + 0.4) {
+    railSpans.add((cursorS, geom.totalS));
+  }
+
+  for (final (s0, s1) in railSpans) {
+    final sliced = _slicePolylineWithYByS(pts, deckY, geom, s0, s1);
+    if (sliced.pts.length < 2) continue;
+    final rGeom = _computePolylineMetrics(sliced.pts);
+    for (final (yOff, h, w) in const [
+      (0.98, 0.08, 0.10),
+      (0.48, 0.055, 0.06),
+    ]) {
+      _addTerrainSweptStrip(
+        b.warmTimber,
+        sliced.pts,
+        rGeom,
+        sliced.yList,
+        (i, p, dz) => [
+          (outHalfW - w * 0.5, dz + yOff - h * 0.5),
+          (outHalfW + w * 0.5, dz + yOff - h * 0.5),
+          (outHalfW + w * 0.5, dz + yOff + h * 0.5),
+          (outHalfW - w * 0.5, dz + yOff + h * 0.5),
+        ],
+        uScale: 0.55,
+        vScale: 0.55,
+      );
+    }
+  }
+
+  // Flanking stairhead newel posts + dark iron post caps at every stair opening
+  void emitRailingNewel(Vector2 posXZ, double dy, Vector2 t, Vector2 n) {
+    final t3 = Vector3(t.x, 0, t.y);
+    final n3 = Vector3(n.x, 0, n.y);
+    final np = posXZ + n * outHalfW;
+    _addOrientedBox(
+      b.warmTimber,
+      center: Vector3(np.x, dy + 0.525, np.y),
+      xAxis: t3,
+      yAxis: up3,
+      zAxis: n3,
+      sx: 0.12,
+      sy: 1.11,
+      sz: 0.12,
+      uvScale: 0.55,
+      verticalGrain: true,
+    );
+    _addOrientedBox(
+      b.charredCedar,
+      center: Vector3(np.x, dy + 1.097, np.y),
+      xAxis: t3,
+      yAxis: up3,
+      zAxis: n3,
+      sx: 0.14,
+      sy: 0.05,
+      sz: 0.14,
+      uvScale: 0.6,
+    );
+  }
+
+  for (final sStair in stairSList) {
+    for (final edgeS in [
+      math.max<double>(0, sStair - stairHalfOpen),
+      math.min(geom.totalS, sStair + stairHalfOpen),
+    ]) {
+      final smp = _samplePolylineAtS(pts, deckY, geom, edgeS);
+      emitRailingNewel(smp.posXZ, smp.y, smp.tangent, smp.normal);
+    }
+  }
+
+  // 4. Marsh pilings, cross-girders, X-bracing, bent newels & balusters
+  final nBents = math.max(4, (geom.totalS / 3.4).round());
+  final bents = <({Vector2 pOut, double deckY, Vector2 n})>[];
+
+  for (var ib = 0; ib <= nBents; ib++) {
+    final sq = geom.totalS * (ib / nBents);
+    final smp = _samplePolylineAtS(pts, deckY, geom, sq);
+    final t3 = Vector3(smp.tangent.x, 0, smp.tangent.y);
+    final n3 = Vector3(smp.normal.x, 0, smp.normal.y);
+    final pOut = smp.posXZ + smp.normal * (sOut * (halfW - 0.14 * ws));
+    final pIn = smp.posXZ - smp.normal * (sOut * (halfW - 0.14 * ws));
+
+    for (final px in [pIn, pOut]) {
+      _addOrientedBox(
+        b.warmTimber,
+        center: Vector3(px.x, smp.y - 1.38, px.y),
+        xAxis: t3,
+        yAxis: up3,
+        zAxis: n3,
+        sx: 0.21,
+        sy: 2.48,
+        sz: 0.21,
+        uvScale: 0.55,
+        verticalGrain: true,
+      );
+    }
+    _addOrientedBox(
+      b.warmTimber,
+      center: Vector3(smp.posXZ.x, smp.y - 0.242, smp.posXZ.y),
+      xAxis: t3,
+      yAxis: up3,
+      zAxis: n3,
+      sx: 0.18,
+      sy: 0.194,
+      sz: halfW * 2.0 + 0.14 * ws,
+      uvScale: 0.55,
+    );
+
+    if (!inStairGap(sq)) {
+      emitRailingNewel(smp.posXZ, smp.y, smp.tangent, smp.normal);
+    }
+    bents.add((pOut: pOut, deckY: smp.y, n: smp.normal * sOut));
+
+    if (ib < nBents) {
+      final nextSq = geom.totalS * ((ib + 1) / nBents);
+      for (final frac in const [0.25, 0.50, 0.75]) {
+        final bsq = sq + (nextSq - sq) * frac;
+        if (inStairGap(bsq)) continue;
+        final bs = _samplePolylineAtS(pts, deckY, geom, bsq);
+        final bw = bs.posXZ + bs.normal * outHalfW;
         _addOrientedBox(
-          b.charredCedar,
-          center: (pStart + pEnd) * 0.5,
-          xAxis: t3,
-          yAxis: rperp,
-          zAxis: rdir,
-          sx: 0.058,
-          sy: 0.068,
-          sz: rlen,
-          uvScale: 0.65,
+          b.warmTimber,
+          center: Vector3(bw.x, bs.y + 0.48, bw.y),
+          xAxis: Vector3(bs.tangent.x, 0, bs.tangent.y),
+          yAxis: up3,
+          zAxis: Vector3(bs.normal.x, 0, bs.normal.y),
+          sx: 0.055,
+          sy: 1,
+          sz: 0.055,
+          uvScale: 0.6,
+          verticalGrain: true,
         );
       }
+    }
+  }
 
-      // Hip-clipped 3D marugawara ribs + eave drums (0.34 m pitch)
-      final itStart = ((sMin + 0.06) / 0.34).ceil();
-      final itEnd = ((sMax - 0.06) / 0.34).floor();
-      for (var it = itStart; it <= itEnd; it++) {
-        final s = it * 0.34;
-        final rng = _hipClippedWRange(
-          geom,
-          k,
-          side,
-          s,
-          wLoCap: 0.06,
-          wHiCap: 1,
-          clearance: 0.065,
-          startOpen: flight.startOpen,
-          endOpen: flight.endOpen,
-          nPts: nPts,
-          openEndExtend: 0.14,
+  // Diagonal X-bracing between adjacent exterior pilings (non-coplanar lap)
+  for (var ib = 0; ib < bents.length - 1; ib++) {
+    final bA = bents[ib];
+    final bB = bents[ib + 1];
+    final pA = bA.pOut;
+    final pB = bB.pOut;
+    final gA = sampleGroundY != null
+        ? sampleGroundY(pA.x, pA.y)
+        : bA.deckY - 1.5;
+    final gB = sampleGroundY != null
+        ? sampleGroundY(pB.x, pB.y)
+        : bB.deckY - 1.5;
+    final gMid = sampleGroundY != null
+        ? sampleGroundY((pA.x + pB.x) * 0.5, (pA.y + pB.y) * 0.5)
+        : 0.5 * (bA.deckY + bB.deckY) - 1.5;
+    final gSpan = math.max(math.max(gA, gB), gMid);
+    final yHiA = bA.deckY - 0.28;
+    final yHiB = bB.deckY - 0.28;
+    final yLoA = math.min(
+      bA.deckY - 0.55,
+      math.max(gSpan + 0.28, bA.deckY - 1.65),
+    );
+    final yLoB = math.min(
+      bB.deckY - 0.55,
+      math.max(gSpan + 0.28, bB.deckY - 1.65),
+    );
+
+    final nAvg = (bA.n + bB.n).normalized();
+    final n3 = Vector3(nAvg.x, 0, nAvg.y);
+
+    for (final (yA, yB, latOff) in [
+      (yLoA, yHiB, 0.038),
+      (yHiA, yLoB, -0.038),
+    ]) {
+      final a3 = Vector3(pA.x, yA, pA.y) + n3 * latOff;
+      final b3 = Vector3(pB.x, yB, pB.y) + n3 * latOff;
+      final dv = b3 - a3;
+      final L = dv.length;
+      if (L < 0.4) continue;
+      final dAx = dv / L;
+      var yPerp = dAx.cross(n3).normalized();
+      if (yPerp.y < 0) yPerp = -yPerp;
+      final nOrtho = yPerp.cross(dAx).normalized();
+      _addOrientedBox(
+        b.warmTimber,
+        center: (a3 + b3) * 0.5,
+        xAxis: nOrtho,
+        yAxis: yPerp,
+        zAxis: dAx,
+        sx: 0.072,
+        sy: 0.105,
+        sz: L + 0.04,
+        uvScale: 0.6,
+      );
+    }
+  }
+
+  // 5. Integrated descending marsh access stairs
+  for (final sStair in stairSList) {
+    final st = _samplePolylineAtS(pts, deckY, geom, sStair);
+    final t3 = Vector3(st.tangent.x, 0, st.tangent.y);
+    final outN = st.normal * sOut;
+    final n3 = Vector3(outN.x, 0, outN.y);
+    final stBotXZ = st.posXZ + outN * (halfW + 2.84);
+    final gBot = sampleGroundY != null
+        ? sampleGroundY(stBotXZ.x, stBotXZ.y)
+        : st.y - 1.5;
+    final yTop = st.y - 0.105;
+    final yBot = math.min(st.y - 1.15, gBot - 0.24);
+
+    final stairTop = Vector3(
+      st.posXZ.x + outN.x * (halfW + 0.04),
+      yTop,
+      st.posXZ.y + outN.y * (halfW + 0.04),
+    );
+    final stairBot = Vector3(stBotXZ.x, yBot, stBotXZ.y);
+    final stairVec = stairBot - stairTop;
+    final stairLen = stairVec.length;
+    if (stairLen < 0.6) continue;
+    final stairDir = stairVec / stairLen;
+    var stairUp = stairDir.cross(t3).normalized();
+    if (stairUp.y < 0) stairUp = -stairUp;
+
+    for (final side in const [-1.12, 1.12]) {
+      final sc = (stairTop + stairBot) * 0.5 + t3 * side;
+      _addOrientedBox(
+        b.warmTimber,
+        center: sc,
+        xAxis: t3,
+        yAxis: stairUp,
+        zAxis: stairDir,
+        sx: 0.12,
+        sy: 0.24,
+        sz: stairLen + 0.14,
+        uvScale: 0.6,
+      );
+      _addOrientedBox(
+        b.warmTimber,
+        center: sc + Vector3(0, 0.92, 0),
+        xAxis: t3,
+        yAxis: stairUp,
+        zAxis: stairDir,
+        sx: 0.09,
+        sy: 0.08,
+        sz: stairLen + 0.08,
+        uvScale: 0.6,
+      );
+      _addOrientedBox(
+        b.warmTimber,
+        center: sc + Vector3(0, 0.47, 0),
+        xAxis: t3,
+        yAxis: stairUp,
+        zAxis: stairDir,
+        sx: 0.06,
+        sy: 0.055,
+        sz: stairLen + 0.06,
+        uvScale: 0.6,
+      );
+      for (final fBal in const [0.33, 0.67]) {
+        final sb = _lerpVec3(stairTop, stairBot, fBal) + t3 * side;
+        _addOrientedBox(
+          b.warmTimber,
+          center: sb + Vector3(0, 0.46, 0),
+          xAxis: t3,
+          yAxis: up3,
+          zAxis: n3,
+          sx: 0.055,
+          sy: 0.92,
+          sz: 0.055,
+          uvScale: 0.6,
+          verticalGrain: true,
         );
-        if (rng == null) continue;
-        final (rw0, rw1) = rng;
+      }
+      final bn = stairBot + t3 * side;
+      _addOrientedBox(
+        b.warmTimber,
+        center: bn + Vector3(0, 0.50, 0),
+        xAxis: t3,
+        yAxis: up3,
+        zAxis: n3,
+        sx: 0.12,
+        sy: 1.06,
+        sz: 0.12,
+        uvScale: 0.6,
+        verticalGrain: true,
+      );
+      _addOrientedBox(
+        b.charredCedar,
+        center: bn + Vector3(0, 1.032, 0),
+        xAxis: t3,
+        yAxis: up3,
+        zAxis: n3,
+        sx: 0.14,
+        sy: 0.05,
+        sz: 0.14,
+        uvScale: 0.6,
+      );
+    }
+
+    for (var stepI = 0; stepI < 7; stepI++) {
+      final f = (stepI + 0.5) / 7.0;
+      final tc = _lerpVec3(stairTop, stairBot, f);
+      _addOrientedBox(
+        b.boardwalkPlanks,
+        center: tc,
+        xAxis: t3,
+        yAxis: up3,
+        zAxis: n3,
+        sx: 2.04,
+        sy: 0.08,
+        sz: 0.36,
+        uvScale: 0.6,
+      );
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SHARED CONTINUOUS ROOF, HIP-FAN, RAFTERS & GABLE BUILDER
+// ---------------------------------------------------------------------------
+void _emitContinuousRoofAndDetails(
+  TsumaWallMeshBuffers b, {
+  required List<Vector2> pts,
+  required List<double> yBase,
+  required _PolylineMetrics geom,
+  required double eaveHalfW,
+  required double eaveBaseZ,
+  required double ridgeZ,
+  required double muneH,
+  required double muneW,
+  required double postTopZ,
+  required double postHalfW,
+  required double rafterPitch,
+  required double ribPitch,
+  required bool startOpen,
+  required bool endOpen,
+  required double gableScale,
+  required double hs,
+  required double ws,
+}) {
+  final nPts = pts.length;
+  final ew = eaveHalfW;
+  final w1 = ew * 0.67;
+  final w2 = ew * 0.35;
+  final zb = eaveBaseZ;
+  final zr = ridgeZ;
+
+  double lerpSlopeZ(double w) {
+    final frac = (w / ew).clamp(0.0, 1.0);
+    final tCurve = math.pow(frac, 0.78).toDouble();
+    return zr - (zr - zb) * tCurve + 0.04 * hs;
+  }
+
+  final fasciaPts = _extendOpenEnds(
+    pts,
+    geom,
+    startOpen ? 0.18 : 0.0,
+    endOpen ? 0.18 : 0.0,
+  );
+  _addTerrainSweptStrip(
+    b.charredCedar,
+    fasciaPts,
+    _computePolylineMetrics(fasciaPts),
+    yBase,
+    (i, p, bz) => [
+      (-(ew - 0.03 * ws), bz + zb - 0.03 * hs),
+      (-w2, bz + lerpSlopeZ(w2) - 0.13 * hs),
+      (0.00, bz + zr - 0.10 * hs),
+      (w2, bz + lerpSlopeZ(w2) - 0.13 * hs),
+      (ew - 0.03 * ws, bz + zb - 0.03 * hs),
+      (ew - 0.02 * ws, bz + zb + 0.02 * hs),
+      (w1, bz + lerpSlopeZ(w1) - 0.04 * hs),
+      (w2, bz + lerpSlopeZ(w2) - 0.04 * hs),
+      (0.00, bz + zr - 0.04 * hs),
+      (-w2, bz + lerpSlopeZ(w2) - 0.04 * hs),
+      (-w1, bz + lerpSlopeZ(w1) - 0.04 * hs),
+      (-(ew - 0.02 * ws), bz + zb + 0.02 * hs),
+    ],
+    uScale: 0.55,
+    vScale: 0.55,
+    concavePairs: 5,
+    capStart: startOpen,
+    capEnd: endOpen,
+  );
+
+  final roofPts = _extendOpenEnds(
+    pts,
+    geom,
+    startOpen ? 0.24 : 0.0,
+    endOpen ? 0.24 : 0.0,
+  );
+  _addTerrainSweptStrip(
+    b.kawaraTile,
+    roofPts,
+    _computePolylineMetrics(roofPts),
+    yBase,
+    (i, p, bz) => [
+      (-ew, bz + zb + 0.022 * hs),
+      (-w1, bz + lerpSlopeZ(w1) - 0.048 * hs),
+      (-w2, bz + lerpSlopeZ(w2) - 0.048 * hs),
+      (0.00, bz + zr - 0.018 * hs),
+      (w2, bz + lerpSlopeZ(w2) - 0.048 * hs),
+      (w1, bz + lerpSlopeZ(w1) - 0.048 * hs),
+      (ew, bz + zb + 0.022 * hs),
+      (ew, bz + zb + 0.072 * hs),
+      (w1, bz + lerpSlopeZ(w1)),
+      (w2, bz + lerpSlopeZ(w2)),
+      (0.00, bz + zr + 0.032 * hs),
+      (-w2, bz + lerpSlopeZ(w2)),
+      (-w1, bz + lerpSlopeZ(w1)),
+      (-ew, bz + zb + 0.072 * hs),
+    ],
+    uScale: 0.45,
+    vScale: 0.75,
+    concavePairs: 6,
+    capStart: startOpen,
+    capEnd: endOpen,
+  );
+
+  final munePts = _extendOpenEnds(
+    pts,
+    geom,
+    startOpen ? 0.27 : 0.0,
+    endOpen ? 0.27 : 0.0,
+  );
+  _addTerrainSweptStrip(
+    b.smoothSlate,
+    munePts,
+    _computePolylineMetrics(munePts),
+    yBase,
+    (i, p, bz) => [
+      (-muneW, bz + zr + 0.002 * hs),
+      (muneW, bz + zr + 0.002 * hs),
+      (muneW * 0.93, bz + zr + muneH * 0.42),
+      (muneW * 0.72, bz + zr + muneH * 0.56),
+      (muneW * 0.50, bz + zr + muneH * 0.85),
+      (0.00, bz + zr + muneH),
+      (-muneW * 0.50, bz + zr + muneH * 0.85),
+      (-muneW * 0.72, bz + zr + muneH * 0.56),
+      (-muneW * 0.93, bz + zr + muneH * 0.42),
+    ],
+    uScale: 0.60,
+    vScale: 0.60,
+    capStart: startOpen,
+    capEnd: endOpen,
+  );
+
+  // Valley-only clipping near sharp corners (outer fan emits cleanly below!)
+  (double, double)? valleyClippedRange(
+    double sQuery,
+    double side, {
+    required double wLo,
+    required double wHi,
+    required double minSpan,
+  }) {
+    final r0 = wLo;
+    var r1 = wHi;
+    for (var ci = 1; ci < nPts - 1; ci++) {
+      if (!geom.sharpCorner[ci]) continue;
+      final ds = sQuery - geom.cumS[ci];
+      if (ds.abs() > ew * 2.5) continue;
+      final segT = ds >= 0 ? geom.tangents[ci] : geom.tangents[ci - 1];
+      final alpha = (side * geom.miters[ci].dot(segT)).abs();
+      if (alpha < 1e-4) continue;
+      if (side != geom.turnSigns[ci]) {
+        r1 = math.min(r1, ds.abs() / alpha - 0.045);
+      }
+    }
+    if (r1 <= r0 + minSpan) return null;
+    return (r0, r1);
+  }
+
+  _PolySample sampleExtendedAtS(double sq) {
+    if (sq < 0.0) {
+      final t0 = geom.tangents.first;
+      return _PolySample(
+        posXZ: pts.first + t0 * sq,
+        y: yBase.first,
+        tangent: t0,
+        normal: geom.normals.first,
+      );
+    }
+    if (sq > geom.totalS) {
+      final tN = geom.tangents.last;
+      return _PolySample(
+        posXZ: pts.last + tN * (sq - geom.totalS),
+        y: yBase.last,
+        tangent: tN,
+        normal: geom.normals.last,
+      );
+    }
+    return _samplePolylineAtS(pts, yBase, geom, sq);
+  }
+
+  // Exposed taruki rafters along smooth arc length
+  final sStartR = startOpen ? -0.14 : 0.08;
+  final sEndR = geom.totalS + (endOpen ? 0.14 : -0.08);
+  final nRaf = math.max(2, ((sEndR - sStartR) / rafterPitch).floor());
+  for (var ir = 0; ir <= nRaf; ir++) {
+    final sq = sStartR + (sEndR - sStartR) * (ir / nRaf);
+    final smp = sampleExtendedAtS(sq);
+    final t3 = Vector3(smp.tangent.x, 0, smp.tangent.y);
+    for (final side in const [-1.0, 1.0]) {
+      final rng = valleyClippedRange(
+        sq,
+        side,
+        wLo: postHalfW * 0.96,
+        wHi: ew - 0.06 * ws,
+        minSpan: 0.14,
+      );
+      if (rng == null) continue;
+      final (rw0, rw1) = rng;
+      final pStart = Vector3(
+        smp.posXZ.x + smp.normal.x * side * rw0,
+        smp.y + lerpSlopeZ(rw0) - 0.095 * hs,
+        smp.posXZ.y + smp.normal.y * side * rw0,
+      );
+      final pEnd = Vector3(
+        smp.posXZ.x + smp.normal.x * side * rw1,
+        smp.y + lerpSlopeZ(rw1) - 0.095 * hs,
+        smp.posXZ.y + smp.normal.y * side * rw1,
+      );
+      final rvec = pEnd - pStart;
+      final rlen = rvec.length;
+      if (rlen < 0.14) continue;
+      final rdir = rvec / rlen;
+      var rperp = rdir.cross(t3).normalized();
+      if (rperp.y < 0) rperp = -rperp;
+      _addOrientedBox(
+        b.charredCedar,
+        center: (pStart + pEnd) * 0.5,
+        xAxis: t3,
+        yAxis: rperp,
+        zAxis: rdir,
+        sx: 0.056,
+        sy: 0.066,
+        sz: rlen,
+        uvScale: 0.65,
+      );
+    }
+  }
+
+  // 3D marugawara tile ribs + nokimarugawara eave drums along smooth arc length
+  final ribProf = <(double, double)>[
+    (-0.036 * ws, -0.005),
+    (-0.022 * ws, 0.028 * hs),
+    (0.022 * ws, 0.028 * hs),
+    (0.036 * ws, -0.005),
+  ];
+  final nRib = math.max(3, ((sEndR - sStartR) / ribPitch).floor());
+  for (var it = 0; it <= nRib; it++) {
+    final sq = sStartR + (sEndR - sStartR) * (it / nRib);
+    final smp = sampleExtendedAtS(sq);
+    for (final side in const [-1.0, 1.0]) {
+      final rng = valleyClippedRange(
+        sq,
+        side,
+        wLo: 0.06 * ws,
+        wHi: ew + 0.02 * ws,
+        minSpan: 0.14,
+      );
+      if (rng == null) continue;
+      final (rw0, rw1) = rng;
+      final knots = <double>[
+        rw0,
+        for (final wk in [w2, w1])
+          if (wk > rw0 + 0.05 && wk < rw1 - 0.05) wk,
+        rw1,
+      ];
+      final pts3 = [
+        for (final wk in knots)
+          Vector3(
+            smp.posXZ.x + smp.normal.x * side * wk,
+            smp.y + lerpSlopeZ(wk),
+            smp.posXZ.y + smp.normal.y * side * wk,
+          ),
+      ];
+      _addSweptTube3D(
+        b.kawaraTile,
+        pts3,
+        ribProf,
+        uScale: 0.6,
+        vScale: 0.6,
+        closedLoop: false,
+      );
+      if (rw1 >= ew - 0.02) {
+        final eaveT = (pts3.last - pts3[pts3.length - 2]).normalized();
+        final eaveP = pts3.last + Vector3(0, 0.008, 0);
+        _addCylinderSegment(
+          b.smoothSlate,
+          eaveP + eaveT * 0.002,
+          eaveP + eaveT * 0.044,
+          radius: 0.044,
+          sides: 6,
+        );
+      }
+    }
+  }
+
+  // Outer convex triangular hip-fan tile ribs & rafters at sharp corners
+  for (var ci = 1; ci < nPts - 1; ci++) {
+    if (!geom.sharpCorner[ci]) continue;
+    final outSign = geom.turnSigns[ci];
+    final p = pts[ci];
+    final bz = yBase[ci];
+    final mOut = geom.miters[ci] * outSign;
+
+    for (final (legDir, legN) in [
+      (geom.tangents[ci - 1], geom.normals[ci - 1] * outSign),
+      (-geom.tangents[ci], geom.normals[ci] * outSign),
+    ]) {
+      final alphaLeg = mOut.dot(legDir);
+      if (alphaLeg < 0.08) continue;
+      final dMax = ew * alphaLeg;
+
+      for (var d = ribPitch * 0.85; d <= dMax - 0.10; d += ribPitch) {
+        final rw0 = d / alphaLeg + 0.05;
+        final rw1 = ew + 0.02 * ws;
+        if (rw1 <= rw0 + 0.12) continue;
+        final baseXZ = p + legDir * d;
         final knots = <double>[
           rw0,
-          for (final wk in const [0.35, 0.67])
-            if (wk > rw0 + 0.04 && wk < rw1 - 0.04) wk,
+          for (final wk in [w2, w1])
+            if (wk > rw0 + 0.05 && wk < rw1 - 0.05) wk,
           rw1,
         ];
-        final baseXZ = p0 + tk * s;
         final pts3 = [
           for (final wk in knots)
             Vector3(
-              baseXZ.x + nk.x * (side * wk * ws),
-              baseY + slopeZ(wk),
-              baseXZ.y + nk.y * (side * wk * ws),
+              baseXZ.x + legN.x * wk,
+              bz + lerpSlopeZ(wk),
+              baseXZ.y + legN.y * wk,
             ),
         ];
         _addSweptTube3D(
@@ -958,105 +2132,139 @@ void _appendEstateTsujibeiFlight(
           vScale: 0.6,
           closedLoop: false,
         );
+        final eaveT = (pts3.last - pts3[pts3.length - 2]).normalized();
+        final eaveP = pts3.last + Vector3(0, 0.008, 0);
+        _addCylinderSegment(
+          b.smoothSlate,
+          eaveP + eaveT * 0.002,
+          eaveP + eaveT * 0.044,
+          radius: 0.044,
+          sides: 6,
+        );
+      }
 
-        if (rw1 >= 0.985) {
-          final eaveT = (pts3.last - pts3[pts3.length - 2]).normalized();
-          final eaveP = pts3.last + Vector3(0, 0.008, 0);
-          _addCylinderSegment(
-            b.smoothSlate,
-            eaveP + eaveT * 0.002,
-            eaveP + eaveT * 0.042,
-            radius: 0.044,
-            sides: 6,
-          );
-        }
+      final t3 = Vector3(legDir.x, 0, legDir.y);
+      for (var d = rafterPitch; d <= dMax - 0.14; d += rafterPitch) {
+        final rw0 = math.max(postHalfW * 0.96, d / alphaLeg + 0.06);
+        final rw1 = ew - 0.06 * ws;
+        if (rw1 <= rw0 + 0.14) continue;
+        final baseXZ = p + legDir * d;
+        final pStart = Vector3(
+          baseXZ.x + legN.x * rw0,
+          bz + lerpSlopeZ(rw0) - 0.095 * hs,
+          baseXZ.y + legN.y * rw0,
+        );
+        final pEnd = Vector3(
+          baseXZ.x + legN.x * rw1,
+          bz + lerpSlopeZ(rw1) - 0.095 * hs,
+          baseXZ.y + legN.y * rw1,
+        );
+        final rvec = pEnd - pStart;
+        final rlen = rvec.length;
+        if (rlen < 0.14) continue;
+        final rdir = rvec / rlen;
+        var rperp = rdir.cross(t3).normalized();
+        if (rperp.y < 0) rperp = -rperp;
+        _addOrientedBox(
+          b.charredCedar,
+          center: (pStart + pEnd) * 0.5,
+          xAxis: t3,
+          yAxis: rperp,
+          zAxis: rdir,
+          sx: 0.056,
+          sy: 0.066,
+          sz: rlen,
+          uvScale: 0.65,
+        );
       }
     }
   }
 
-  // 7. Outer corner diagonal hip ridges (kudari-mune) + crescent onigawara
+  // Diagonal hip ridges (kudari-mune) seated snugly onto concave roof curve
   final hipProf = <(double, double)>[
-    (-0.082 * ws, -0.025),
-    (0.082 * ws, -0.025),
-    (0.072 * ws, 0.048 * hs),
-    (0.000, 0.096 * hs),
-    (-0.072 * ws, 0.048 * hs),
+    (-0.072 * ws, -0.045),
+    (0.072 * ws, -0.045),
+    (0.068 * ws, 0.042 * hs),
+    (0.000, 0.085 * hs),
+    (-0.068 * ws, 0.042 * hs),
   ];
   for (var i = 1; i < nPts - 1; i++) {
+    if (!geom.sharpCorner[i]) continue;
     final p = pts[i];
+    final bz = yBase[i];
     final m = geom.miters[i];
     final outSign = geom.turnSigns[i];
     final outHipXZ = (m * outSign).normalized();
-    final ridgeP = Vector3(p.x, dy(3.56), p.y);
-    final eaveP = Vector3(
-      p.x + outSign * m.x * 1.00 * ws,
-      dy(2.90),
-      p.y + outSign * m.y * 1.00 * ws,
-    );
-    final mid1 = _lerpVec3(ridgeP, eaveP, 0.33) + Vector3(0, -0.045 * hs, 0);
-    final mid2 = _lerpVec3(ridgeP, eaveP, 0.66) + Vector3(0, -0.040 * hs, 0);
-    _addSweptTube3D(
-      b.smoothSlate,
-      [ridgeP, mid1, mid2, eaveP],
-      hipProf,
-      uScale: 0.6,
-      vScale: 0.6,
-    );
+    final hipPts = <Vector3>[
+      for (final frac in const [0.0, 0.25, 0.50, 0.75, 1.0])
+        Vector3(
+          p.x + m.x * (outSign * frac * ew),
+          bz + lerpSlopeZ(frac * ew) + (0.040 * (1.0 - frac) + 0.012) * hs,
+          p.y + m.y * (outSign * frac * ew),
+        ),
+    ];
+    _addSweptTube3D(b.smoothSlate, hipPts, hipProf, uScale: 0.6, vScale: 0.6);
+    final eaveP = hipPts.last;
+    final eaveDir = (hipPts.last - hipPts[hipPts.length - 2]).normalized();
     _addCylinderSegment(
       b.smoothSlate,
-      eaveP - (eaveP - ridgeP).normalized() * 0.04 + Vector3(0, 0.025, 0),
-      eaveP + (eaveP - ridgeP).normalized() * 0.08 + Vector3(0, 0.055, 0),
+      eaveP - eaveDir * 0.04 + Vector3(0, 0.03, 0),
+      eaveP + eaveDir * 0.08 + Vector3(0, 0.05, 0),
       radius: 0.058,
       sides: 8,
     );
     _addOnigawara(
       b.smoothSlate,
-      Vector3(p.x, dy(3.56), p.y),
+      Vector3(p.x, bz + zr + muneH * 0.48, p.y),
       outHipXZ,
-      scale: 1.08,
+      scale: 1.08 * gableScale,
     );
   }
 
-  // 8. Closed overhanging gables (hafu, king-post, crescent onigawaras)
-  void emitGable(Vector2 pWall, Vector2 tOut, Vector2 nDir) {
-    final pGable = pWall + tOut * 0.245;
+  // Open overhanging gables (hafu, tsuka king-post, munagi & onigawara)
+  void emitGable(Vector2 pWall, double bz, Vector2 tOut, Vector2 nDir) {
+    final pGable = pWall + tOut * 0.22;
     final t3 = Vector3(tOut.x, 0, tOut.y);
     final n3 = Vector3(nDir.x, 0, nDir.y);
     final up3 = Vector3(0, 1, 0);
 
     _addOnigawara(
       b.smoothSlate,
-      Vector3(pWall.x + tOut.x * 0.26, dy(3.52), pWall.y + tOut.y * 0.26),
+      Vector3(
+        pWall.x + tOut.x * 0.25,
+        bz + zr + muneH * 0.58,
+        pWall.y + tOut.y * 0.25,
+      ),
       tOut,
-      scale: 1,
+      scale: gableScale,
     );
     _addOrientedBox(
       b.charredCedar,
       center: Vector3(
-        pWall.x + tOut.x * 0.13,
-        dy(2.74),
-        pWall.y + tOut.y * 0.13,
+        pWall.x + tOut.x * 0.12,
+        bz + postTopZ,
+        pWall.y + tOut.y * 0.12,
       ),
       xAxis: t3,
       yAxis: up3,
       zAxis: n3,
-      sx: 0.12,
+      sx: 0.13,
       sy: 0.12 * hs,
-      sz: 0.88 * ws,
+      sz: postHalfW * 2.25,
       uvScale: 0.65,
     );
     _addOrientedBox(
       b.charredCedar,
       center: Vector3(
-        pWall.x + tOut.x * 0.13,
-        dy(3.05),
-        pWall.y + tOut.y * 0.13,
+        pWall.x + tOut.x * 0.12,
+        bz + 0.5 * (postTopZ + zr),
+        pWall.y + tOut.y * 0.12,
       ),
       xAxis: t3,
       yAxis: up3,
       zAxis: n3,
-      sx: 0.12,
-      sy: 0.54 * hs,
+      sx: 0.13,
+      sy: (zr - postTopZ) * 0.85,
       sz: 0.11 * ws,
       uvScale: 0.65,
       verticalGrain: true,
@@ -1064,25 +2272,25 @@ void _appendEstateTsujibeiFlight(
     _addOrientedBox(
       b.charredCedar,
       center: Vector3(
-        pWall.x + tOut.x * 0.14,
-        dy(3.34),
-        pWall.y + tOut.y * 0.14,
+        pWall.x + tOut.x * 0.13,
+        bz + zr - 0.06 * hs,
+        pWall.y + tOut.y * 0.13,
       ),
       xAxis: t3,
       yAxis: up3,
       zAxis: n3,
-      sx: 0.14,
+      sx: 0.15,
       sy: 0.13 * hs,
       sz: 0.13 * ws,
       uvScale: 0.65,
     );
 
     for (final side in const [-1.0, 1.0]) {
-      final top = Vector3(pGable.x, dy(3.38), pGable.y);
+      final top = Vector3(pGable.x, bz + zr - 0.01 * hs, pGable.y);
       final bot = Vector3(
-        pGable.x + nDir.x * side * 0.98 * ws,
-        dy(2.76),
-        pGable.y + nDir.y * side * 0.98 * ws,
+        pGable.x + nDir.x * side * ew,
+        bz + zb + 0.02 * hs,
+        pGable.y + nDir.y * side * ew,
       );
       final dSlope = (bot - top).normalized();
       var upB = t3.cross(dSlope).normalized();
@@ -1101,707 +2309,11 @@ void _appendEstateTsujibeiFlight(
     }
   }
 
-  if (flight.startOpen) {
-    emitGable(pts.first, -geom.tangents.first, geom.normals.first);
+  if (startOpen) {
+    emitGable(pts.first, yBase.first, -geom.tangents.first, geom.normals.first);
   }
-  if (flight.endOpen) {
-    emitGable(pts.last, geom.tangents.last, geom.normals.last);
-  }
-}
-
-// ---------------------------------------------------------------------------
-// KIT W2: AMATERASU ISHIGAKI SANCTUARY BASTION
-// ---------------------------------------------------------------------------
-void _appendSanctuaryIshigakiFlight(
-  TsumaWallMeshBuffers b,
-  TsumaWallFlight flight,
-  List<Vector2> pts,
-  _PolylineMetrics geom,
-) {
-  final nPts = pts.length;
-  final baseY = flight.baseY;
-  final hs = flight.heightScale;
-  final ws = flight.widthScale;
-  double dy(double z) => baseY + (z > 0 ? z * hs : z);
-
-  double ishigakiHalfW(double dz) =>
-      _lerpPiecewise(dz, const [
-        (-3.80, 1.45),
-        (0.00, 0.98),
-        (1.08, 0.81),
-        (2.16, 0.69),
-      ]) *
-      ws;
-
-  // 1. Monumental full-depth battered ishigaki rampart (-3.80 .. +2.16 m)
-  _addSweptClosedStrip(
-    b.w2CastleIshigaki,
-    pts,
-    geom,
-    [
-      (-1.45 * ws, dy(-3.80)),
-      (1.45 * ws, dy(-3.80)),
-      (0.98 * ws, dy(0)),
-      (0.81 * ws, dy(1.08)),
-      (0.69 * ws, dy(2.16)),
-      (-0.69 * ws, dy(2.16)),
-      (-0.81 * ws, dy(1.08)),
-      (-0.98 * ws, dy(0)),
-    ],
-    uScale: 0.40,
-    vScale: 0.40,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-
-  // 2. 14 cm dressed granite coping (+2.16 .. +2.30 m) with granite slabs
-  _addSweptClosedStrip(
-    b.w2StoneQuoinCoping,
-    pts,
-    geom,
-    [
-      (-0.76 * ws, dy(2.16)),
-      (0.76 * ws, dy(2.16)),
-      (0.75 * ws, dy(2.25)),
-      (0.66 * ws, dy(2.30)),
-      (-0.66 * ws, dy(2.30)),
-      (-0.75 * ws, dy(2.25)),
-    ],
-    slabPatches: _kGraniteQuoinPatches,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-
-  final trimPts = _insetOpenEnds(
-    pts,
-    geom,
-    flight.startOpen ? 0.025 : 0.0,
-    flight.endOpen ? 0.025 : 0.0,
-  );
-  final trimGeom = _computePolylineMetrics(trimPts);
-
-  // 3. Fortified shikkui parapet & heavy cedar framing (+2.30 .. +3.58 m)
-  _addSweptClosedStrip(
-    b.charredCedar,
-    trimPts,
-    trimGeom,
-    [
-      (-0.54 * ws, dy(2.302)),
-      (0.54 * ws, dy(2.302)),
-      (0.54 * ws, dy(2.48)),
-      (-0.54 * ws, dy(2.48)),
-    ],
-    uScale: 0.55,
-    vScale: 0.55,
-    capStart: false,
-    capEnd: false,
-  );
-  _addSweptClosedStrip(
-    b.shikkuiPlaster,
-    pts,
-    geom,
-    [
-      (-0.46 * ws, dy(2.485)),
-      (0.46 * ws, dy(2.485)),
-      (0.46 * ws, dy(3.54)),
-      (0.00, dy(4.12)),
-      (-0.46 * ws, dy(3.54)),
-    ],
-    uScale: 0.34,
-    vScale: 0.34,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-  _addSweptClosedStrip(
-    b.charredCedar,
-    trimPts,
-    trimGeom,
-    [
-      (-0.50 * ws, dy(3.20)),
-      (0.50 * ws, dy(3.20)),
-      (0.50 * ws, dy(3.31)),
-      (-0.50 * ws, dy(3.31)),
-    ],
-    uScale: 0.55,
-    vScale: 0.55,
-    capStart: false,
-    capEnd: false,
-  );
-  _addSweptClosedStrip(
-    b.charredCedar,
-    trimPts,
-    trimGeom,
-    [
-      (-0.52 * ws, dy(3.44)),
-      (0.52 * ws, dy(3.44)),
-      (0.52 * ws, dy(3.58)),
-      (-0.52 * ws, dy(3.58)),
-    ],
-    uScale: 0.55,
-    vScale: 0.55,
-    capStart: false,
-    capEnd: false,
-  );
-
-  _emitCornerAndEndPosts(
-    b.charredCedar,
-    pts: pts,
-    geom: geom,
-    startOpen: flight.startOpen,
-    endOpen: flight.endOpen,
-    postCenterY: dy(2.96),
-    postHeight: 1.24 * hs,
-    postSize: 0.18,
-    cornerPlasterHalfW: 0.46 * ws,
-    lowerEndSealCenterY: dy(2.390),
-    lowerEndSealHeight: 0.174 * hs,
-    lowerEndSealWidth: 0.96 * ws,
-  );
-
-  // 4. 6-course alternating sangi-zumi granite quoins at outer convex corners
-  for (var i = 1; i < nPts - 1; i++) {
-    final p = pts[i];
-    final tIn = geom.tangents[i - 1];
-    final tOut = geom.tangents[i];
-    final lenIn = geom.segLengths[i - 1];
-    final lenOut = geom.segLengths[i];
-    final outSign = geom.turnSigns[i];
-    final mOut = geom.miters[i] * outSign;
-    final nInOut = geom.normals[i - 1] * outSign;
-    final nOutOut = geom.normals[i] * outSign;
-
-    for (var c = 0; c < 6; c++) {
-      final dzBot = -0.36 + c * 0.42 + 0.015;
-      final dzTop = math.min(2.15, -0.36 + (c + 1) * 0.42 - 0.015);
-      final rawLIn = c.isEven ? 0.94 : 0.48;
-      final rawLOut = c.isEven ? 0.48 : 0.94;
-      final lIn = math.min(rawLIn, 0.35 * lenIn);
-      final lOut = math.min(rawLOut, 0.35 * lenOut);
-
-      final wbExt = ishigakiHalfW(dzBot) + 0.056 * ws;
-      final wbBur = ishigakiHalfW(dzBot) - 0.34 * ws;
-      final wtExt = ishigakiHalfW(dzTop) + 0.056 * ws;
-      final wtBur = ishigakiHalfW(dzTop) - 0.34 * ws;
-
-      final patchA =
-          _kGraniteQuoinPatches[(c + i) % _kGraniteQuoinPatches.length];
-      final patchB =
-          _kGraniteQuoinPatches[(c + i + 2) % _kGraniteQuoinPatches.length];
-
-      final q0b = p + mOut * wbExt;
-      final q3b = p + mOut * wbBur;
-      final q1b = p - tIn * lIn + nInOut * wbExt;
-      final q2b = p - tIn * lIn + nInOut * wbBur;
-      final q0t = p + mOut * wtExt;
-      final q3t = p + mOut * wtBur;
-      final q1t = p - tIn * lIn + nInOut * wtExt;
-      final q2t = p - tIn * lIn + nInOut * wtBur;
-      _addBatteredQuadPrism(
-        b.w2StoneQuoinCoping,
-        botXZ: [q0b, q1b, q2b, q3b],
-        topXZ: [q0t, q1t, q2t, q3t],
-        yBot: dy(dzBot),
-        yTop: dy(dzTop),
-        uvBox: patchA,
-      );
-
-      final q5b = p + tOut * lOut + nOutOut * wbExt;
-      final q4b = p + tOut * lOut + nOutOut * wbBur;
-      final q5t = p + tOut * lOut + nOutOut * wtExt;
-      final q4t = p + tOut * lOut + nOutOut * wtBur;
-      _addBatteredQuadPrism(
-        b.w2StoneQuoinCoping,
-        botXZ: [q0b, q3b, q4b, q5b],
-        topXZ: [q0t, q3t, q4t, q5t],
-        yBot: dy(dzBot),
-        yTop: dy(dzTop),
-        uvBox: patchB,
-      );
-    }
-  }
-
-  // 5. Heavy concave kawara bastion roof (+-1.18 m eaves, +0.26 m gable)
-  final fasciaPts = _extendOpenEnds(
-    pts,
-    geom,
-    flight.startOpen ? 0.190 : 0.0,
-    flight.endOpen ? 0.190 : 0.0,
-  );
-  final roofPts = _extendOpenEnds(
-    pts,
-    geom,
-    flight.startOpen ? 0.265 : 0.0,
-    flight.endOpen ? 0.265 : 0.0,
-  );
-  final munePts = _extendOpenEnds(
-    pts,
-    geom,
-    flight.startOpen ? 0.300 : 0.0,
-    flight.endOpen ? 0.300 : 0.0,
-  );
-
-  _addSweptClosedStrip(
-    b.charredCedar,
-    fasciaPts,
-    _computePolylineMetrics(fasciaPts),
-    [
-      (-1.15 * ws, dy(3.50)),
-      (-0.78 * ws, dy(3.64)),
-      (-0.44 * ws, dy(3.84)),
-      (0.00, dy(4.18)),
-      (0.44 * ws, dy(3.84)),
-      (0.78 * ws, dy(3.64)),
-      (1.15 * ws, dy(3.50)),
-      (1.16 * ws, dy(3.55)),
-      (0.78 * ws, dy(3.71)),
-      (0.41 * ws, dy(3.94)),
-      (0.00, dy(4.24)),
-      (-0.41 * ws, dy(3.94)),
-      (-0.78 * ws, dy(3.71)),
-      (-1.16 * ws, dy(3.55)),
-    ],
-    uScale: 0.55,
-    vScale: 0.55,
-    concavePairs: 6,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-
-  _addSweptClosedStrip(
-    b.kawaraTile,
-    roofPts,
-    _computePolylineMetrics(roofPts),
-    [
-      (-1.18 * ws, dy(3.57)),
-      (-0.79 * ws, dy(3.74)),
-      (-0.41 * ws, dy(3.98)),
-      (0.00, dy(4.28)),
-      (0.41 * ws, dy(3.98)),
-      (0.79 * ws, dy(3.74)),
-      (1.18 * ws, dy(3.57)),
-      (1.18 * ws, dy(3.62)),
-      (0.79 * ws, dy(3.80)),
-      (0.41 * ws, dy(4.04)),
-      (0.00, dy(4.33)),
-      (-0.41 * ws, dy(4.04)),
-      (-0.79 * ws, dy(3.80)),
-      (-1.18 * ws, dy(3.62)),
-    ],
-    uScale: 0.45,
-    vScale: 0.75,
-    concavePairs: 6,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-
-  _addSweptClosedStrip(
-    b.smoothSlate,
-    munePts,
-    _computePolylineMetrics(munePts),
-    [
-      (-0.145 * ws, dy(4.31)),
-      (0.145 * ws, dy(4.31)),
-      (0.135 * ws, dy(4.395)),
-      (0.108 * ws, dy(4.415)),
-      (0.095 * ws, dy(4.45)),
-      (0.068 * ws, dy(4.51)),
-      (0.00, dy(4.54)),
-      (-0.068 * ws, dy(4.51)),
-      (-0.095 * ws, dy(4.45)),
-      (-0.108 * ws, dy(4.415)),
-      (-0.135 * ws, dy(4.395)),
-    ],
-    uScale: 0.60,
-    vScale: 0.60,
-    capStart: flight.startOpen,
-    capEnd: flight.endOpen,
-  );
-
-  double slopeZ(double w) =>
-      _lerpPiecewise(w, const [
-        (0.07, 4.308),
-        (0.42, 4.028),
-        (0.80, 3.790),
-        (1.20, 3.605),
-      ]) *
-      hs;
-
-  final ribProf = <(double, double)>[
-    (-0.040 * ws, -0.005),
-    (-0.022 * ws, 0.032 * hs),
-    (0.022 * ws, 0.032 * hs),
-    (0.040 * ws, -0.005),
-  ];
-
-  // 6. Bay posts, recessed barred renji-koshi fortress windows, rafters & tiles
-  for (var k = 0; k < nPts - 1; k++) {
-    final p0 = pts[k];
-    final tk = geom.tangents[k];
-    final nk = geom.normals[k];
-    final L = geom.segLengths[k];
-    final t3 = Vector3(tk.x, 0, tk.y);
-    final n3 = Vector3(nk.x, 0, nk.y);
-    final up3 = Vector3(0, 1, 0);
-
-    final (pLo, pHi) = _safeSBounds(pts, geom, k, 0.56 * ws, 0.45);
-    if (pHi > pLo + 0.6) {
-      final nBays = math.max(1, ((pHi - pLo) / 2.8).round());
-      final bayLen = (pHi - pLo) / nBays;
-      for (var bi = 1; bi < nBays; bi++) {
-        final s = pLo + bayLen * bi;
-        final pos = p0 + tk * s;
-        _addOrientedBox(
-          b.charredCedar,
-          center: Vector3(pos.x, dy(2.96), pos.y),
-          xAxis: t3,
-          yAxis: up3,
-          zAxis: n3,
-          sx: 0.18,
-          sy: 1.24 * hs,
-          sz: 1.02 * ws,
-          uvScale: 0.55,
-          verticalGrain: true,
-        );
-      }
-
-      if (bayLen >= 1.85) {
-        for (var bi = 0; bi < nBays; bi++) {
-          final sMid = pLo + (bi + 0.5) * bayLen;
-          final midXZ = p0 + tk * sMid;
-          for (final side in const [-1.0, 1.0]) {
-            // Window shadow recess (proud of plaster at +/-0.460 by >= 2 mm)
-            _addOrientedBox(
-              b.windowShadow,
-              center: Vector3(
-                midXZ.x + nk.x * side * 0.470 * ws,
-                dy(2.94),
-                midXZ.y + nk.y * side * 0.470 * ws,
-              ),
-              xAxis: t3,
-              yAxis: up3,
-              zAxis: n3,
-              sx: 0.78,
-              sy: 0.40 * hs,
-              sz: 0.016,
-              uvScale: 1,
-            );
-            for (final ds in const [-0.26, -0.13, 0.0, 0.13, 0.26]) {
-              final barXZ = midXZ + tk * ds + nk * (side * 0.494 * ws);
-              _addOrientedBox(
-                b.charredCedar,
-                center: Vector3(barXZ.x, dy(2.94), barXZ.y),
-                xAxis: t3,
-                yAxis: up3,
-                zAxis: n3,
-                sx: 0.036,
-                sy: 0.40 * hs,
-                sz: 0.032,
-                uvScale: 0.75,
-                verticalGrain: true,
-              );
-            }
-            _addOrientedBox(
-              b.charredCedar,
-              center: Vector3(
-                midXZ.x + nk.x * side * 0.500 * ws,
-                dy(3.16),
-                midXZ.y + nk.y * side * 0.500 * ws,
-              ),
-              xAxis: t3,
-              yAxis: up3,
-              zAxis: n3,
-              sx: 0.94,
-              sy: 0.068 * hs,
-              sz: 0.074,
-              uvScale: 0.65,
-            );
-            _addOrientedBox(
-              b.charredCedar,
-              center: Vector3(
-                midXZ.x + nk.x * side * 0.508 * ws,
-                dy(2.71),
-                midXZ.y + nk.y * side * 0.508 * ws,
-              ),
-              xAxis: t3,
-              yAxis: up3,
-              zAxis: n3,
-              sx: 0.98,
-              sy: 0.072 * hs,
-              sz: 0.090,
-              uvScale: 0.65,
-            );
-            for (final ds in const [-0.43, 0.43]) {
-              final jXZ = midXZ + tk * ds + nk * (side * 0.496 * ws);
-              _addOrientedBox(
-                b.charredCedar,
-                center: Vector3(jXZ.x, dy(2.94), jXZ.y),
-                xAxis: t3,
-                yAxis: up3,
-                zAxis: n3,
-                sx: 0.072,
-                sy: 0.44 * hs,
-                sz: 0.068,
-                uvScale: 0.65,
-                verticalGrain: true,
-              );
-            }
-          }
-        }
-      }
-    }
-
-    for (final side in const [-1.0, 1.0]) {
-      var sMin = (k == 0 && flight.startOpen) ? -0.18 : 0.0;
-      if (k > 0) {
-        final alpha = side * geom.miters[k].dot(tk);
-        if (alpha < -1e-4) sMin = math.min(sMin, 1.19 * alpha * ws);
-      }
-      var sMax = (k == nPts - 2 && flight.endOpen) ? (L + 0.18) : L;
-      if (k + 1 < nPts - 1) {
-        final beta = side * geom.miters[k + 1].dot(tk);
-        if (beta > 1e-4) sMax = math.max(sMax, L + 1.19 * beta * ws);
-      }
-
-      // Exposed taruki rafters (0.50 m pitch)
-      final irStart = ((sMin + 0.08) / 0.50).ceil();
-      final irEnd = ((sMax - 0.08) / 0.50).floor();
-      for (var ir = irStart; ir <= irEnd; ir++) {
-        final s = ir * 0.50;
-        final rng = _hipClippedWRange(
-          geom,
-          k,
-          side,
-          s,
-          wLoCap: 0.48,
-          wHiCap: 1.13,
-          clearance: 0.065,
-          startOpen: flight.startOpen,
-          endOpen: flight.endOpen,
-          nPts: nPts,
-          openEndExtend: 0.18,
-        );
-        if (rng == null) continue;
-        final (rw0, rw1) = rng;
-        final pStart = Vector3(
-          p0.x + tk.x * s + nk.x * (side * rw0 * ws),
-          baseY + slopeZ(rw0) - 0.11 * hs,
-          p0.y + tk.y * s + nk.y * (side * rw0 * ws),
-        );
-        final pEnd = Vector3(
-          p0.x + tk.x * s + nk.x * (side * rw1 * ws),
-          baseY + slopeZ(rw1) - 0.11 * hs,
-          p0.y + tk.y * s + nk.y * (side * rw1 * ws),
-        );
-        final rvec = pEnd - pStart;
-        final rlen = rvec.length;
-        if (rlen < 0.16) continue;
-        final rdir = rvec / rlen;
-        var rperp = rdir.cross(t3).normalized();
-        if (rperp.y < 0) rperp = -rperp;
-        _addOrientedBox(
-          b.charredCedar,
-          center: (pStart + pEnd) * 0.5,
-          xAxis: t3,
-          yAxis: rperp,
-          zAxis: rdir,
-          sx: 0.064,
-          sy: 0.076,
-          sz: rlen,
-          uvScale: 0.65,
-        );
-      }
-
-      // Hip-clipped 3D marugawara ribs + eave drums (0.36 m pitch)
-      final itStart = ((sMin + 0.06) / 0.36).ceil();
-      final itEnd = ((sMax - 0.06) / 0.36).floor();
-      for (var it = itStart; it <= itEnd; it++) {
-        final s = it * 0.36;
-        final rng = _hipClippedWRange(
-          geom,
-          k,
-          side,
-          s,
-          wLoCap: 0.07,
-          wHiCap: 1.19,
-          clearance: 0.070,
-          startOpen: flight.startOpen,
-          endOpen: flight.endOpen,
-          nPts: nPts,
-          openEndExtend: 0.18,
-        );
-        if (rng == null) continue;
-        final (rw0, rw1) = rng;
-        final knots = <double>[
-          rw0,
-          for (final wk in const [0.42, 0.80])
-            if (wk > rw0 + 0.05 && wk < rw1 - 0.05) wk,
-          rw1,
-        ];
-        final baseXZ = p0 + tk * s;
-        final pts3 = [
-          for (final wk in knots)
-            Vector3(
-              baseXZ.x + nk.x * (side * wk * ws),
-              baseY + slopeZ(wk),
-              baseXZ.y + nk.y * (side * wk * ws),
-            ),
-        ];
-        _addSweptTube3D(
-          b.kawaraTile,
-          pts3,
-          ribProf,
-          uScale: 0.6,
-          vScale: 0.6,
-          closedLoop: false,
-        );
-
-        if (rw1 >= 1.175) {
-          final eaveT = (pts3.last - pts3[pts3.length - 2]).normalized();
-          final eaveP = pts3.last + Vector3(0, 0.008, 0);
-          _addCylinderSegment(
-            b.smoothSlate,
-            eaveP + eaveT * 0.002,
-            eaveP + eaveT * 0.046,
-            radius: 0.048,
-            sides: 6,
-          );
-        }
-      }
-    }
-  }
-
-  // 7. Diagonal hip ridges + outward crescent onigawara
-  final hipProf = <(double, double)>[
-    (-0.092 * ws, -0.025),
-    (0.092 * ws, -0.025),
-    (0.080 * ws, 0.052 * hs),
-    (0.000, 0.106 * hs),
-    (-0.080 * ws, 0.052 * hs),
-  ];
-  for (var i = 1; i < nPts - 1; i++) {
-    final p = pts[i];
-    final m = geom.miters[i];
-    final outSign = geom.turnSigns[i];
-    final outHipXZ = (m * outSign).normalized();
-    final ridgeP = Vector3(p.x, dy(4.46), p.y);
-    final eaveP = Vector3(
-      p.x + outSign * m.x * 1.19 * ws,
-      dy(3.66),
-      p.y + outSign * m.y * 1.19 * ws,
-    );
-    final mid1 = _lerpVec3(ridgeP, eaveP, 0.33) + Vector3(0, -0.060 * hs, 0);
-    final mid2 = _lerpVec3(ridgeP, eaveP, 0.66) + Vector3(0, -0.055 * hs, 0);
-    _addSweptTube3D(
-      b.smoothSlate,
-      [ridgeP, mid1, mid2, eaveP],
-      hipProf,
-      uScale: 0.6,
-      vScale: 0.6,
-    );
-    _addCylinderSegment(
-      b.smoothSlate,
-      eaveP - (eaveP - ridgeP).normalized() * 0.04 + Vector3(0, 0.03, 0),
-      eaveP + (eaveP - ridgeP).normalized() * 0.08 + Vector3(0, 0.06, 0),
-      radius: 0.064,
-      sides: 8,
-    );
-    _addOnigawara(
-      b.smoothSlate,
-      Vector3(p.x, dy(4.46), p.y),
-      outHipXZ,
-      scale: 1.22,
-    );
-  }
-
-  // 8. Closed overhanging gables (hafu, tsuka king-post, munagi & onigawaras)
-  void emitGable(Vector2 pWall, Vector2 tOut, Vector2 nDir) {
-    final pGable = pWall + tOut * 0.275;
-    final t3 = Vector3(tOut.x, 0, tOut.y);
-    final n3 = Vector3(nDir.x, 0, nDir.y);
-    final up3 = Vector3(0, 1, 0);
-
-    _addOnigawara(
-      b.smoothSlate,
-      Vector3(pWall.x + tOut.x * 0.29, dy(4.42), pWall.y + tOut.y * 0.29),
-      tOut,
-      scale: 1.14,
-    );
-    _addOrientedBox(
-      b.charredCedar,
-      center: Vector3(
-        pWall.x + tOut.x * 0.14,
-        dy(3.55),
-        pWall.y + tOut.y * 0.14,
-      ),
-      xAxis: t3,
-      yAxis: up3,
-      zAxis: n3,
-      sx: 0.14,
-      sy: 0.13 * hs,
-      sz: 1.04 * ws,
-      uvScale: 0.65,
-    );
-    _addOrientedBox(
-      b.charredCedar,
-      center: Vector3(
-        pWall.x + tOut.x * 0.14,
-        dy(3.90),
-        pWall.y + tOut.y * 0.14,
-      ),
-      xAxis: t3,
-      yAxis: up3,
-      zAxis: n3,
-      sx: 0.14,
-      sy: 0.62 * hs,
-      sz: 0.12 * ws,
-      uvScale: 0.65,
-      verticalGrain: true,
-    );
-    _addOrientedBox(
-      b.charredCedar,
-      center: Vector3(
-        pWall.x + tOut.x * 0.15,
-        dy(4.22),
-        pWall.y + tOut.y * 0.15,
-      ),
-      xAxis: t3,
-      yAxis: up3,
-      zAxis: n3,
-      sx: 0.16,
-      sy: 0.14 * hs,
-      sz: 0.14 * ws,
-      uvScale: 0.65,
-    );
-
-    for (final side in const [-1.0, 1.0]) {
-      final top = Vector3(pGable.x, dy(4.24), pGable.y);
-      final bot = Vector3(
-        pGable.x + nDir.x * side * 1.18 * ws,
-        dy(3.55),
-        pGable.y + nDir.y * side * 1.18 * ws,
-      );
-      final dSlope = (bot - top).normalized();
-      var upB = t3.cross(dSlope).normalized();
-      if (upB.y < 0) upB = -upB;
-      _addOrientedBox(
-        b.charredCedar,
-        center: (top + bot) * 0.5,
-        xAxis: t3,
-        yAxis: upB,
-        zAxis: dSlope,
-        sx: 0.072,
-        sy: 0.13,
-        sz: (bot - top).length + 0.05,
-        uvScale: 0.65,
-      );
-    }
-  }
-
-  if (flight.startOpen) {
-    emitGable(pts.first, -geom.tangents.first, geom.normals.first);
-  }
-  if (flight.endOpen) {
-    emitGable(pts.last, geom.tangents.last, geom.normals.last);
+  if (endOpen) {
+    emitGable(pts.last, yBase.last, geom.tangents.last, geom.normals.last);
   }
 }
 
@@ -1816,7 +2328,7 @@ class _PolylineMetrics {
     required this.segLengths,
     required this.cumS,
     required this.turnSigns,
-    required this.miterProj,
+    required this.sharpCorner,
   });
 
   final List<Vector2> tangents;
@@ -1825,7 +2337,9 @@ class _PolylineMetrics {
   final List<double> segLengths;
   final List<double> cumS;
   final List<double> turnSigns;
-  final List<double> miterProj;
+  final List<bool> sharpCorner;
+
+  double get totalS => cumS.isEmpty ? 0.0 : cumS.last;
 }
 
 _PolylineMetrics _computePolylineMetrics(List<Vector2> pts) {
@@ -1846,7 +2360,7 @@ _PolylineMetrics _computePolylineMetrics(List<Vector2> pts) {
 
   final miters = <Vector2>[];
   final turnSigns = List<double>.filled(n, 0);
-  final miterProj = List<double>.filled(n, 0);
+  final sharpCorner = List<bool>.filled(n, false);
   for (var i = 0; i < n; i++) {
     if (i == 0) {
       miters.add(Vector2.copy(normals.first));
@@ -1857,15 +2371,16 @@ _PolylineMetrics _computePolylineMetrics(List<Vector2> pts) {
       final nNext = normals[i];
       final avg = nPrev + nNext;
       final navg = avg.length2 > 1e-6 ? avg.normalized() : Vector2.copy(nPrev);
-      final denom = math.max(0.38, navg.dot(nPrev));
+      final denom = math.max(0.35, navg.dot(nPrev));
       miters.add(navg / denom);
 
       final t0 = tangents[i - 1];
       final t1 = tangents[i];
       final cy = t0.y * t1.x - t0.x * t1.y;
       final dt = t0.dot(t1).clamp(-0.999, 0.999);
+      final angDeg = math.acos(dt) * (180.0 / math.pi);
       turnSigns[i] = cy >= 0 ? 1.0 : -1.0;
-      miterProj[i] = math.tan(0.5 * math.acos(dt));
+      sharpCorner[i] = angDeg > 32.0;
     }
   }
 
@@ -1876,9 +2391,94 @@ _PolylineMetrics _computePolylineMetrics(List<Vector2> pts) {
     segLengths: segLengths,
     cumS: cumS,
     turnSigns: turnSigns,
-    miterProj: miterProj,
+    sharpCorner: sharpCorner,
   );
 }
+
+class _PolySample {
+  const new({
+    required this.posXZ,
+    required this.y,
+    required this.tangent,
+    required this.normal,
+  });
+
+  final Vector2 posXZ;
+  final double y;
+  final Vector2 tangent;
+  final Vector2 normal;
+}
+
+_PolySample _samplePolylineAtS(
+  List<Vector2> pts,
+  List<double> yList,
+  _PolylineMetrics geom,
+  double sQuery,
+) {
+  final s = sQuery.clamp(0.0, geom.totalS);
+  for (var i = 0; i < pts.length - 1; i++) {
+    if (geom.cumS[i] - 1e-5 <= s && s <= geom.cumS[i + 1] + 1e-5) {
+      final segL = math.max(1e-5, geom.cumS[i + 1] - geom.cumS[i]);
+      final u = ((s - geom.cumS[i]) / segL).clamp(0.0, 1.0);
+      final pos = pts[i] + (pts[i + 1] - pts[i]) * u;
+      final y = yList[i] * (1.0 - u) + yList[i + 1] * u;
+      final m = geom.miters[i] + (geom.miters[i + 1] - geom.miters[i]) * u;
+      final nd = m.length2 > 1e-8 ? m.normalized() : geom.normals[i];
+      final td = Vector2(nd.y, -nd.x);
+      return _PolySample(posXZ: pos, y: y, tangent: td, normal: nd);
+    }
+  }
+  return _PolySample(
+    posXZ: Vector2.copy(pts.last),
+    y: yList.last,
+    tangent: geom.tangents.last,
+    normal: geom.normals.last,
+  );
+}
+
+({List<Vector2> pts, List<double> yList}) _slicePolylineWithYByS(
+  List<Vector2> pts,
+  List<double> yList,
+  _PolylineMetrics geom,
+  double s0,
+  double s1,
+) {
+  final outPts = <Vector2>[];
+  final outY = <double>[];
+  final lo = math.max<double>(0, s0);
+  final hi = math.min(geom.totalS, s1);
+  if (hi <= lo + 1e-4) return (pts: outPts, yList: outY);
+
+  final pLo = _samplePolylineAtS(pts, yList, geom, lo);
+  outPts.add(pLo.posXZ);
+  outY.add(pLo.y);
+  for (var k = 1; k < pts.length - 1; k++) {
+    if (geom.cumS[k] > lo + 1e-4 && geom.cumS[k] < hi - 1e-4) {
+      outPts.add(Vector2.copy(pts[k]));
+      outY.add(yList[k]);
+    }
+  }
+  final pHi = _samplePolylineAtS(pts, yList, geom, hi);
+  outPts.add(pHi.posXZ);
+  outY.add(pHi.y);
+  return (pts: outPts, yList: outY);
+}
+
+bool _isNearSharpCorner(_PolylineMetrics geom, double sq, double margin) {
+  for (var i = 1; i < geom.sharpCorner.length - 1; i++) {
+    if (geom.sharpCorner[i] && (sq - geom.cumS[i]).abs() < margin) {
+      return true;
+    }
+  }
+  return false;
+}
+
+List<int> _sharpCornerMarks(int nPts, _PolylineMetrics geom) => [
+  0,
+  for (var i = 1; i < nPts - 1; i++)
+    if (geom.sharpCorner[i]) i,
+  nPts - 1,
+];
 
 List<Vector2> _extendOpenEnds(
   List<Vector2> pts,
@@ -1908,169 +2508,92 @@ List<Vector2> _insetOpenEnds(
   return out;
 }
 
-(double, double) _safeSBounds(
-  List<Vector2> pts,
-  _PolylineMetrics geom,
-  int segI,
-  double wLat,
-  double margin,
-) {
-  final L = geom.segLengths[segI];
-  var sLo = margin;
-  if (segI > 0) {
-    final projStart = (-geom.turnSigns[segI] * wLat) * geom.miterProj[segI];
-    sLo = math.max(sLo, projStart.abs() + margin);
-  }
-  var sHi = L - margin;
-  if (segI + 1 < pts.length - 1) {
-    final projEnd =
-        (-geom.turnSigns[segI + 1] * wLat) * geom.miterProj[segI + 1];
-    sHi = math.min(sHi, L - projEnd.abs() - margin);
-  }
-  return (sLo, sHi);
-}
-
-(double, double)? _hipClippedWRange(
-  _PolylineMetrics geom,
-  int segI,
-  double side,
-  double s, {
-  required double wLoCap,
-  required double wHiCap,
-  required double clearance,
-  required bool startOpen,
-  required bool endOpen,
-  required int nPts,
-  required double openEndExtend,
-}) {
-  final L = geom.segLengths[segI];
-  var w0 = wLoCap;
-  var w1 = wHiCap;
-
-  if (segI > 0) {
-    final alpha = side * geom.miters[segI].dot(geom.tangents[segI]);
-    if (alpha > 1e-4) {
-      if (s <= 0.0) return null;
-      w1 = math.min(w1, s / alpha - clearance);
-    } else if (alpha < -1e-4 && s < 0.0) {
-      w0 = math.max(w0, s / alpha + clearance);
-    }
-  } else {
-    if (startOpen && s < -openEndExtend) return null;
-    if (!startOpen && s < 0.05) return null;
-  }
-
-  if (segI + 1 < nPts - 1) {
-    final beta = side * geom.miters[segI + 1].dot(geom.tangents[segI]);
-    if (beta < -1e-4) {
-      if (s >= L) return null;
-      w1 = math.min(w1, (s - L) / beta - clearance);
-    } else if (beta > 1e-4 && s > L) {
-      w0 = math.max(w0, (s - L) / beta + clearance);
-    }
-  } else {
-    if (endOpen && s > L + openEndExtend) return null;
-    if (!endOpen && s > L - 0.05) return null;
-  }
-
-  if (w1 <= w0 + 0.14) return null;
-  return (w0, w1);
-}
-
-double _lerpPiecewise(double x, List<(double, double)> knots) {
-  if (x <= knots.first.$1) return knots.first.$2;
-  if (x >= knots.last.$1) return knots.last.$2;
-  for (var i = 0; i < knots.length - 1; i++) {
-    final (x0, y0) = knots[i];
-    final (x1, y1) = knots[i + 1];
-    if (x >= x0 && x <= x1) {
-      final t = (x - x0) / (x1 - x0);
-      return y0 + (y1 - y0) * t;
-    }
-  }
-  return knots.last.$2;
-}
-
-Vector3 _lerpVec3(Vector3 a, Vector3 b, double t) => a + (b - a) * t;
-
-void _emitCornerAndEndPosts(
+void _emitContinuousCornerAndEndPosts(
   GeometryBuilder b, {
   required List<Vector2> pts,
+  required List<double> yBase,
   required _PolylineMetrics geom,
   required bool startOpen,
   required bool endOpen,
-  required double postCenterY,
-  required double postHeight,
+  required double postBotZ,
+  required double postTopZ,
   required double postSize,
-  required double cornerPlasterHalfW,
-  required double lowerEndSealCenterY,
-  required double lowerEndSealHeight,
-  required double lowerEndSealWidth,
+  required double postHalfW,
+  double? endSealBotZ,
+  double? endSealTopZ,
+  double? endSealWidth,
 }) {
   final nPts = pts.length;
   final up3 = Vector3(0, 1, 0);
+  final postH = postTopZ - postBotZ;
+  final postMidZ = 0.5 * (postBotZ + postTopZ);
 
-  void emitOpenEnd(Vector2 p, Vector2 tOut, Vector2 n) {
+  void emitOpenEnd(Vector2 p, double bz, Vector2 tOut, Vector2 n) {
     final tOut3 = Vector3(tOut.x, 0, tOut.y);
     final n3 = Vector3(n.x, 0, n.y);
     for (final side in const [-1.0, 1.0]) {
-      final cXZ = p + tOut * 0.015 + n * (side * (cornerPlasterHalfW + 0.015));
+      final cXZ = p + tOut * 0.015 + n * (side * postHalfW);
       _addOrientedBox(
         b,
-        center: Vector3(cXZ.x, postCenterY, cXZ.y),
+        center: Vector3(cXZ.x, bz + postMidZ, cXZ.y),
         xAxis: tOut3,
         yAxis: up3,
         zAxis: n3,
         sx: postSize,
-        sy: postHeight,
+        sy: postH,
         sz: postSize,
         uvScale: 0.55,
         verticalGrain: true,
       );
     }
-    final sealXZ = p - tOut * 0.065;
-    _addOrientedBox(
-      b,
-      center: Vector3(sealXZ.x, lowerEndSealCenterY, sealXZ.y),
-      xAxis: tOut3,
-      yAxis: up3,
-      zAxis: n3,
-      sx: 0.12,
-      sy: lowerEndSealHeight,
-      sz: lowerEndSealWidth,
-      uvScale: 0.55,
-      verticalGrain: true,
-    );
+    if (endSealBotZ != null && endSealTopZ != null && endSealWidth != null) {
+      final sealXZ = p - tOut * 0.055;
+      _addOrientedBox(
+        b,
+        center: Vector3(
+          sealXZ.x,
+          bz + 0.5 * (endSealBotZ + endSealTopZ),
+          sealXZ.y,
+        ),
+        xAxis: tOut3,
+        yAxis: up3,
+        zAxis: n3,
+        sx: 0.11,
+        sy: endSealTopZ - endSealBotZ,
+        sz: endSealWidth,
+        uvScale: 0.55,
+        verticalGrain: true,
+      );
+    }
   }
 
   for (var i = 0; i < nPts; i++) {
     final p = pts[i];
+    final bz = yBase[i];
     if (i == 0) {
       if (!startOpen) continue;
-      emitOpenEnd(p, -geom.tangents.first, geom.normals.first);
+      emitOpenEnd(p, bz, -geom.tangents.first, geom.normals.first);
     } else if (i == nPts - 1) {
       if (!endOpen) continue;
-      emitOpenEnd(p, geom.tangents.last, geom.normals.last);
-    } else {
+      emitOpenEnd(p, bz, geom.tangents.last, geom.normals.last);
+    } else if (geom.sharpCorner[i]) {
       final mVec = geom.miters[i];
       final mUnit = mVec.normalized();
       final tBisect = Vector3(mUnit.y, 0, -mUnit.x);
       final m3 = Vector3(mUnit.x, 0, mUnit.y);
       for (final side in const [-1.0, 1.0]) {
         final isConvex = side == geom.turnSigns[i];
-        final radialShift = isConvex ? -0.02 : 0.03;
+        final radialShift = isConvex ? -0.012 : 0.025;
         final cXZ =
-            p +
-            mVec * (side * cornerPlasterHalfW) +
-            mUnit * (side * radialShift);
+            p + mVec * (side * postHalfW) + mUnit * (side * radialShift);
         _addOrientedBox(
           b,
-          center: Vector3(cXZ.x, postCenterY, cXZ.y),
+          center: Vector3(cXZ.x, bz + postMidZ, cXZ.y),
           xAxis: tBisect,
           yAxis: up3,
           zAxis: m3,
           sx: postSize,
-          sy: postHeight,
+          sy: postH,
           sz: postSize,
           uvScale: 0.55,
           verticalGrain: true,
@@ -2170,95 +2693,74 @@ void _addOutwardQuad(
   }
 }
 
-void _addSweptClosedStrip(
+void _addTerrainSweptStrip(
   GeometryBuilder b,
   List<Vector2> pts,
   _PolylineMetrics geom,
-  List<(double, double)> profilePts, {
+  List<double> yBase,
+  List<(double, double)> Function(int i, Vector2 pt, double baseY) profileFn, {
   double uScale = 0.5,
   double vScale = 0.5,
   bool swapUv = false,
-  List<(double, double, double, double)>? slabPatches,
+  bool levelWorldV = false,
+  List<double>? vRefList,
   int concavePairs = 0,
   bool capStart = true,
   bool capEnd = true,
 }) {
   final nPts = pts.length;
-  final nProf = profilePts.length;
-
-  final sweepPts = <Vector2>[];
-  final sweepMiters = <Vector2>[];
-  final sweepS = <double>[];
-  if (slabPatches != null) {
-    for (var i = 0; i < nPts - 1; i++) {
-      final a = pts[i];
-      final bPt = pts[i + 1];
-      final L = geom.segLengths[i];
-      final nSub = math.max(1, (L / 1.6).round());
-      for (var sub = 0; sub < nSub; sub++) {
-        final t = sub / nSub;
-        sweepPts.add(a + (bPt - a) * t);
-        sweepMiters.add(sub == 0 ? geom.miters[i] : geom.normals[i]);
-        sweepS.add(geom.cumS[i] + L * t);
-      }
-    }
-    sweepPts.add(pts.last);
-    sweepMiters.add(geom.miters.last);
-    sweepS.add(geom.cumS.last);
-  } else {
-    sweepPts.addAll(pts);
-    sweepMiters.addAll(geom.miters);
-    sweepS.addAll(geom.cumS);
-  }
-
+  final profiles = <List<(double, double)>>[
+    for (var i = 0; i < nPts; i++) profileFn(i, pts[i], yBase[i]),
+  ];
+  final nProf = profiles.first.length;
   final rings = <List<Vector3>>[
-    for (var i = 0; i < sweepPts.length; i++)
+    for (var i = 0; i < nPts; i++)
       [
-        for (final (w, y) in profilePts)
+        for (final (w, y) in profiles[i])
           Vector3(
-            sweepPts[i].x + w * sweepMiters[i].x,
+            pts[i].x + w * geom.miters[i].x,
             y,
-            sweepPts[i].y + w * sweepMiters[i].y,
+            pts[i].y + w * geom.miters[i].y,
           ),
       ],
   ];
 
   final profU = <double>[0];
   for (var k = 1; k <= nProf; k++) {
-    final (w0, z0) = profilePts[k - 1];
-    final (w1, z1) = profilePts[k % nProf];
+    final (w0, y0) = profiles.first[k - 1];
+    final (w1, y1) = profiles.first[k % nProf];
     final dw = w1 - w0;
-    final dz = z1 - z0;
-    profU.add(profU.last + math.sqrt(dw * dw + dz * dz));
+    final dy = y1 - y0;
+    profU.add(profU.last + math.sqrt(dw * dw + dy * dy));
   }
 
   Vector2 makeUv(double su, double pv) =>
       swapUv ? Vector2(pv, su) : Vector2(su, pv);
 
-  for (var i = 0; i < sweepPts.length - 1; i++) {
+  for (var i = 0; i < nPts - 1; i++) {
     final r0 = rings[i];
     final r1 = rings[i + 1];
-    final s0 = sweepS[i];
-    final s1 = sweepS[i + 1];
+    final s0 = geom.cumS[i];
+    final s1 = geom.cumS[i + 1];
     for (var k = 0; k < nProf; k++) {
       final k2 = (k + 1) % nProf;
-      if (slabPatches != null) {
-        final patch = slabPatches[i % slabPatches.length];
-        final (u0, bv0, u1, bv1) = patch;
-        final tv0 = 1.0 - (2.0 * (profU[k] / profU.last) - 1.0).abs();
-        final tv1 = 1.0 - (2.0 * (profU[k2] / profU.last) - 1.0).abs();
-        final v0 = bv0 + (bv1 - bv0) * tv0;
-        final v1 = bv0 + (bv1 - bv0) * tv1;
+      if (levelWorldV) {
+        final ref0 = vRefList != null ? vRefList[i] : 0.0;
+        final ref1 = vRefList != null ? vRefList[i + 1] : 0.0;
+        final v00 = (r0[k].y - ref0) * vScale;
+        final v10 = (r1[k].y - ref1) * vScale;
+        final v11 = (r1[k2].y - ref1) * vScale;
+        final v01 = (r0[k2].y - ref0) * vScale;
         _addQuad(
           b,
           r0[k],
           r1[k],
           r1[k2],
           r0[k2],
-          makeUv(u0, v0),
-          makeUv(u1, v0),
-          makeUv(u1, v1),
-          makeUv(u0, v1),
+          makeUv(s0 * uScale, v00),
+          makeUv(s1 * uScale, v10),
+          makeUv(s1 * uScale, v11),
+          makeUv(s0 * uScale, v01),
         );
       } else {
         final v0 = profU[k] * vScale;
@@ -2280,8 +2782,6 @@ void _addSweptClosedStrip(
 
   void emitCap(List<Vector3> ring, Vector3 capOutwardDir) {
     if (concavePairs > 0 && nProf == (concavePairs + 1) * 2) {
-      // Paired convex quads from top half to reversed bottom half.
-      final half = concavePairs + 1;
       for (var j = 0; j < concavePairs; j++) {
         final a0 = ring[j];
         final a1 = ring[j + 1];
@@ -2301,15 +2801,11 @@ void _addSweptClosedStrip(
           center - capOutwardDir,
         );
       }
-      if (half < nProf - 1) {}
     } else if (nProf >= 3) {
-      final center =
-          ring.reduce((a, bVec) => a + bVec) / ring.length.toDouble();
       final p0 = ring[0];
       for (var k = 1; k < nProf - 1; k++) {
         final p1 = ring[k];
         final p2 = ring[k + 1];
-        final triCenter = (p0 + p1 + p2) / 3.0;
         final n = (p1 - p0).cross(p2 - p0);
         if (n.length2 < 1e-12) continue;
         final orient = n.dot(capOutwardDir) >= 0;
@@ -2329,9 +2825,7 @@ void _addSweptClosedStrip(
         b.texCoord(capUv(vC));
         final ic = b.addVertex(vC);
         b.addTriangle(ia, ib, ic);
-        if (triCenter.y.isNaN) break;
       }
-      if (center.x.isNaN) return;
     }
   }
 
@@ -2368,7 +2862,6 @@ void _addOrientedBox(
       ? Vector2(vCoord * uvScale + 0.5, uCoord * uvScale + 0.5)
       : Vector2(uCoord * uvScale + 0.5, vCoord * uvScale + 0.5);
 
-  // +X / -X faces
   for (final sign in const [-1.0, 1.0]) {
     final px = sign * hx;
     _addOutwardQuad(
@@ -2384,7 +2877,6 @@ void _addOrientedBox(
       center,
     );
   }
-  // +Y / -Y faces
   for (final sign in const [-1.0, 1.0]) {
     final py = sign * hy;
     _addOutwardQuad(
@@ -2400,7 +2892,6 @@ void _addOrientedBox(
       center,
     );
   }
-  // +Z / -Z faces
   for (final sign in const [-1.0, 1.0]) {
     final pz = sign * hz;
     _addOutwardQuad(
@@ -2627,7 +3118,6 @@ void _addOnigawara(
   final right = up.cross(fwd).normalized();
   final bossC = pos3 + up * (0.11 * scale);
 
-  // Main crescent shield body + twin corner horns + central medallion drum
   _addOrientedBox(
     b,
     center: pos3 + up * (0.095 * scale),
@@ -2660,3 +3150,5 @@ void _addOnigawara(
     sides: 8,
   );
 }
+
+Vector3 _lerpVec3(Vector3 a, Vector3 b, double t) => a + (b - a) * t;

@@ -404,6 +404,36 @@ class TsumaTerrain {
       (mapUToX(p.$1), mapVToZ(p.$2), p.$3, p.$4, p.$5),
   ];
 
+  // Elevated Temple to Amaterasu retaining terrace perimeter bounded by
+  // wall_amaterasu_south_bastion (#065) and wall_amaterasu_west_bastion (#066).
+  static const List<(double, double)> _amaterasuTerracePolyUV = [
+    (0.344, 0.442),
+    (0.376, 0.500),
+    (0.456, 0.468),
+    (0.480, 0.450),
+    (0.450, 0.416),
+    (0.468, 0.360),
+    (0.318, 0.342),
+    (0.304, 0.368),
+    (0.324, 0.402),
+  ];
+
+  static final List<Vector2> _amaterasuTerracePoly = _toWorldPoly(
+    _amaterasuTerracePolyUV,
+  );
+
+  static double _distToSegmentXZ(double x, double z, Vector2 a, Vector2 b) {
+    final abx = b.x - a.x;
+    final abz = b.y - a.y;
+    final lenSq = abx * abx + abz * abz;
+    final t = lenSq > 1e-6
+        ? (((x - a.x) * abx + (z - a.y) * abz) / lenSq).clamp(0.0, 1.0)
+        : 0.0;
+    final dx = x - (a.x + abx * t);
+    final dz = z - (a.y + abz * t);
+    return math.sqrt(dx * dx + dz * dz);
+  }
+
   /// Computes snow/mist factor (`[0..1]`) for vertex alpha (NW snowy shoulder +
   /// high upper peak mist crests).
   static double _sampleSnowAndMistFactor(double x, double z, double y) {
@@ -436,6 +466,35 @@ class TsumaTerrain {
         final target = p.$3 + microRoll * 0.22;
         if (target > landY) {
           landY = landY + (target - landY) * w;
+        }
+      }
+    }
+
+    // 2b. Elevated Temple to Amaterasu retaining terrace: flush upper
+    // sanctuary courtyard meeting a steep ashlar cliff outside, with a smooth
+    // walkable stone ramp through the SW Torii colonnade gap.
+    if (x > -195.0 && x < 25.0 && z > 20.0 && z < 195.0) {
+      final sdTerrace = _signedDistPolygon(x, z, _amaterasuTerracePoly);
+      final dTorii = _distToSegmentXZ(
+        x,
+        z,
+        Vector2(mapUToX(0.304), mapVToZ(0.448)),
+        Vector2(mapUToX(0.354), mapVToZ(0.404)),
+      );
+      final toriiBlend =
+          1.0 - _quintic(((dTorii - 6.0) / 14.0).clamp(0.0, 1.0));
+      final sdShifted = sdTerrace + 2.4;
+      final halfTrans = 1.6 + 14.4 * toriiBlend;
+      final terraceW = _quintic(
+        ((halfTrans - sdShifted) / (2.0 * halfTrans)).clamp(0.0, 1.0),
+      );
+      if (terraceW > 0.0) {
+        final terraceTargetY =
+            10.5 +
+            4.2 * _quintic(((z - 58.0) / 76.0).clamp(0.0, 1.0)) +
+            microRoll * 0.16;
+        if (terraceTargetY > landY) {
+          landY = landY + (terraceTargetY - landY) * terraceW;
         }
       }
     }
@@ -494,6 +553,23 @@ class TsumaTerrain {
       final marshW = 1.0 - _quintic((marshR2 / 1.8).clamp(0.0, 1.0));
       final marshY = 0.95 + 0.18 * _fbm(x * 0.032, z * 0.032);
       landY = landY + (marshY - landY) * (marshW * 0.72);
+    }
+
+    // Outer south marsh swale strictly outside the Academy piling boardwalk
+    final southMarshV = zToMapV(z);
+    if (southMarshV > 0.708 && x > mapUToX(0.705) && x < mapUToX(0.960)) {
+      final sDx = (x - mapUToX(0.835)) / 78.0;
+      final sDz = (z - mapVToZ(0.742)) / 24.0;
+      final sR2 = sDx * sDx + sDz * sDz;
+      if (sR2 < 1.8) {
+        final vMask = _quintic(((southMarshV - 0.708) / 0.025).clamp(0.0, 1.0));
+        final sW = (1.0 - _quintic((sR2 / 1.8).clamp(0.0, 1.0))) * vMask;
+        final sTarget = math.max(
+          1.35,
+          1.65 + 0.15 * _fbm(x * 0.032, z * 0.032),
+        );
+        landY = landY + (sTarget - landY) * (sW * 0.68);
+      }
     }
 
     // 4. Carve the exact micro-slice verified water network with smooth banks
@@ -818,7 +894,7 @@ class TsumaTerrain {
         scale: 7.5 + rng.nextDouble() * 2.4,
         maxSlope: 0.48,
         minWaterDist: 2,
-        sink: 0.20,
+        sink: w.$1 > 0.55 ? 0.42 : 0.20,
       );
     }
 

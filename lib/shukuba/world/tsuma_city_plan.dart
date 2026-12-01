@@ -1235,24 +1235,64 @@ class TsumaCityPlan {
       final spec = switch (w.id) {
         'wall_amaterasu_south_bastion' ||
         'wall_amaterasu_west_bastion' => const (
-          style: TsumaWallStyle.sanctuaryIshigaki,
+          style: TsumaWallStyle.sanctuaryTerraceAshlar,
           heightScale: 1.0,
           widthScale: 1.0,
+          exteriorNormalSign: -1.0,
+          roundedCornerIndices: <int>[],
+          cornerFilletRadiusMeters: 8.0,
+          stairFractions: <double>[],
+          minTerraceHeightMeters: 4.8,
         ),
         'wall_magistrate_west_garden' => const (
-          style: TsumaWallStyle.estateTsujibei,
+          style: TsumaWallStyle.estateTsujibeiWainscot,
           heightScale: 3.3 / 3.6,
           widthScale: 1.0,
+          exteriorNormalSign: 1.0,
+          roundedCornerIndices: <int>[],
+          cornerFilletRadiusMeters: 8.0,
+          stairFractions: <double>[],
+          minTerraceHeightMeters: 4.8,
         ),
         'wall_kakita_north_wall' || 'wall_kakita_east_wall' => const (
-          style: TsumaWallStyle.estateTsujibei,
+          style: TsumaWallStyle.estateTsujibeiPlaster,
           heightScale: 3.2 / 3.6,
           widthScale: 0.94,
+          exteriorNormalSign: 1.0,
+          roundedCornerIndices: <int>[],
+          cornerFilletRadiusMeters: 8.0,
+          stairFractions: <double>[],
+          minTerraceHeightMeters: 4.8,
         ),
-        _ => const (
-          style: TsumaWallStyle.estateTsujibei,
+        'wall_academy_west_south' => const (
+          style: TsumaWallStyle.academyPilingBoardwalk,
           heightScale: 1.0,
           widthScale: 1.0,
+          exteriorNormalSign: -1.0,
+          roundedCornerIndices: <int>[1, 2, 3],
+          cornerFilletRadiusMeters: 7.5,
+          stairFractions: <double>[0.34, 0.70],
+          minTerraceHeightMeters: 4.8,
+        ),
+        'wall_academy_north_east' => const (
+          style: TsumaWallStyle.academyPilingBoardwalk,
+          heightScale: 1.0,
+          widthScale: 1.0,
+          exteriorNormalSign: 1.0,
+          roundedCornerIndices: <int>[2],
+          cornerFilletRadiusMeters: 6.5,
+          stairFractions: <double>[0.42],
+          minTerraceHeightMeters: 4.8,
+        ),
+        _ => const (
+          style: TsumaWallStyle.estateTsujibeiPlaster,
+          heightScale: 1.0,
+          widthScale: 1.0,
+          exteriorNormalSign: 1.0,
+          roundedCornerIndices: <int>[],
+          cornerFilletRadiusMeters: 8.0,
+          stairFractions: <double>[],
+          minTerraceHeightMeters: 4.8,
         ),
       };
       specs.add(
@@ -1262,6 +1302,11 @@ class TsumaCityPlan {
           style: spec.style,
           heightScale: spec.heightScale,
           widthScale: spec.widthScale,
+          exteriorNormalSign: spec.exteriorNormalSign,
+          roundedCornerIndices: spec.roundedCornerIndices,
+          cornerFilletRadiusMeters: spec.cornerFilletRadiusMeters,
+          stairFractions: spec.stairFractions,
+          minTerraceHeightMeters: spec.minTerraceHeightMeters,
         ),
       );
     }
@@ -5626,11 +5671,11 @@ class TsumaCityPlan {
       thicknessMeters: 1.2,
       isStoneSeawall: false,
       pointsUV: [
-        (0.713, 0.598),
-        (0.731, 0.642),
-        (0.739, 0.712),
-        (0.916, 0.692),
-        (0.918, 0.612),
+        (0.712, 0.642),
+        (0.708, 0.672),
+        (0.730, 0.715),
+        (0.928, 0.704),
+        (0.930, 0.612),
       ],
     ),
     (
@@ -5638,7 +5683,12 @@ class TsumaCityPlan {
       heightMeters: 3.5,
       thicknessMeters: 1.2,
       isStoneSeawall: false,
-      pointsUV: [(0.734, 0.562), (0.902, 0.554), (0.916, 0.594)],
+      pointsUV: [
+        (0.738, 0.556),
+        (0.868, 0.537),
+        (0.928, 0.546),
+        (0.930, 0.598),
+      ],
     ),
 
     // Waterfront Stone Quay Retaining Walls (Harbor & East Inner Basin)
@@ -5800,6 +5850,21 @@ class TsumaCityPlan {
       ),
   ];
 
+  static final List<({double halfClearance, List<Vector2> pts})> _worldWalls = [
+    for (final w in walls)
+      (
+        halfClearance:
+            (w.id == 'wall_academy_west_south' ||
+                w.id == 'wall_academy_north_east')
+            ? 2.4
+            : 1.3,
+        pts: [
+          for (final p in w.pointsUV)
+            Vector2(TsumaTerrain.mapUToX(p.$1), TsumaTerrain.mapVToZ(p.$2)),
+        ],
+      ),
+  ];
+
   static double _smoothstep(double e0, double e1, double x) {
     final t = ((x - e0) / (e1 - e0)).clamp(0.0, 1.0);
     return t * t * (3.0 - 2.0 * t);
@@ -5918,6 +5983,25 @@ class TsumaCityPlan {
         final dz = z - (a.z + abz * t);
         final hw = a.y + (b.y - a.y) * t;
         if (dx * dx + dz * dz < (hw + 1.2) * (hw + 1.2)) {
+          return true;
+        }
+      }
+    }
+    for (final w in _worldWalls) {
+      final pts = w.pts;
+      final clearSq = w.halfClearance * w.halfClearance;
+      for (var i = 0; i < pts.length - 1; i++) {
+        final a = pts[i];
+        final b = pts[i + 1];
+        final abx = b.x - a.x;
+        final abz = b.y - a.y;
+        final lenSq = abx * abx + abz * abz;
+        final t = lenSq > 1e-6
+            ? (((x - a.x) * abx + (z - a.y) * abz) / lenSq).clamp(0.0, 1.0)
+            : 0.0;
+        final dx = x - (a.x + abx * t);
+        final dz = z - (a.y + abz * t);
+        if (dx * dx + dz * dz < clearSq) {
           return true;
         }
       }
