@@ -241,16 +241,16 @@ class TsumaWallMaterialPalette {
       ashlarTerrace: _makePbr(
         albedo: ashlarAlb,
         normal: ashlarNrm,
-        baseColorFactor: Vector4(0.96, 0.88, 0.74, 1),
+        baseColorFactor: Vector4(0.92, 0.90, 0.87, 1),
         roughness: 0.88,
         normalScale: 1.15,
       ),
       dressedGranite: _makePbr(
-        albedo: shikkuiAlb,
-        normal: shikkuiNrm,
-        baseColorFactor: Vector4(0.60, 0.55, 0.48, 1),
+        albedo: ashlarAlb,
+        normal: ashlarNrm,
+        baseColorFactor: Vector4(0.70, 0.70, 0.69, 1),
         roughness: 0.86,
-        normalScale: 0.75,
+        normalScale: 0.95,
       ),
       charredCedar: _makePbr(
         albedo: cedarAlb,
@@ -276,14 +276,14 @@ class TsumaWallMaterialPalette {
       shikkuiPlaster: _makePbr(
         albedo: shikkuiAlb,
         normal: shikkuiNrm,
-        baseColorFactor: Vector4(0.94, 0.89, 0.78, 1),
+        baseColorFactor: Vector4(0.76, 0.83, 0.96, 1),
         roughness: 0.86,
         normalScale: 0.55,
       ),
       kawaraTile: _makePbr(
         albedo: kawaraAlb,
         normal: kawaraNrm,
-        baseColorFactor: Vector4(0.56, 0.68, 0.88, 1),
+        baseColorFactor: Vector4(0.54, 0.64, 0.80, 1),
         roughness: 0.52,
         normalScale: 1.05,
       ),
@@ -1115,11 +1115,11 @@ void _appendSanctuaryTerraceFlight(
     geom,
     rimY,
     (i, p, rz) => orientProfile([
-      (-4.20 * ws, rz - 2.80),
+      (-1.85 * ws, rz - 2.80),
       (-0.57 * ws, rz - 2.80),
       (-0.57 * ws, rz + 0.095),
-      (-3.80 * ws, rz + 0.095),
-      (-4.20 * ws, rz - 0.65),
+      (-1.55 * ws, rz + 0.095),
+      (-1.85 * ws, rz - 0.65),
     ]),
     uScale: 0.45,
     vScale: 0.45,
@@ -1147,18 +1147,18 @@ void _appendSanctuaryTerraceFlight(
     final zQBot = fY - 0.30;
     final exposedH = (rz - 0.012) - zQBot;
     if (exposedH < 1.2) continue;
-    final nCourses = (exposedH / 0.44).round().clamp(8, 14);
+    final nCourses = (exposedH / 0.34).round().clamp(10, 16);
     final courseH = exposedH / nCourses;
 
     for (var c = 0; c < nCourses; c++) {
       final y0 = zQBot + c * courseH + 0.010;
       final y1 = math.min(rz - 0.012, zQBot + (c + 1) * courseH - 0.010);
       if (y1 <= y0 + 0.04) continue;
-      final wb = terraceOuterW(y0, fY, rz) + 0.040 * ws;
-      final wt = terraceOuterW(y1, fY, rz) + 0.040 * ws;
+      final wb = terraceOuterW(y0, fY, rz) + 0.035 * ws;
+      final wt = terraceOuterW(y1, fY, rz) + 0.035 * ws;
       const wBur = 0.22;
-      final lIn = math.min(c.isEven ? 0.84 : 0.44, 0.38 * lenIn);
-      final lOut = math.min(c.isEven ? 0.44 : 0.84, 0.38 * lenOut);
+      final lIn = math.min(c.isEven ? 0.68 : 0.36, 0.36 * lenIn);
+      final lOut = math.min(c.isEven ? 0.36 : 0.68, 0.36 * lenOut);
       const uvBox = (0.15, 0.15, 0.85, 0.85);
 
       final q0b = p + mOut * wb;
@@ -1315,6 +1315,11 @@ void _appendSanctuaryTerraceFlight(
 
     if (bayL >= 1.85) {
       for (var bi = 0; bi < nBays; bi++) {
+        final bayKind = (bi + mi) % 3;
+        if (bayKind == 0) {
+          // Solid unbroken plaster bay for authentic defensive rhythm.
+          continue;
+        }
         final sqMid = sA + (bi + 0.5) * bayL;
         final smp = _samplePolylineAtS(pts, rimY, geom, sqMid);
         final t3 = Vector3(smp.tangent.x, 0, smp.tangent.y);
@@ -1324,21 +1329,80 @@ void _appendSanctuaryTerraceFlight(
         final nk = smp.normal;
         final rz = smp.y;
 
+        if (bayKind == 1) {
+          // Narrow vertical arrow/gun sama loophole slit with flush framing.
+          for (final side in const [-1.0, 1.0]) {
+            final wc = midXZ + nk * (side * 0.408 * ws);
+            _addOrientedBox(
+              b.windowShadow,
+              center: Vector3(wc.x, rz + 0.80 * hs, wc.y),
+              xAxis: t3,
+              yAxis: up3,
+              zAxis: n3,
+              sx: 0.20,
+              sy: 0.396 * hs,
+              sz: 0.014,
+              uvScale: 1,
+            );
+            final lc = midXZ + nk * (side * 0.428 * ws);
+            _addOrientedBox(
+              b.charredCedar,
+              center: Vector3(lc.x, rz + 1.032 * hs, lc.y),
+              xAxis: t3,
+              yAxis: up3,
+              zAxis: n3,
+              sx: 0.308,
+              sy: 0.056 * hs,
+              sz: 0.054,
+              uvScale: 0.65,
+            );
+            final sc = midXZ + nk * (side * 0.430 * ws);
+            _addOrientedBox(
+              b.charredCedar,
+              center: Vector3(sc.x, rz + 0.568 * hs, sc.y),
+              xAxis: t3,
+              yAxis: up3,
+              zAxis: n3,
+              sx: 0.308,
+              sy: 0.056 * hs,
+              sz: 0.058,
+              uvScale: 0.65,
+            );
+            for (final ds in const [-0.13, 0.13]) {
+              final jc = midXZ + tk * ds + nk * (side * 0.424 * ws);
+              _addOrientedBox(
+                b.charredCedar,
+                center: Vector3(jc.x, rz + 0.80 * hs, jc.y),
+                xAxis: t3,
+                yAxis: up3,
+                zAxis: n3,
+                sx: 0.048,
+                sy: 0.408 * hs,
+                sz: 0.046,
+                uvScale: 0.65,
+                verticalGrain: true,
+              );
+            }
+          }
+          continue;
+        }
+
+        // Tight flush-framed barred renji-koshi bay (zero mustache overhang).
         for (final side in const [-1.0, 1.0]) {
-          final wc = midXZ + nk * (side * 0.410 * ws);
+          final wc = midXZ + nk * (side * 0.408 * ws);
           _addOrientedBox(
             b.windowShadow,
             center: Vector3(wc.x, rz + 0.80 * hs, wc.y),
             xAxis: t3,
             yAxis: up3,
             zAxis: n3,
-            sx: 0.78,
-            sy: 0.40 * hs,
-            sz: 0.016,
+            sx: 0.68,
+            sy: 0.368 * hs,
+            sz: 0.014,
             uvScale: 1,
           );
-          for (final ds in const [-0.26, -0.13, 0.0, 0.13, 0.26]) {
-            final bc = midXZ + tk * ds + nk * (side * 0.434 * ws);
+          for (final ds in const [-0.225, -0.075, 0.075, 0.225]) {
+            final bc = midXZ + tk * ds + nk * (side * 0.432 * ws);
             _addOrientedBox(
               b.charredCedar,
               center: Vector3(bc.x, rz + 0.80 * hs, bc.y),
@@ -1346,47 +1410,47 @@ void _appendSanctuaryTerraceFlight(
               yAxis: up3,
               zAxis: n3,
               sx: 0.036,
-              sy: 0.40 * hs,
-              sz: 0.032,
+              sy: 0.376 * hs,
+              sz: 0.028,
               uvScale: 0.75,
               verticalGrain: true,
             );
           }
-          final lc = midXZ + nk * (side * 0.440 * ws);
+          final lc = midXZ + nk * (side * 0.430 * ws);
           _addOrientedBox(
             b.charredCedar,
-            center: Vector3(lc.x, rz + 1.02 * hs, lc.y),
+            center: Vector3(lc.x, rz + 1.022 * hs, lc.y),
             xAxis: t3,
             yAxis: up3,
             zAxis: n3,
-            sx: 0.94,
+            sx: 0.828,
+            sy: 0.064 * hs,
+            sz: 0.064,
+            uvScale: 0.65,
+          );
+          final sc = midXZ + nk * (side * 0.432 * ws);
+          _addOrientedBox(
+            b.charredCedar,
+            center: Vector3(sc.x, rz + 0.578 * hs, sc.y),
+            xAxis: t3,
+            yAxis: up3,
+            zAxis: n3,
+            sx: 0.828,
             sy: 0.068 * hs,
-            sz: 0.072,
+            sz: 0.068,
             uvScale: 0.65,
           );
-          final sc = midXZ + nk * (side * 0.446 * ws);
-          _addOrientedBox(
-            b.charredCedar,
-            center: Vector3(sc.x, rz + 0.57 * hs, sc.y),
-            xAxis: t3,
-            yAxis: up3,
-            zAxis: n3,
-            sx: 0.98,
-            sy: 0.072 * hs,
-            sz: 0.088,
-            uvScale: 0.65,
-          );
-          for (final ds in const [-0.43, 0.43]) {
-            final jc = midXZ + tk * ds + nk * (side * 0.436 * ws);
+          for (final ds in const [-0.38, 0.38]) {
+            final jc = midXZ + tk * ds + nk * (side * 0.426 * ws);
             _addOrientedBox(
               b.charredCedar,
               center: Vector3(jc.x, rz + 0.80 * hs, jc.y),
               xAxis: t3,
               yAxis: up3,
               zAxis: n3,
-              sx: 0.072,
-              sy: 0.44 * hs,
-              sz: 0.068,
+              sx: 0.068,
+              sy: 0.380 * hs,
+              sz: 0.056,
               uvScale: 0.65,
               verticalGrain: true,
             );
@@ -2182,11 +2246,11 @@ void _emitContinuousRoofAndDetails(
 
   // Diagonal hip ridges (kudari-mune) seated snugly onto concave roof curve
   final hipProf = <(double, double)>[
-    (-0.072 * ws, -0.045),
-    (0.072 * ws, -0.045),
-    (0.068 * ws, 0.042 * hs),
-    (0.000, 0.085 * hs),
-    (-0.068 * ws, 0.042 * hs),
+    (-0.088 * ws, -0.065),
+    (0.088 * ws, -0.065),
+    (0.082 * ws, 0.055 * hs),
+    (0.000, 0.105 * hs),
+    (-0.082 * ws, 0.055 * hs),
   ];
   for (var i = 1; i < nPts - 1; i++) {
     if (!geom.sharpCorner[i]) continue;
@@ -2196,10 +2260,12 @@ void _emitContinuousRoofAndDetails(
     final outSign = geom.turnSigns[i];
     final outHipXZ = (m * outSign).normalized();
     final hipPts = <Vector3>[
-      for (final frac in const [0.0, 0.25, 0.50, 0.75, 1.0])
+      for (final frac in const [-0.08, 0.20, 0.50, 0.80, 1.04])
         Vector3(
           p.x + m.x * (outSign * frac * ew),
-          bz + lerpSlopeZ(frac * ew) + (0.040 * (1.0 - frac) + 0.012) * hs,
+          bz +
+              lerpSlopeZ(frac.clamp(0.0, 1.0) * ew) +
+              (0.044 * (1.0 - frac.clamp(0.0, 1.0)) + 0.015) * hs,
           p.y + m.y * (outSign * frac * ew),
         ),
     ];

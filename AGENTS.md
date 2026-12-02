@@ -14,6 +14,7 @@ Only Carbon, Argon, and Flash 3.8 are used in this workspace:
 
 - Focus on **tactile Edo city building** and **pushing the painted diorama look** toward `docs/references/shadow-tactics/st-01.jpg` through `st-10.jpg`.
 - Keep watchtowers, sightcones, and stealth mechanics parked out of the active HUD and gameplay loop until explicitly resumed in [docs/direction.md](docs/direction.md).
+- **Zero procedural art assets (hard ban):** Never use procedural generation or procedural/sculpted hybrids for architectural art assets (walls, stonework, stairs, roofs, or buildings). All architectural art assets must be **100% Tripo-sculpted** from 4-view orthographic concept art to 2K delit PBR meshes, then curved or terrain-conformed in Blender as needed.
 - Never modify `macos/Runner/DebugProfile.entitlements`.
 
 ## Mandatory verification

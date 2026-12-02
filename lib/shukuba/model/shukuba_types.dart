@@ -2997,11 +2997,45 @@ class CameraPreset {
 
   static const CameraPreset tsumaTacticalAmaterasuTorii = CameraPreset(
     id: 'tsuma_tactical_amaterasu_torii',
-    label: 'Tactical Isometric — Amaterasu Torii Colonnade #032-#035 (51 m)',
-    eye: Vec3(-156, 26, 62),
-    target: Vec3(-129, 8.5, 102),
+    label: 'Tactical Isometric — Amaterasu 7x Torii Staircase (85 m)',
+    eye: Vec3(-176, 44, 42),
+    target: Vec3(-123, 12, 100),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalAmaterasuStairA04 = CameraPreset(
+    id: 'tsuma_tactical_amaterasu_stair_a04',
+    label: 'Tactical Isometric — Amaterasu A-04 & L1/L2 Gap (42 m)',
+    eye: Vec3(-119, 26, 64),
+    target: Vec3(-103.5, 9.5, 99),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalAmaterasuGroundsScale = CameraPreset(
+    id: 'tsuma_tactical_amaterasu_grounds_scale',
+    label:
+        'Tactical Isometric — Amaterasu Two-Level Hill Overview (161 m)',
+    eye: Vec3(-170, 88, -4),
+    target: Vec3(-92, 11, 114),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 28,
+    nearMeters: 1.5,
+    farMeters: 1600,
+  );
+
+  static const CameraPreset tsumaTacticalAmaterasuPlan = CameraPreset(
+    id: 'tsuma_tactical_amaterasu_plan',
+    label: 'Plan View — Amaterasu Two-Level Foundation Distances (181 m)',
+    eye: Vec3(-104, 186, 72),
+    target: Vec3(-94, 10, 115),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 28,
     nearMeters: 1.5,
     farMeters: 1600,
   );
@@ -3075,8 +3109,8 @@ class CameraPreset {
   static const CameraPreset tsumaTacticalAmaterasuBastion = CameraPreset(
     id: 'tsuma_tactical_amaterasu_bastion',
     label: 'Tactical Isometric — Amaterasu Sanctuary Bastion #065 (82 m)',
-    eye: Vec3(-95, 38, -2),
-    target: Vec3(-64, 9, 74),
+    eye: Vec3(-68, 42, 8),
+    target: Vec3(-60, 10, 105),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
@@ -3087,8 +3121,8 @@ class CameraPreset {
     id: 'tsuma_tactical_amaterasu_bastion_night',
     label:
         'Tactical Isometric — Amaterasu Bastion Blue-Hour Night (82 m)',
-    eye: Vec3(-95, 38, -2),
-    target: Vec3(-64, 9, 74),
+    eye: Vec3(-68, 42, 8),
+    target: Vec3(-60, 10, 105),
     timeOfDay: TimeOfDayRig(0.78),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
@@ -3148,6 +3182,9 @@ class CameraPreset {
     tsumaTacticalGateOfTsumaNight,
     tsumaTacticalMagistrateTorii,
     tsumaTacticalAmaterasuTorii,
+    tsumaTacticalAmaterasuStairA04,
+    tsumaTacticalAmaterasuGroundsScale,
+    tsumaTacticalAmaterasuPlan,
     tsumaTacticalRedLotusKakita,
     tsumaTacticalEastGorgeGates,
     tsumaTacticalEastGorgeGatesNight,

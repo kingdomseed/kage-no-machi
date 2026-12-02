@@ -5,6 +5,8 @@ import 'package:kage_no_machi/shukuba/model/shukuba_types.dart'
     show ShukubaGraph, ShukubaMaterialResolver, ShukubaSurfaceRole;
 import 'package:kage_no_machi/shukuba/world/scene_shadow_helper.dart'
     show markSubtreeShadowStatic;
+import 'package:kage_no_machi/shukuba/world/tsuma_amaterasu_layout.dart'
+    show TsumaAmaterasuLayout;
 import 'package:kage_no_machi/shukuba/world/tsuma_city_plan.dart'
     show TsumaCityPlan;
 import 'package:vector_math/vector_math.dart';
@@ -392,8 +394,6 @@ class TsumaTerrain {
   static const List<(double, double, double, double, double)> _plateausUV = [
     (0.185, 0.415, 5.2, 54, 36), // Town Magistrate's Estate terrace
     (0.290, 0.495, 3.6, 46, 30), // Kakita Estate bench
-    (0.392, 0.382, 14.2, 54, 38), // Temple to Amaterasu upper acropolis
-    (0.405, 0.438, 8.2, 58, 34), // Temple lower forecourt plaza
     (0.442, 0.500, 5.4, 28, 24), // Central 3-tier Pagoda knoll
     (0.578, 0.432, 10.8, 32, 26), // Shrine to the Fortunes rocky knoll
     (0.812, 0.625, 3.4, 88, 58), // Kakita Dueling Academy raised terrace
@@ -403,36 +403,6 @@ class TsumaTerrain {
     for (final p in _plateausUV)
       (mapUToX(p.$1), mapVToZ(p.$2), p.$3, p.$4, p.$5),
   ];
-
-  // Elevated Temple to Amaterasu retaining terrace perimeter bounded by
-  // wall_amaterasu_south_bastion (#065) and wall_amaterasu_west_bastion (#066).
-  static const List<(double, double)> _amaterasuTerracePolyUV = [
-    (0.344, 0.442),
-    (0.376, 0.500),
-    (0.456, 0.468),
-    (0.480, 0.450),
-    (0.450, 0.416),
-    (0.468, 0.360),
-    (0.318, 0.342),
-    (0.304, 0.368),
-    (0.324, 0.402),
-  ];
-
-  static final List<Vector2> _amaterasuTerracePoly = _toWorldPoly(
-    _amaterasuTerracePolyUV,
-  );
-
-  static double _distToSegmentXZ(double x, double z, Vector2 a, Vector2 b) {
-    final abx = b.x - a.x;
-    final abz = b.y - a.y;
-    final lenSq = abx * abx + abz * abz;
-    final t = lenSq > 1e-6
-        ? (((x - a.x) * abx + (z - a.y) * abz) / lenSq).clamp(0.0, 1.0)
-        : 0.0;
-    final dx = x - (a.x + abx * t);
-    final dz = z - (a.y + abz * t);
-    return math.sqrt(dx * dx + dz * dz);
-  }
 
   /// Computes snow/mist factor (`[0..1]`) for vertex alpha (NW snowy shoulder +
   /// high upper peak mist crests).
@@ -466,35 +436,6 @@ class TsumaTerrain {
         final target = p.$3 + microRoll * 0.22;
         if (target > landY) {
           landY = landY + (target - landY) * w;
-        }
-      }
-    }
-
-    // 2b. Elevated Temple to Amaterasu retaining terrace: flush upper
-    // sanctuary courtyard meeting a steep ashlar cliff outside, with a smooth
-    // walkable stone ramp through the SW Torii colonnade gap.
-    if (x > -195.0 && x < 25.0 && z > 20.0 && z < 195.0) {
-      final sdTerrace = _signedDistPolygon(x, z, _amaterasuTerracePoly);
-      final dTorii = _distToSegmentXZ(
-        x,
-        z,
-        Vector2(mapUToX(0.304), mapVToZ(0.448)),
-        Vector2(mapUToX(0.354), mapVToZ(0.404)),
-      );
-      final toriiBlend =
-          1.0 - _quintic(((dTorii - 6.0) / 14.0).clamp(0.0, 1.0));
-      final sdShifted = sdTerrace + 2.4;
-      final halfTrans = 1.6 + 14.4 * toriiBlend;
-      final terraceW = _quintic(
-        ((halfTrans - sdShifted) / (2.0 * halfTrans)).clamp(0.0, 1.0),
-      );
-      if (terraceW > 0.0) {
-        final terraceTargetY =
-            10.5 +
-            4.2 * _quintic(((z - 58.0) / 76.0).clamp(0.0, 1.0)) +
-            microRoll * 0.16;
-        if (terraceTargetY > landY) {
-          landY = landY + (terraceTargetY - landY) * terraceW;
         }
       }
     }
@@ -535,6 +476,11 @@ class TsumaTerrain {
       }
     }
     landY += mountainH;
+
+    // 3b. Compact two-level Temple to Amaterasu hill terraces & staircase bed
+    // applied after mountain skirt rolloff so spire feet cannot intrude into
+    // Level 1 or Level 2 courtyards.
+    landY = TsumaAmaterasuLayout.applyTwoLevelHillTerrain(x, z, landY);
 
     // Distinct SW coastal granite crag mound (`ms_03_sw_river_crag`:
     // u=0.205, v=0.830)
@@ -863,7 +809,7 @@ class TsumaTerrain {
           maxY: 24,
           scale: 8.0 + rng.nextDouble() * 3.4,
           maxSlope: 0.48,
-          sink: 0.22,
+          sink: 0.36,
         );
       }
     }

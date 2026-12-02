@@ -157,11 +157,11 @@ void main() {
     });
 
     test(
-      'builds all 7 live G07 runs under budget with #062 bluff clearance',
+      'builds all 5 live G07 runs under budget with #062 bluff clearance',
       () {
         const terrain = TsumaTerrain();
         final specs = TsumaCityPlan.buildCompoundWallRunSpecs();
-        expect(specs, hasLength(7));
+        expect(specs, hasLength(5));
 
         final buffers = TsumaWallMeshBuffers();
         for (final spec in specs) {
