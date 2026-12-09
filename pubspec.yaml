@@ -55,6 +55,8 @@ flutter:
   assets:
     - assets/audio/
     - assets/ui/
+    - assets/tsuma_2d/sprites/
+    - assets/tsuma_2d/concept_art/
     - flutter_scene_generated/
     - path: flutter_scene_generated/metal_ios/
       platforms:
@@ -70,6 +72,10 @@ flutter:
     - path: flutter_scene_generated/opengl_es/
       platforms:
         - web
+  shaders:
+    - shaders/sail_cloth.frag
+    - shaders/cartographic_paper.frag
+    - shaders/tsuma_water.frag
   generate: true
   uses-material-design: true
 
