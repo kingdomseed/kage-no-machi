@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:kage_no_machi/tsuma_2d/data/courts_of_stone_data.dart';
 import 'package:kage_no_machi/tsuma_2d/data/tsuma_map_data.dart';
 import 'package:kage_no_machi/tsuma_2d/render/cartographic_base_baker.dart';
 import 'package:kage_no_machi/tsuma_2d/render/tsuma_2d_camera.dart';
+import 'package:kage_no_machi/tsuma_2d/render/tsuma_bridge_renderer.dart';
 import 'package:kage_no_machi/tsuma_2d/render/tsuma_building_renderer.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -139,7 +141,7 @@ class TsumaInfrastructureRenderer {
   ) {
     final shadowPath = Path();
 
-    // 1. Compound walls
+    // 1. Compound & seawalls
     for (final w in TsumaMapData.walls) {
       if (w.isStoneSeawall || _isAcademyBoardwalk(w.id)) continue;
       for (var i = 0; i < w.pointsUV.length - 1; i++) {
@@ -274,6 +276,7 @@ class TsumaInfrastructureRenderer {
       }
     }
 
+    TsumaBridgeRenderer.addAbutmentShadows(shadowPath, viewport, camera);
     canvas.drawPath(shadowPath, hatchPaint);
   }
 
@@ -283,6 +286,7 @@ class TsumaInfrastructureRenderer {
     Tsuma2dCamera camera,
     double animTime, {
     Paint? hatchPaint,
+    bool showInteriors = false,
   }) {
     final strokeW = (0.28 * camera.zoom).clamp(0.85, 1.55);
 
@@ -290,7 +294,7 @@ class TsumaInfrastructureRenderer {
     _collectAmaterasuTerrace(out, viewport, camera, strokeW, hatchPaint);
     _collectAmaterasuOuterPerimeter(out, viewport, camera, strokeW);
 
-    // 2. Compound walls, Academy boardwalks & stone seawalls
+    // 2. Compound walls, Academy boardwalks & seawalls
     for (final w in TsumaMapData.walls) {
       final isBoardwalk = _isAcademyBoardwalk(w.id);
       for (var i = 0; i < w.pointsUV.length - 1; i++) {
@@ -369,7 +373,7 @@ class TsumaInfrastructureRenderer {
         depth: camera.depthKey(mx, mz),
         draw: (canvas) {
           if (sp.isBridge) {
-            _drawBridge(
+            TsumaBridgeRenderer.drawBridge(
               canvas,
               viewport,
               camera,
@@ -404,7 +408,149 @@ class TsumaInfrastructureRenderer {
           if (g.kind == Tsuma2dGateKind.torii) {
             _drawTorii(canvas, viewport, camera, g, gx, baseY, gz, strokeW);
           } else {
-            _drawGatehouse(canvas, viewport, camera, g, gx, baseY, gz, strokeW);
+            _drawGatehouse(
+              canvas,
+              viewport,
+              camera,
+              g,
+              gx,
+              baseY,
+              gz,
+              strokeW,
+              showInterior: showInteriors,
+            );
+          }
+        },
+      ));
+    }
+  }
+
+  static void drawRegionalHatchedShadows(
+    Canvas canvas,
+    Size viewport,
+    Tsuma2dCamera camera,
+    Paint hatchPaint,
+  ) {
+    if (camera.zoom < 0.08) return;
+    final shadowPath = Path();
+    for (final w in CourtsOfStoneData.placeholderWalls) {
+      for (var i = 0; i < w.pointsUV.length - 1; i++) {
+        final x0 = CourtsOfStoneData.fxToWorldX(w.pointsUV[i].$1);
+        final z0 = CourtsOfStoneData.fyToWorldZ(w.pointsUV[i].$2);
+        final x1 = CourtsOfStoneData.fxToWorldX(w.pointsUV[i + 1].$1);
+        final z1 = CourtsOfStoneData.fyToWorldZ(w.pointsUV[i + 1].$2);
+        final pm = camera.project(
+          (x0 + x1) * 0.5,
+          0,
+          (z0 + z1) * 0.5,
+          viewport,
+        );
+        if (pm.dx < -380 ||
+            pm.dx > viewport.width + 380 ||
+            pm.dy < -380 ||
+            pm.dy > viewport.height + 380) {
+          continue;
+        }
+        final len = _hypot(x1 - x0, z1 - z0);
+        if (len < 0.2) continue;
+        final nx = -(z1 - z0) / len * (w.thicknessMeters * 0.5);
+        final nz = (x1 - x0) / len * (w.thicknessMeters * 0.5);
+        TsumaBuildingRenderer.addSweptPolyShadow(
+          shadowPath,
+          [
+            (x: x0 - nx, z: z0 - nz),
+            (x: x1 - nx, z: z1 - nz),
+            (x: x1 + nx, z: z1 + nz),
+            (x: x0 + nx, z: z0 + nz),
+          ],
+          0,
+          w.heightMeters,
+          viewport,
+          camera,
+        );
+      }
+    }
+    canvas.drawPath(shadowPath, hatchPaint);
+  }
+
+  static void collectRegionalDrawItems(
+    List<Tsuma2dDrawItem> out,
+    Size viewport,
+    Tsuma2dCamera camera,
+    double animTime,
+  ) {
+    final strokeW = (0.26 * camera.zoom).clamp(0.65, 1.35);
+    for (final w in CourtsOfStoneData.placeholderWalls) {
+      for (var i = 0; i < w.pointsUV.length - 1; i++) {
+        final ax = CourtsOfStoneData.fxToWorldX(w.pointsUV[i].$1);
+        final az = CourtsOfStoneData.fyToWorldZ(w.pointsUV[i].$2);
+        final bx = CourtsOfStoneData.fxToWorldX(w.pointsUV[i + 1].$1);
+        final bz = CourtsOfStoneData.fyToWorldZ(w.pointsUV[i + 1].$2);
+        final mx = (ax + bx) * 0.5;
+        final mz = (az + bz) * 0.5;
+        final pm = camera.project(mx, 0, mz, viewport);
+        if (pm.dx < -400 ||
+            pm.dx > viewport.width + 400 ||
+            pm.dy < -400 ||
+            pm.dy > viewport.height + 400) {
+          continue;
+        }
+        out.add((
+          depth: camera.depthKey(mx, mz),
+          draw: (canvas) => _drawWallSegment(
+            canvas,
+            viewport,
+            camera,
+            ax,
+            az,
+            bx,
+            bz,
+            0,
+            w.heightMeters,
+            w.thicknessMeters,
+            isSeawall: w.isStoneSeawall,
+            capStart: i == 0,
+            capEnd: i == w.pointsUV.length - 2,
+            drawStartPillar: i == 0,
+            drawEndPillar: i == w.pointsUV.length - 2,
+            strokeW: strokeW,
+          ),
+        ));
+      }
+    }
+
+    for (final sp in CourtsOfStoneData.placeholderSpans) {
+      final x0 = CourtsOfStoneData.fxToWorldX(sp.u0);
+      final z0 = CourtsOfStoneData.fyToWorldZ(sp.v0);
+      final x1 = CourtsOfStoneData.fxToWorldX(sp.u1);
+      final z1 = CourtsOfStoneData.fyToWorldZ(sp.v1);
+      final mx = (x0 + x1) * 0.5;
+      final mz = (z0 + z1) * 0.5;
+      final pm = camera.project(mx, 0, mz, viewport);
+      if (pm.dx < -340 ||
+          pm.dx > viewport.width + 340 ||
+          pm.dy < -340 ||
+          pm.dy > viewport.height + 340) {
+        continue;
+      }
+      out.add((
+        depth: camera.depthKey(mx, mz),
+        draw: (canvas) {
+          if (sp.isBridge) {
+            TsumaBridgeRenderer.drawBridge(
+              canvas,
+              viewport,
+              camera,
+              sp,
+              x0,
+              z0,
+              x1,
+              z1,
+              animTime,
+              strokeW,
+            );
+          } else {
+            _drawPier(canvas, viewport, camera, sp, x0, z0, x1, z1, strokeW);
           }
         },
       ));
@@ -1610,166 +1756,6 @@ class TsumaInfrastructureRenderer {
       );
   }
 
-  static void _drawBridge(
-    Canvas canvas,
-    Size viewport,
-    Tsuma2dCamera camera,
-    Tsuma2dSpan sp,
-    double x0,
-    double z0,
-    double x1,
-    double z1,
-    double animTime,
-    double strokeW,
-  ) {
-    final len = _hypot(x1 - x0, z1 - z0);
-    if (len < 0.2) return;
-    final nx = -(z1 - z0) / len * (sp.widthMeters * 0.5);
-    final nz = (x1 - x0) / len * (sp.widthMeters * 0.5);
-    final ink = Paint()
-      ..color = CartographicPalette.inkDark
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeW
-      ..strokeJoin = StrokeJoin.round;
-
-    const archSegs = 6;
-    final leftArc = <Offset>[];
-    final rightArc = <Offset>[];
-    final roofLeft = <Offset>[];
-    final roofRight = <Offset>[];
-    final ridgePts = <Offset>[];
-    final shadowLeft = <Offset>[];
-    final shadowRight = <Offset>[];
-
-    for (var i = 0; i <= archSegs; i++) {
-      final t = i / archSegs;
-      final archY =
-          math.sin(t * math.pi) * (sp.deckY * 0.65 + (sp.covered ? 1.5 : 1.9));
-      final px = x0 + (x1 - x0) * t;
-      final pz = z0 + (z1 - z0) * t;
-      final y = archY + 0.15;
-      leftArc.add(camera.project(px - nx, y, pz - nz, viewport));
-      rightArc.add(camera.project(px + nx, y, pz + nz, viewport));
-      shadowLeft.add(camera.project(px - nx - 1.2, 0, pz - nz - 2.0, viewport));
-      shadowRight.add(
-        camera.project(px + nx - 1.2, 0, pz + nz - 2.0, viewport),
-      );
-      if (sp.covered) {
-        roofLeft.add(
-          camera.project(px - nx * 1.15, y + 3.2, pz - nz * 1.15, viewport),
-        );
-        roofRight.add(
-          camera.project(px + nx * 1.15, y + 3.2, pz + nz * 1.15, viewport),
-        );
-        ridgePts.add(camera.project(px, y + 5.1, pz, viewport));
-      }
-    }
-
-    final waterShadow = Path()
-      ..moveTo(shadowLeft.first.dx, shadowLeft.first.dy);
-    for (final p in shadowLeft.skip(1)) {
-      waterShadow.lineTo(p.dx, p.dy);
-    }
-    for (final p in shadowRight.reversed) {
-      waterShadow.lineTo(p.dx, p.dy);
-    }
-    waterShadow.close();
-    canvas.drawPath(waterShadow, Paint()..color = const Color(0x40213644));
-
-    final pierPaint = Paint()
-      ..color = CartographicPalette.quayStoneShade
-      ..strokeWidth = math.max(1.8, 0.45 * camera.zoom)
-      ..strokeCap = StrokeCap.round;
-    for (final pt in [0.0, 0.25, 0.75, 1.0]) {
-      final px = x0 + (x1 - x0) * pt;
-      final pz = z0 + (z1 - z0) * pt;
-      final y =
-          math.sin(pt * math.pi) *
-              (sp.deckY * 0.65 + (sp.covered ? 1.5 : 1.9)) +
-          0.15;
-      for (final side in const [-0.88, 0.88]) {
-        canvas.drawLine(
-          camera.project(px + nx * side, y, pz + nz * side, viewport),
-          camera.project(px + nx * side, 0, pz + nz * side, viewport),
-          pierPaint,
-        );
-      }
-    }
-
-    final deck = Path()..moveTo(leftArc.first.dx, leftArc.first.dy);
-    for (final p in leftArc.skip(1)) {
-      deck.lineTo(p.dx, p.dy);
-    }
-    for (final p in rightArc.reversed) {
-      deck.lineTo(p.dx, p.dy);
-    }
-    deck.close();
-    canvas
-      ..drawPath(deck, Paint()..color = const Color(0xFFA9957B))
-      ..drawPath(deck, ink);
-
-    if (sp.covered) {
-      for (final edge in [leftArc, rightArc]) {
-        final rEdge = edge == leftArc ? roofLeft : roofRight;
-        final wall = Path()..moveTo(edge.first.dx, edge.first.dy);
-        for (final p in edge.skip(1)) {
-          wall.lineTo(p.dx, p.dy);
-        }
-        for (final p in rEdge.reversed) {
-          wall.lineTo(p.dx, p.dy);
-        }
-        wall.close();
-        canvas
-          ..drawPath(wall, Paint()..color = CartographicPalette.plasterLit)
-          ..drawPath(wall, ink);
-      }
-
-      for (var side = 0; side < 2; side++) {
-        final rEdge = side == 0 ? roofLeft : roofRight;
-        final slope = Path()..moveTo(rEdge.first.dx, rEdge.first.dy);
-        for (final p in rEdge.skip(1)) {
-          slope.lineTo(p.dx, p.dy);
-        }
-        for (final p in ridgePts.reversed) {
-          slope.lineTo(p.dx, p.dy);
-        }
-        slope.close();
-        canvas
-          ..drawPath(
-            slope,
-            Paint()
-              ..color = side == 0
-                  ? CartographicPalette.craneSlateLit
-                  : CartographicPalette.craneSlateShade,
-          )
-          ..drawPath(slope, ink);
-      }
-    }
-
-    if (sp.hasWaterwheel) {
-      final wx = (x0 + x1) * 0.5 + nx * 1.15;
-      final wz = (z0 + z1) * 0.5 + nz * 1.15;
-      final wheelCenter = camera.project(wx, 1.4, wz, viewport);
-      final rad = 2.9 * camera.zoom;
-      final wheelPaint = Paint()
-        ..color = CartographicPalette.pierTimber
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(1.5, strokeW * 1.3);
-      canvas.drawCircle(wheelCenter, rad, wheelPaint);
-      for (var k = 0; k < 8; k++) {
-        final a = animTime * 1.1 + k * math.pi / 4.0;
-        canvas.drawLine(
-          wheelCenter,
-          Offset(
-            wheelCenter.dx + math.cos(a) * rad,
-            wheelCenter.dy + math.sin(a) * rad * 0.85,
-          ),
-          wheelPaint..strokeWidth = strokeW,
-        );
-      }
-    }
-  }
-
   static void _drawTorii(
     Canvas canvas,
     Size viewport,
@@ -1905,8 +1891,23 @@ class TsumaInfrastructureRenderer {
     double gx,
     double baseY,
     double gz,
-    double strokeW,
-  ) {
+    double strokeW, {
+    bool showInterior = false,
+  }) {
+    if (g.kind == Tsuma2dGateKind.estateGate) {
+      _drawNagayamonEstateGate(
+        canvas,
+        viewport,
+        camera,
+        g,
+        gx,
+        baseY,
+        gz,
+        strokeW,
+        showInterior: showInterior,
+      );
+      return;
+    }
     final hw = g.widthMeters * 0.5;
     final hd = g.depthMeters * 0.5;
     final xz = _orientedRect(gx, gz, hw, hd, g.yawRadians);
@@ -2018,6 +2019,8 @@ class TsumaInfrastructureRenderer {
         apexX,
         eaveY,
         apexZ,
+        sunX: camera.sunX,
+        sunZ: camera.sunZ,
       );
       tris.add((
         depth:
@@ -2042,5 +2045,513 @@ class TsumaInfrastructureRenderer {
         ..drawPath(t.path, Paint()..color = t.color)
         ..drawPath(t.path, ink);
     }
+  }
+
+  static void _drawNagayamonEstateGate(
+    Canvas canvas,
+    Size viewport,
+    Tsuma2dCamera camera,
+    Tsuma2dGate g,
+    double gx,
+    double baseY,
+    double gz,
+    double strokeW, {
+    required bool showInterior,
+  }) {
+    final hw = g.widthMeters * 0.5;
+    final hd = g.depthMeters * 0.5;
+    final bSW = strokeW * 0.78;
+    final c = math.cos(g.yawRadians);
+    final s = math.sin(g.yawRadians);
+    ({double x, double z}) w2(double lx, double lz) =>
+        (x: gx + lx * c + lz * s, z: gz - lx * s + lz * c);
+
+    void drawPoly3(
+      List<({double x, double y, double z})> pts,
+      Color fill, {
+      double? sw,
+      Color? strokeColor,
+    }) {
+      final path = Path();
+      for (var i = 0; i < pts.length; i++) {
+        final sp = camera.project(pts[i].x, pts[i].y, pts[i].z, viewport);
+        if (i == 0) {
+          path.moveTo(sp.dx, sp.dy);
+        } else {
+          path.lineTo(sp.dx, sp.dy);
+        }
+      }
+      path.close();
+      canvas
+        ..drawPath(path, Paint()..color = fill)
+        ..drawPath(
+          path,
+          Paint()
+            ..color = strokeColor ?? CartographicPalette.inkDark
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = sw ?? bSW
+            ..strokeJoin = StrokeJoin.round,
+        );
+    }
+
+    void drawLine3(
+      ({double x, double y, double z}) a,
+      ({double x, double y, double z}) b,
+      Color color,
+      double width,
+    ) {
+      final pa = camera.project(a.x, a.y, a.z, viewport);
+      final pb = camera.project(b.x, b.y, b.z, viewport);
+      canvas.drawLine(
+        pa,
+        pb,
+        Paint()
+          ..color = color
+          ..strokeWidth = width
+          ..strokeCap = StrokeCap.round,
+      );
+    }
+
+    Color lit3(
+      ({double x, double y, double z}) a,
+      ({double x, double y, double z}) b,
+      ({double x, double y, double z}) cPt,
+      double outX,
+      double outY,
+      double outZ,
+      Color lit,
+      Color shade,
+    ) =>
+        TsumaBuildingRenderer.isFaceLit3d(
+          a.x,
+          a.y,
+          a.z,
+          b.x,
+          b.y,
+          b.z,
+          cPt.x,
+          cPt.y,
+          cPt.z,
+          gx + outX,
+          baseY + outY,
+          gz + outZ,
+          sunX: camera.sunX,
+          sunZ: camera.sunZ,
+        )
+        ? lit
+        : shade;
+
+    // 1. Dressed ashlar stone plinth under estate nagayamon.
+    const plinthH = 0.55;
+    final slabY = baseY + plinthH;
+    final pPts = _orientedRect(gx, gz, hw + 0.14, hd + 0.14, g.yawRadians);
+    final plinthFaces = <({double depth, VoidCallback draw})>[];
+    for (var i = 0; i < 4; i++) {
+      final j = (i + 1) % 4;
+      final a0 = (x: pPts[i].x, y: baseY, z: pPts[i].z);
+      final a1 = (x: pPts[j].x, y: baseY, z: pPts[j].z);
+      final a2 = (x: pPts[j].x, y: slabY, z: pPts[j].z);
+      final a3 = (x: pPts[i].x, y: slabY, z: pPts[i].z);
+      final mx = (a0.x + a1.x) * 0.5;
+      final mz = (a0.z + a1.z) * 0.5;
+      plinthFaces.add((
+        depth: camera.depthKey(mx, mz),
+        draw: () => drawPoly3(
+          [a0, a1, a2, a3],
+          lit3(
+            a0,
+            a1,
+            a2,
+            mx - gx,
+            0,
+            mz - gz,
+            CartographicPalette.quayStone,
+            CartographicPalette.quayStoneShade,
+          ),
+        ),
+      ));
+    }
+    plinthFaces.sort((a, b) => b.depth.compareTo(a.depth));
+    for (final f in plinthFaces) {
+      f.draw();
+    }
+
+    final xz = _orientedRect(gx, gz, hw, hd, g.yawRadians);
+    if (showInterior) {
+      // Zero-furniture Nagayamon cutaway: central flagstone carriageway +
+      // flanking tatami guardrooms + camera-yaw-aware cut perimeter walls.
+      const cutFar = 1.45;
+      const cutNear = 0.40;
+      const wallThick = 0.34;
+      const tatamiColor = Color(0xFFDAD0AC);
+      const tatamiHeri = Color(0xFF394652);
+      const flagstoneColor = Color(0xFFB5AD9C);
+      const cedarColor = Color(0xFFC4A074);
+      const pocheColor = Color(0xFF2C2620);
+
+      ({double x, double y, double z}) gp(double u, double v, double y) {
+        final wp = w2(-hw + g.widthMeters * u, -hd + g.depthMeters * v);
+        return (x: wp.x, y: y, z: wp.z);
+      }
+
+      final camCenterD = camera.depthKey(gx, gz);
+      final wallSpecs =
+          [
+              (i: 0, u0: 0.0, v0: 0.0, u1: 1.0, v1: 0.0, inU: 0.0, inV: 1.0),
+              (i: 1, u0: 1.0, v0: 0.0, u1: 1.0, v1: 1.0, inU: -1.0, inV: 0.0),
+              (i: 2, u0: 1.0, v0: 1.0, u1: 0.0, v1: 1.0, inU: 0.0, inV: -1.0),
+              (i: 3, u0: 0.0, v0: 1.0, u1: 0.0, v1: 0.0, inU: 1.0, inV: 0.0),
+            ].map((e) {
+              final mid = gp((e.u0 + e.u1) * 0.5, (e.v0 + e.v1) * 0.5, slabY);
+              final d = camera.depthKey(mid.x, mid.z);
+              return (
+                i: e.i,
+                u0: e.u0,
+                v0: e.v0,
+                u1: e.u1,
+                v1: e.v1,
+                inU: e.inU,
+                inV: e.inV,
+                depth: d,
+                isFar: d >= camCenterD,
+              );
+            }).toList()
+            ..sort((a, b) => b.depth.compareTo(a.depth));
+
+      void drawGateWall(
+        ({
+          int i,
+          double u0,
+          double v0,
+          double u1,
+          double v1,
+          double inU,
+          double inV,
+          double depth,
+          bool isFar,
+        })
+        e,
+      ) {
+        final h = e.isFar ? cutFar : cutNear;
+        final tU = e.inU * (wallThick / g.widthMeters);
+        final tV = e.inV * (wallThick / g.depthMeters);
+        final p0 = gp(e.u0, e.v0, slabY);
+        final p1 = gp(e.u1, e.v1, slabY);
+        final p2 = gp(e.u1, e.v1, slabY + h);
+        final p3 = gp(e.u0, e.v0, slabY + h);
+        final in0 = gp(e.u0 + tU, e.v0 + tV, slabY);
+        final in1 = gp(e.u1 + tU, e.v1 + tV, slabY);
+        final in2 = gp(e.u1 + tU, e.v1 + tV, slabY + h);
+        final in3 = gp(e.u0 + tU, e.v0 + tV, slabY + h);
+        drawPoly3(
+          [p0, p1, p2, p3],
+          e.isFar
+              ? CartographicPalette.plasterLit
+              : CartographicPalette.plasterShade,
+        );
+        if (e.isFar) {
+          drawPoly3([in0, in1, in2, in3], CartographicPalette.plasterShade);
+          drawPoly3([p0, in0, in3, p3], pocheColor, strokeColor: pocheColor);
+          drawPoly3([p1, in1, in2, p2], pocheColor, strokeColor: pocheColor);
+        }
+        if (e.i.isEven) {
+          for (final seg in const [(0.0, 0.33), (0.67, 1.0)]) {
+            final q3 = gp(e.u0 + (e.u1 - e.u0) * seg.$1, e.v0, slabY + h);
+            final q2 = gp(e.u0 + (e.u1 - e.u0) * seg.$2, e.v1, slabY + h);
+            drawPoly3([
+              q3,
+              q2,
+              gp(e.u0 + (e.u1 - e.u0) * seg.$2 + tU, e.v1 + tV, slabY + h),
+              gp(e.u0 + (e.u1 - e.u0) * seg.$1 + tU, e.v0 + tV, slabY + h),
+            ], pocheColor);
+          }
+          drawPoly3([
+            gp(e.u0 + (e.u1 - e.u0) * 0.33, e.v0, slabY + 0.04),
+            gp(e.u0 + (e.u1 - e.u0) * 0.67, e.v1, slabY + 0.04),
+            gp(e.u0 + (e.u1 - e.u0) * 0.67 + tU, e.v1 + tV, slabY + 0.04),
+            gp(e.u0 + (e.u1 - e.u0) * 0.33 + tU, e.v0 + tV, slabY + 0.04),
+          ], cedarColor);
+        } else {
+          drawPoly3([p3, p2, in2, in3], pocheColor);
+        }
+      }
+
+      wallSpecs.where((e) => e.isFar).forEach(drawGateWall);
+      // Flanking guardroom tatami + central flagstone carriageway.
+      for (final xRange in const [(0.04, 0.33), (0.67, 0.96)]) {
+        drawPoly3(
+          [
+            gp(xRange.$1, 0.05, slabY + 0.02),
+            gp(xRange.$2, 0.05, slabY + 0.02),
+            gp(xRange.$2, 0.95, slabY + 0.02),
+            gp(xRange.$1, 0.95, slabY + 0.02),
+          ],
+          tatamiColor,
+          strokeColor: tatamiHeri,
+        );
+        drawLine3(
+          gp(xRange.$1, 0.50, slabY + 0.03),
+          gp(xRange.$2, 0.50, slabY + 0.03),
+          tatamiHeri.withValues(alpha: 0.72),
+          bSW * 0.55,
+        );
+      }
+      drawPoly3([
+        gp(0.33, 0.03, slabY + 0.01),
+        gp(0.67, 0.03, slabY + 0.01),
+        gp(0.67, 0.97, slabY + 0.01),
+        gp(0.33, 0.97, slabY + 0.01),
+      ], flagstoneColor);
+      // Guardroom interior timber grille dividers flanking carriageway.
+      for (final uLine in const [0.33, 0.67]) {
+        for (final seg in const [(0.05, 0.42), (0.62, 0.95)]) {
+          drawPoly3([
+            gp(uLine, seg.$1, slabY),
+            gp(uLine, seg.$2, slabY),
+            gp(uLine, seg.$2, slabY + 1.15),
+            gp(uLine, seg.$1, slabY + 1.15),
+          ], CartographicPalette.pierTimber);
+          drawLine3(
+            gp(uLine, seg.$1, slabY + 1.15),
+            gp(uLine, seg.$2, slabY + 1.15),
+            pocheColor,
+            bSW * 1.4,
+          );
+        }
+      }
+      wallSpecs.where((e) => !e.isFar).forEach(drawGateWall);
+      return;
+    }
+
+    // 2. Exterior nagayamon timber-and-plaster guardhouse walls.
+    final wallH = g.heightMeters * 0.56;
+    final yTop = slabY + wallH;
+    final wainY = slabY + wallH * 0.30;
+    final wallFaces = <({double depth, VoidCallback draw})>[];
+    for (var i = 0; i < 4; i++) {
+      final j = (i + 1) % 4;
+      final botI = camera.project(xz[i].x, slabY, xz[i].z, viewport);
+      final botJ = camera.project(xz[j].x, slabY, xz[j].z, viewport);
+      final topI = camera.project(xz[i].x, yTop, xz[i].z, viewport);
+      final cross =
+          (botJ.dx - botI.dx) * (topI.dy - botI.dy) -
+          (botJ.dy - botI.dy) * (topI.dx - botI.dx);
+      if (cross >= 0) continue;
+      final mx = (xz[i].x + xz[j].x) * 0.5;
+      final mz = (xz[i].z + xz[j].z) * 0.5;
+      wallFaces.add((
+        depth: camera.depthKey(mx, mz),
+        draw: () {
+          ({double x, double y, double z}) ep(double u, double y) => (
+            x: xz[i].x + (xz[j].x - xz[i].x) * u,
+            y: y,
+            z: xz[i].z + (xz[j].z - xz[i].z) * u,
+          );
+          final p0 = ep(0, slabY);
+          final p1 = ep(1, slabY);
+          final p2 = ep(1, yTop);
+          final wFill = lit3(
+            p0,
+            p1,
+            p2,
+            mx - gx,
+            0,
+            mz - gz,
+            CartographicPalette.plasterLit,
+            CartographicPalette.plasterShade,
+          );
+          final tFill = lit3(
+            p0,
+            p1,
+            p2,
+            mx - gx,
+            0,
+            mz - gz,
+            CartographicPalette.pierTimber,
+            CartographicPalette.pierTimberShade,
+          );
+          drawPoly3([p0, p1, p2, ep(0, yTop)], wFill);
+          drawPoly3([p0, p1, ep(1, wainY), ep(0, wainY)], tFill);
+          drawLine3(
+            ep(0, yTop - 0.14),
+            ep(1, yTop - 0.14),
+            CartographicPalette.pierTimberShade,
+            bSW * 1.9,
+          );
+          if (i.isEven) {
+            // Vertical timber posts at 0, 0.33, 0.67, 1.0.
+            for (final pu in const [0.0, 0.33, 0.67, 1.0]) {
+              drawLine3(
+                ep(pu, slabY),
+                ep(pu, yTop),
+                CartographicPalette.pierTimberShade,
+                bSW * 1.8,
+              );
+            }
+            // Flanking barred bansho-mado guard windows.
+            final winBot = slabY + wallH * 0.36;
+            final winTop = slabY + wallH * 0.78;
+            for (final wSpan in const [(0.08, 0.26), (0.74, 0.92)]) {
+              drawPoly3([
+                ep(wSpan.$1, winBot),
+                ep(wSpan.$2, winBot),
+                ep(wSpan.$2, winTop),
+                ep(wSpan.$1, winTop),
+              ], const Color(0xFF2B2520));
+              for (var k = 1; k < 5; k++) {
+                final u = wSpan.$1 + (wSpan.$2 - wSpan.$1) * (k / 5);
+                drawLine3(
+                  ep(u, winBot),
+                  ep(u, winTop),
+                  CartographicPalette.pierTimber,
+                  bSW * 0.7,
+                );
+              }
+            }
+            // Central rectangular recessed cedar carriageway + double gates.
+            final doorBot = slabY;
+            final doorTop = slabY + wallH * 0.78;
+            drawPoly3([
+              ep(0.36, doorBot),
+              ep(0.64, doorBot),
+              ep(0.64, doorTop),
+              ep(0.36, doorTop),
+            ], const Color(0xFF473729));
+            drawLine3(
+              ep(0.50, doorBot),
+              ep(0.50, doorTop),
+              CartographicPalette.inkDark,
+              bSW * 1.0,
+            );
+            for (final hy in const [0.24, 0.66]) {
+              final yy = doorBot + (doorTop - doorBot) * hy;
+              drawLine3(
+                ep(0.36, yy),
+                ep(0.45, yy),
+                CartographicPalette.inkDark,
+                bSW * 1.4,
+              );
+              drawLine3(
+                ep(0.55, yy),
+                ep(0.64, yy),
+                CartographicPalette.inkDark,
+                bSW * 1.4,
+              );
+            }
+            drawLine3(
+              ep(0.34, doorTop + 0.14),
+              ep(0.66, doorTop + 0.14),
+              CartographicPalette.pierTimberShade,
+              bSW * 2.2,
+            );
+          } else {
+            drawLine3(
+              ep(0, slabY),
+              ep(0, yTop),
+              CartographicPalette.pierTimberShade,
+              bSW * 1.7,
+            );
+            drawLine3(
+              ep(1, slabY),
+              ep(1, yTop),
+              CartographicPalette.pierTimberShade,
+              bSW * 1.7,
+            );
+          }
+        },
+      ));
+    }
+    wallFaces.sort((a, b) => b.depth.compareTo(a.depth));
+    for (final f in wallFaces) {
+      f.draw();
+    }
+
+    // 3. Pitched Edo nagayamon roof with horizontal ridge along long axis.
+    final eHW = hw + 1.05;
+    final eHD = hd + 1.05;
+    final ePts = _orientedRect(gx, gz, eHW, eHD, g.yawRadians);
+    final ridgeH = g.heightMeters * 0.38;
+    final ridgeY = yTop + ridgeH;
+    final ridgeHalf = math.max<double>(1.5, eHW * 0.72);
+    final rw0 = w2(-ridgeHalf, 0);
+    final rw1 = w2(ridgeHalf, 0);
+    final r0 = (x: rw0.x, y: ridgeY, z: rw0.z);
+    final r1 = (x: rw1.x, y: ridgeY, z: rw1.z);
+
+    double d3(double mx, double my, double mz) =>
+        camera.depthKey(mx, mz) * camera.heightScale - my * camera.pitchRatio;
+
+    final roofFaces = <({double depth, VoidCallback draw})>[];
+    for (final sp in [(0, 1, r0, r1), (2, 3, r1, r0)]) {
+      final p0 = (x: ePts[sp.$1].x, y: yTop, z: ePts[sp.$1].z);
+      final p1 = (x: ePts[sp.$2].x, y: yTop, z: ePts[sp.$2].z);
+      final mx = (p0.x + p1.x + sp.$3.x + sp.$4.x) * 0.25;
+      final mz = (p0.z + p1.z + sp.$3.z + sp.$4.z) * 0.25;
+      roofFaces.add((
+        depth: d3(mx, (yTop + ridgeY) * 0.5, mz),
+        draw: () {
+          drawPoly3(
+            [p0, p1, sp.$4, sp.$3],
+            lit3(
+              p0,
+              p1,
+              sp.$4,
+              mx - gx,
+              0.85,
+              mz - gz,
+              CartographicPalette.craneSlateLit,
+              CartographicPalette.craneSlateShade,
+            ),
+          );
+          final ribs = (g.widthMeters / 1.15).round().clamp(5, 18);
+          for (var k = 1; k < ribs; k++) {
+            final t = k / ribs;
+            drawLine3(
+              (
+                x: p0.x + (p1.x - p0.x) * t,
+                y: yTop,
+                z: p0.z + (p1.z - p0.z) * t,
+              ),
+              (
+                x: sp.$3.x + (sp.$4.x - sp.$3.x) * t,
+                y: ridgeY,
+                z: sp.$3.z + (sp.$4.z - sp.$3.z) * t,
+              ),
+              CartographicPalette.inkDark.withValues(alpha: 0.35),
+              bSW * 0.52,
+            );
+          }
+        },
+      ));
+    }
+    for (final ep in [(3, 0, r0), (1, 2, r1)]) {
+      final p0 = (x: ePts[ep.$1].x, y: yTop, z: ePts[ep.$1].z);
+      final p1 = (x: ePts[ep.$2].x, y: yTop, z: ePts[ep.$2].z);
+      final rr = ep.$3;
+      final mx = (p0.x + p1.x + rr.x) / 3.0;
+      final mz = (p0.z + p1.z + rr.z) / 3.0;
+      roofFaces.add((
+        depth: d3(mx, (yTop * 2 + ridgeY) / 3.0, mz),
+        draw: () => drawPoly3(
+          [p0, p1, rr],
+          lit3(
+            p0,
+            p1,
+            rr,
+            mx - gx,
+            0.75,
+            mz - gz,
+            CartographicPalette.craneSlateLit,
+            CartographicPalette.craneSlateShade,
+          ),
+        ),
+      ));
+    }
+    roofFaces.sort((a, b) => b.depth.compareTo(a.depth));
+    for (final rf in roofFaces) {
+      rf.draw();
+    }
+    drawLine3(r0, r1, CartographicPalette.inkDark, bSW * 2.8);
+    drawLine3(r0, r1, CartographicPalette.plasterLit, bSW * 1.5);
   }
 }

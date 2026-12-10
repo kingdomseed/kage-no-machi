@@ -57,6 +57,7 @@ flutter:
     - assets/ui/
     - assets/tsuma_2d/sprites/
     - assets/tsuma_2d/concept_art/
+    - assets/tsuma_2d/region/
     - flutter_scene_generated/
     - path: flutter_scene_generated/metal_ios/
       platforms:

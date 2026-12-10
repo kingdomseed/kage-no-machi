@@ -1,8 +1,11 @@
 import 'dart:math' as math;
 
+import 'package:kage_no_machi/tsuma_2d/data/courts_of_stone_data.dart';
+import 'package:kage_no_machi/tsuma_2d/data/tsuma_building_architecture.dart';
 import 'package:kage_no_machi/tsuma_2d/data/tsuma_map_data.dart';
 import 'package:kage_no_machi/tsuma_2d/render/cartographic_base_baker.dart';
 import 'package:kage_no_machi/tsuma_2d/render/tsuma_2d_camera.dart';
+import 'package:kage_no_machi/tsuma_2d/render/tsuma_building_detail_renderer.dart';
 import 'package:kage_no_machi/tsuma_2d/verify/tsuma_layout_validator.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -102,8 +105,8 @@ class TsumaBuildingRenderer {
   ) {
     if (basePoly.length < 3) return;
     final effH = heightMeters.clamp(0.5, 16.0);
-    final sxOff = -0.34 * effH;
-    final szOff = -0.50 * effH;
+    final sxOff = camera.shadowDirX * effH;
+    final szOff = camera.shadowDirZ * effH;
     final pts = <Offset>[
       for (final p in basePoly) camera.project(p.x, baseY, p.z, viewport),
       for (final p in basePoly)
@@ -151,8 +154,10 @@ class TsumaBuildingRenderer {
     double cz,
     double refX,
     double refY,
-    double refZ,
-  ) {
+    double refZ, {
+    double sunX = 0.5396,
+    double sunZ = 0.6096,
+  }) {
     final ux = bx - ax;
     final uy = by - ay;
     final uz = bz - az;
@@ -172,7 +177,7 @@ class TsumaBuildingRenderer {
     }
     final len = math.sqrt(nx * nx + ny * ny + nz * nz);
     if (len < 1e-6) return true;
-    final dot = (nx * 0.5396 + ny * 0.5796 + nz * 0.6096) / len;
+    final dot = (nx * sunX + ny * 0.5796 + nz * sunZ) / len;
     return dot >= 0.34;
   }
 
@@ -310,8 +315,10 @@ class TsumaBuildingRenderer {
   static void collectDrawItems(
     List<Tsuma2dDrawItem> out,
     Size viewport,
-    Tsuma2dCamera camera,
-  ) {
+    Tsuma2dCamera camera, {
+    bool showInteriors = false,
+    String? cutawayBuildingId,
+  }) {
     final strokeW = (0.28 * camera.zoom).clamp(0.85, 1.55);
     for (final b in TsumaMapData.buildings) {
       if (isAmaterasuTerraceBuilding(b)) continue;
@@ -326,6 +333,9 @@ class TsumaBuildingRenderer {
       }
 
       final baseY = groundYForBuilding(b, cx, cz);
+      final buildingShowInterior =
+          showInteriors ||
+          (cutawayBuildingId != null && cutawayBuildingId == b.id);
 
       if (b.kind == Tsuma2dBuildingKind.house ||
           b.kind == Tsuma2dBuildingKind.landmark ||
@@ -346,6 +356,7 @@ class TsumaBuildingRenderer {
             baseY,
             cz,
             strokeW,
+            showInterior: buildingShowInterior,
           );
           continue;
         }
@@ -354,8 +365,14 @@ class TsumaBuildingRenderer {
       final depth = camera.depthKey(cx, cz);
       out.add((
         depth: depth,
-        draw: (canvas) =>
-            drawSingleBuilding(canvas, viewport, camera, b, strokeW),
+        draw: (canvas) => drawSingleBuilding(
+          canvas,
+          viewport,
+          camera,
+          b,
+          strokeW,
+          showInterior: buildingShowInterior,
+        ),
       ));
     }
   }
@@ -365,11 +382,52 @@ class TsumaBuildingRenderer {
     Size viewport,
     Tsuma2dCamera camera,
     Tsuma2dBuilding b,
-    double strokeW,
-  ) {
+    double strokeW, {
+    bool showInterior = false,
+  }) {
     final cx = TsumaMapData.mapUToX(b.u);
     final cz = TsumaMapData.mapVToZ(b.v);
     final baseY = groundYForBuilding(b, cx, cz);
+    drawSingleBuildingAt(
+      canvas,
+      viewport,
+      camera,
+      b,
+      cx,
+      baseY,
+      cz,
+      strokeW,
+      showInterior: showInterior,
+    );
+  }
+
+  static void drawSingleBuildingAt(
+    Canvas canvas,
+    Size viewport,
+    Tsuma2dCamera camera,
+    Tsuma2dBuilding b,
+    double cx,
+    double baseY,
+    double cz,
+    double strokeW, {
+    bool showInterior = false,
+  }) {
+    final arch = TsumaArchitectureRegistry.forBuilding(b);
+    if (arch != null) {
+      TsumaBuildingDetailRenderer.drawDetailedBuilding(
+        canvas,
+        viewport,
+        camera,
+        b,
+        arch,
+        cx,
+        baseY,
+        cz,
+        strokeW,
+        showInterior: showInterior,
+      );
+      return;
+    }
     switch (b.kind) {
       case Tsuma2dBuildingKind.pond:
         _drawKoiPond(canvas, viewport, camera, b, cx, baseY, cz, strokeW);
@@ -443,6 +501,199 @@ class TsumaBuildingRenderer {
     }
   }
 
+  static const List<({double dx, double dz, Tsuma2dBuilding spec})>
+  _tsumaFarCluster = [
+    (
+      dx: -95.0,
+      dz: -45.0,
+      spec: Tsuma2dBuilding(
+        id: 'tsuma_far_west',
+        district: 'Tsuma',
+        quadrant: 'hero',
+        kind: Tsuma2dBuildingKind.landmark,
+        u: 0,
+        v: 0,
+        widthMeters: 115,
+        depthMeters: 85,
+        yawRadians: 0.65,
+        wallHeightMeters: 22,
+        roofHeightMeters: 16,
+      ),
+    ),
+    (
+      dx: 105.0,
+      dz: 40.0,
+      spec: Tsuma2dBuilding(
+        id: 'tsuma_far_east',
+        district: 'Tsuma',
+        quadrant: 'hero',
+        kind: Tsuma2dBuildingKind.landmark,
+        u: 0,
+        v: 0,
+        widthMeters: 120,
+        depthMeters: 85,
+        yawRadians: 0.65,
+        wallHeightMeters: 20,
+        roofHeightMeters: 14,
+      ),
+    ),
+    (
+      dx: -20.0,
+      dz: 75.0,
+      spec: Tsuma2dBuilding(
+        id: 'tsuma_far_shrine',
+        district: 'Tsuma',
+        quadrant: 'hero',
+        kind: Tsuma2dBuildingKind.sacred,
+        u: 0,
+        v: 0,
+        widthMeters: 92,
+        depthMeters: 92,
+        yawRadians: 0,
+        wallHeightMeters: 28,
+        roofHeightMeters: 20,
+        tiers: 2,
+        shape: Tsuma2dBuildingShape.circular,
+        roofLitColor: 0xFFC59D44,
+        roofShadeColor: 0xFF937126,
+        circular: true,
+      ),
+    ),
+    (
+      dx: 45.0,
+      dz: -85.0,
+      spec: Tsuma2dBuilding(
+        id: 'tsuma_far_docks',
+        district: 'Tsuma',
+        quadrant: 'hero',
+        kind: Tsuma2dBuildingKind.house,
+        u: 0,
+        v: 0,
+        widthMeters: 105,
+        depthMeters: 74,
+        yawRadians: 0.65,
+        wallHeightMeters: 18,
+        roofHeightMeters: 14,
+      ),
+    ),
+  ];
+
+  static void drawRegionalHatchedShadows(
+    Canvas canvas,
+    Size viewport,
+    Tsuma2dCamera camera,
+    Paint hatchPaint,
+  ) {
+    if (camera.zoom < 0.08) return;
+    final combined = Path();
+    for (final b in CourtsOfStoneData.placeholderBuildings) {
+      if (b.kind == Tsuma2dBuildingKind.pond ||
+          b.kind == Tsuma2dBuildingKind.skybridge) {
+        continue;
+      }
+      final cx = CourtsOfStoneData.fxToWorldX(b.u);
+      final cz = CourtsOfStoneData.fyToWorldZ(b.v);
+      final pCenter = camera.project(cx, 0, cz, viewport);
+      if (pCenter.dx < -320 ||
+          pCenter.dx > viewport.width + 320 ||
+          pCenter.dy < -320 ||
+          pCenter.dy > viewport.height + 320) {
+        continue;
+      }
+      final totalH = b.wallHeightMeters + b.roofHeightMeters * 0.7;
+      if (b.circular) {
+        addSweptCircleShadow(
+          combined,
+          cx,
+          cz,
+          b.widthMeters * 0.5,
+          0,
+          totalH,
+          viewport,
+          camera,
+        );
+      } else {
+        addSweptPolyShadow(
+          combined,
+          _rectFootprint(
+            cx,
+            cz,
+            b.widthMeters * 0.5,
+            b.depthMeters * 0.5,
+            b.yawRadians,
+          ),
+          0,
+          totalH,
+          viewport,
+          camera,
+        );
+      }
+    }
+    canvas.drawPath(combined, hatchPaint);
+  }
+
+  static void collectRegionalDrawItems(
+    List<Tsuma2dDrawItem> out,
+    Size viewport,
+    Tsuma2dCamera camera,
+  ) {
+    final strokeW = (0.28 * camera.zoom).clamp(0.65, 1.35);
+    for (final b in CourtsOfStoneData.placeholderBuildings) {
+      final cx = CourtsOfStoneData.fxToWorldX(b.u);
+      final cz = CourtsOfStoneData.fyToWorldZ(b.v);
+      final pCenter = camera.project(cx, 0, cz, viewport);
+      if (pCenter.dx < -340 ||
+          pCenter.dx > viewport.width + 340 ||
+          pCenter.dy < -340 ||
+          pCenter.dy > viewport.height + 340) {
+        continue;
+      }
+      out.add((
+        depth: camera.depthKey(cx, cz),
+        draw: (canvas) => drawSingleBuildingAt(
+          canvas,
+          viewport,
+          camera,
+          b,
+          cx,
+          0,
+          cz,
+          strokeW,
+        ),
+      ));
+    }
+  }
+
+  static void collectTsumaFarPlaceholder(
+    List<Tsuma2dDrawItem> out,
+    Size viewport,
+    Tsuma2dCamera camera,
+  ) {
+    final pCenter = camera.project(0, 0, 0, viewport);
+    if (pCenter.dx < -340 ||
+        pCenter.dx > viewport.width + 340 ||
+        pCenter.dy < -340 ||
+        pCenter.dy > viewport.height + 340) {
+      return;
+    }
+    final strokeW = (0.28 * camera.zoom).clamp(0.7, 1.35);
+    for (final item in _tsumaFarCluster) {
+      out.add((
+        depth: camera.depthKey(item.dx, item.dz),
+        draw: (canvas) => drawSingleBuildingAt(
+          canvas,
+          viewport,
+          camera,
+          item.spec,
+          item.dx,
+          0,
+          item.dz,
+          strokeW,
+        ),
+      ));
+    }
+  }
+
   static void _collectCompositeBuilding(
     List<Tsuma2dDrawItem> out,
     Size viewport,
@@ -451,8 +702,9 @@ class TsumaBuildingRenderer {
     double cx,
     double baseY,
     double cz,
-    double strokeW,
-  ) {
+    double strokeW, {
+    bool showInterior = false,
+  }) {
     final c = math.cos(b.yawRadians);
     final s = math.sin(b.yawRadians);
     final localWings = switch (b.effectiveShape) {
@@ -488,6 +740,7 @@ class TsumaBuildingRenderer {
           colors.shade,
           strokeW,
           hasCrimsonBalcony: hasCrimsonBalcony && b.tiers >= 2,
+          showInterior: showInterior,
         ),
       ));
     }
@@ -1103,7 +1356,38 @@ class TsumaBuildingRenderer {
     Color roofShade,
     double strokeW, {
     bool hasCrimsonBalcony = false,
+    bool showInterior = false,
   }) {
+    final arch = TsumaArchitectureRegistry.forBuilding(b);
+    if (arch != null) {
+      TsumaBuildingDetailRenderer.drawDetailedMiteredWing(
+        canvas,
+        viewport,
+        camera,
+        b,
+        arch,
+        w.outerA,
+        w.outerB,
+        w.innerB,
+        w.innerA,
+        w.eOuterA,
+        w.eOuterB,
+        w.eInnerB,
+        w.eInnerA,
+        w.ridgeA,
+        w.ridgeB,
+        baseY,
+        strokeW,
+        drawOuter: w.drawOuter,
+        drawEndB: w.drawEndB,
+        drawInner: w.drawInner,
+        drawEndA: w.drawEndA,
+        capEndA: w.capEndA,
+        capEndB: w.capEndB,
+        showInterior: showInterior,
+      );
+      return;
+    }
     final pts = [w.outerA, w.outerB, w.innerB, w.innerA];
     final wallFlags = [w.drawOuter, w.drawEndB, w.drawInner, w.drawEndA];
     final y1 = baseY + b.wallHeightMeters;
@@ -1162,6 +1446,8 @@ class TsumaBuildingRenderer {
               refC.x,
               y1,
               refC.z,
+              sunX: camera.sunX,
+              sunZ: camera.sunZ,
             )
             ? roofLit
             : roofShade,
@@ -1192,6 +1478,8 @@ class TsumaBuildingRenderer {
               refC.x,
               y1,
               refC.z,
+              sunX: camera.sunX,
+              sunZ: camera.sunZ,
             )
             ? roofLit
             : roofShade,
@@ -1222,6 +1510,8 @@ class TsumaBuildingRenderer {
                 refC.x,
                 y1,
                 refC.z,
+                sunX: camera.sunX,
+                sunZ: camera.sunZ,
               )
               ? roofLit
               : roofShade,
@@ -1252,6 +1542,8 @@ class TsumaBuildingRenderer {
                 refC.x,
                 y1,
                 refC.z,
+                sunX: camera.sunX,
+                sunZ: camera.sunZ,
               )
               ? roofLit
               : roofShade,
@@ -1657,6 +1949,8 @@ class TsumaBuildingRenderer {
         cx,
         baseY + wallH,
         cz,
+        sunX: camera.sunX,
+        sunZ: camera.sunZ,
       );
       wedges.add((
         depth:
@@ -1692,6 +1986,8 @@ class TsumaBuildingRenderer {
         cx,
         roofTopY + 4,
         cz,
+        sunX: camera.sunX,
+        sunZ: camera.sunZ,
       );
       wedges.add((
         depth:
@@ -2250,6 +2546,8 @@ class TsumaBuildingRenderer {
         apexX,
         eaveY,
         apexZ,
+        sunX: camera.sunX,
+        sunZ: camera.sunZ,
       );
       tris.add((
         depth:
@@ -2327,6 +2625,8 @@ class TsumaBuildingRenderer {
             cx,
             eaveY,
             cz,
+            sunX: camera.sunX,
+            sunZ: camera.sunZ,
           )
           ? lit
           : shade,
@@ -2362,6 +2662,8 @@ class TsumaBuildingRenderer {
             cx,
             eaveY,
             cz,
+            sunX: camera.sunX,
+            sunZ: camera.sunZ,
           )
           ? lit
           : shade,

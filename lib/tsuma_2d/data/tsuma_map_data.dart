@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:kage_no_machi/tsuma_2d/data/courts_of_stone_data.dart';
 import 'package:kage_no_machi/tsuma_2d/data/quadrants/q1_nw_estates.dart';
 import 'package:kage_no_machi/tsuma_2d/data/quadrants/q2_amaterasu.dart';
 import 'package:kage_no_machi/tsuma_2d/data/quadrants/q3_west_town.dart';
@@ -298,7 +299,11 @@ abstract final class TsumaMapData {
   static double zToMapV(double z) => 0.58 - z / mapSpanZ;
 
   static const List<(double, double, double)> riverWestUV = [
-    (0.285, 0.335, 5.5), // Mountain waterfall behind Magistrate/Temple
+    (0.322, 0.218, 0.9), // NW/Central mountain gorge waterfall headwater
+    (0.316, 0.252, 1.9),
+    (0.306, 0.284, 3.1),
+    (0.295, 0.312, 4.4),
+    (0.285, 0.335, 5.6), // Mountain cascade behind Magistrate/Temple
     (0.245, 0.354, 6.8), // North wall of Magistrate's Estate
     (0.195, 0.368, 7.2),
     (0.150, 0.386, 7.5),
@@ -319,13 +324,16 @@ abstract final class TsumaMapData {
   ];
 
   static const List<(double, double, double)> shrineMoatUV = [
+    (0.586, 0.282, 0.8), // Mid-East mountain saddle spring headwater
+    (0.598, 0.328, 1.8),
+    (0.612, 0.378, 3.0),
+    (0.620, 0.422, 4.5),
     (0.626, 0.464, 6.2), // East tip of Shrine to the Fortunes horseshoe moat
     (0.630, 0.478, 7.6),
     (0.610, 0.489, 8.2), // South rim of Shrine moat
     (0.576, 0.492, 8.2),
     (0.544, 0.489, 8.0),
-    (0.524, 0.477, 7.8), // West rim under upper Shrine bridge
-    (0.526, 0.466, 6.8),
+    (0.526, 0.481, 7.5), // West rim smoothly joining Central Canal
   ];
 
   static const List<(double, double, double)> riverCentralCanalUV = [
@@ -345,6 +353,10 @@ abstract final class TsumaMapData {
   ];
 
   static const List<(double, double, double)> riverEastUV = [
+    (0.706, 0.258, 0.9), // Eastern mountain saddle waterfall headwater
+    (0.718, 0.296, 1.9),
+    (0.730, 0.334, 3.2),
+    (0.738, 0.370, 4.6),
     (0.742, 0.402, 6.2), // Mountain gorge behind Gate of Horizons
     (0.722, 0.432, 7.6),
     (0.704, 0.465, 9.4), // Gate of Horizons bridge
@@ -386,14 +398,13 @@ abstract final class TsumaMapData {
     (0.388, 0.892),
     (0.358, 0.896), // South Willow-Lined Dockland shore
     (0.334, 0.908),
-    (0.308, 0.930),
-    (0.282, 0.952),
-    (0.235, 1.020),
-    (0.120, 1.240),
-    (-0.180, 1.240),
-    (-0.040, 0.990),
-    (0.175, 0.922),
-    (0.214, 0.892),
+    (0.312, 0.924),
+    (0.288, 0.946), // East bank of Lower Tangu River throat
+    (0.312, 1.068), // Seamless join into continuous Tangu River
+    (0.205, 1.068),
+    (0.224, 0.954), // West bank of Lower Tangu River throat
+    (0.204, 0.912),
+    (0.216, 0.890),
     (0.238, 0.872),
     // Wrap cleanly around Pagoda Peninsula south quay -> east tip -> north quay
     (0.254, 0.868),
@@ -430,6 +441,10 @@ abstract final class TsumaMapData {
     (0.822, 0.384, 58, 34, 30, 1.80),
     (0.880, 0.418, 52, 40, 36, 1.75),
     (0.925, 0.425, 44, 40, 36, 1.70),
+    // Framing canyon headwall spires behind Shrine Spring & East Gorge streams
+    (0.585, 0.258, 76, 40, 36, 1.85),
+    (0.688, 0.250, 74, 42, 36, 1.85),
+    (0.742, 0.276, 68, 40, 34, 1.80),
     // Soft rolling outer alpine skyline framing far NW, North, and NE horizon
     (0.060, 0.200, 54, 140, 86, 1.05),
     (0.280, 0.050, 108, 145, 86, 1.15),
@@ -1085,8 +1100,8 @@ abstract final class TsumaMapData {
     (
       id: 'gate_kakita_se',
       kind: Tsuma2dGateKind.estateGate,
-      u: 0.352747,
-      v: 0.546223,
+      u: 0.344,
+      v: 0.553,
       widthMeters: 13.8,
       depthMeters: 8.4,
       heightMeters: 7.4,
@@ -1425,10 +1440,10 @@ abstract final class TsumaMapData {
     (text: 'GATE OF DUELS', u: 0.678, v: 0.625, isWater: false),
     (text: 'THE KAKITA DUELING ACADEMY', u: 0.818, v: 0.672, isWater: false),
     (text: 'DOCKS AND WAREHOUSES', u: 0.515, v: 0.905, isWater: false),
-    (text: 'Tsuma Bay', u: 0.365, v: 0.865, isWater: true),
+    (text: 'Tangu River', u: 0.365, v: 0.865, isWater: true),
     (text: 'West River', u: 0.125, v: 0.665, isWater: true),
     (text: 'Central Canal', u: 0.445, v: 0.618, isWater: true),
-    (text: 'East Harbor', u: 0.562, v: 0.748, isWater: true),
+    (text: 'River Docks', u: 0.562, v: 0.748, isWater: true),
   ];
 
   static final List<(double, double, double)> _riverWest = [
@@ -1920,6 +1935,22 @@ abstract final class TsumaMapData {
       depth = 3.85;
     }
 
+    final u = xToMapU(x);
+    final v = zToMapV(z);
+    if (u >= 0.09 && u <= 0.95 && v >= 0.22 && v <= 0.945) {
+      return (signedDist: dWater, bedDepth: depth);
+    }
+
+    final regionalDist = CourtsOfStoneData.sampleRegionalWaterInTsumaLocal(
+      x,
+      z,
+    );
+    if (regionalDist < dWater) {
+      return (
+        signedDist: regionalDist,
+        bedDepth: regionalDist < -60.0 ? 5.2 : 3.6,
+      );
+    }
     return (signedDist: dWater, bedDepth: depth);
   }
 
@@ -2192,6 +2223,34 @@ abstract final class TsumaMapData {
         }
       }
     }
+    final rwPos = CourtsOfStoneData.tsumaLocalToWorld(x, z);
+    for (final cr in CourtsOfStoneData.worldCosRoads) {
+      if (rwPos.x < cr.minX ||
+          rwPos.x > cr.maxX ||
+          rwPos.z < cr.minZ ||
+          rwPos.z > cr.maxZ) {
+        continue;
+      }
+      final pts = cr.pts;
+      for (var i = 0; i < pts.length - 1; i++) {
+        final a = pts[i];
+        final b = pts[i + 1];
+        final abx = b.$1 - a.$1;
+        final abz = b.$3 - a.$3;
+        final lenSq = abx * abx + abz * abz;
+        final t = lenSq > 1e-6
+            ? (((rwPos.x - a.$1) * abx + (rwPos.z - a.$3) * abz) / lenSq).clamp(
+                0.0,
+                1.0,
+              )
+            : 0.0;
+        final dx = rwPos.x - (a.$1 + abx * t);
+        final dz = rwPos.z - (a.$3 + abz * t);
+        if (dx * dx + dz * dz < 144.0) {
+          return true;
+        }
+      }
+    }
     for (final sp in _worldSpans) {
       final abx = sp.x1 - sp.x0;
       final abz = sp.z1 - sp.z0;
@@ -2241,10 +2300,7 @@ abstract final class TsumaMapData {
       double maxSlope = 0.55,
       double minWaterDist = 3.2,
     }) {
-      if (x < -390 * spatialScale ||
-          x > 390 * spatialScale ||
-          z < -300 * spatialScale ||
-          z > 340 * spatialScale) {
+      if (x.abs() > mapSpanX * 0.78 || z.abs() > mapSpanZ * 0.78) {
         return;
       }
       final wf = sampleWaterField(x, z);

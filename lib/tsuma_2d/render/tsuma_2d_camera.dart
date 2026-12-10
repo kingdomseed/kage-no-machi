@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show Canvas, Offset, Size;
 
+import 'package:kage_no_machi/tsuma_2d/data/courts_of_stone_data.dart';
 import 'package:kage_no_machi/tsuma_2d/data/tsuma_map_data.dart';
 
 typedef Tsuma2dDrawItem = ({double depth, void Function(Canvas canvas) draw});
@@ -31,6 +32,10 @@ class Tsuma2dCamera {
     this.yaw = 0.0,
     this.pitchRatio = 0.62,
     this.heightScale = 0.78,
+    this.shadowDirX = -0.34,
+    this.shadowDirZ = -0.50,
+    this.sunX = 0.5396,
+    this.sunZ = 0.6096,
   });
 
   double targetX;
@@ -39,66 +44,106 @@ class Tsuma2dCamera {
   double yaw;
   final double pitchRatio;
   final double heightScale;
+  final double shadowDirX;
+  final double shadowDirZ;
+  final double sunX;
+  final double sunZ;
 
-  static const double minZoom = 0.55;
+  static const double minZoom = 0.032;
   static const double maxZoom = 8.5;
+
+  /// Projects world coordinates into Tsuma-local coordinates while preserving
+  /// screen-space projection and depth ordering to machine precision.
+  Tsuma2dCamera toTsumaLocalCamera() {
+    final t = CourtsOfStoneData.worldToTsumaLocal(targetX, targetZ);
+    final c = math.cos(CourtsOfStoneData.tsumaWorldYaw);
+    final s = math.sin(CourtsOfStoneData.tsumaWorldYaw);
+    return Tsuma2dCamera(
+      targetX: t.x,
+      targetZ: t.z,
+      zoom: zoom,
+      yaw: yaw + CourtsOfStoneData.tsumaWorldYaw,
+      pitchRatio: pitchRatio,
+      heightScale: heightScale,
+      shadowDirX: shadowDirX * c + shadowDirZ * s,
+      shadowDirZ: -shadowDirX * s + shadowDirZ * c,
+      sunX: sunX * c + sunZ * s,
+      sunZ: -sunX * s + sunZ * c,
+    );
+  }
 
   static final List<Tsuma2dPreset> presets = [
     (
       id: 'overview',
       label: 'Tsuma Overview',
-      targetX: 0.0,
-      targetZ: -25.0,
+      targetX: CourtsOfStoneData.tsumaUvToWorld(0.50, 0.54).x,
+      targetZ: CourtsOfStoneData.tsumaUvToWorld(0.50, 0.54).z,
       zoom: 1.12,
+      yaw: 0.0,
+    ),
+    (
+      id: 'kakita_region',
+      label: 'Northern Crane',
+      targetX: CourtsOfStoneData.fxToWorldX(0.515),
+      targetZ: CourtsOfStoneData.fyToWorldZ(0.148),
+      zoom: 0.19,
+      yaw: 0.0,
+    ),
+    (
+      id: 'courts_of_stone',
+      label: 'Courts of Stone',
+      targetX: CourtsOfStoneData.fxToWorldX(0.485),
+      targetZ: CourtsOfStoneData.fyToWorldZ(0.475),
+      zoom: 0.033,
       yaw: 0.0,
     ),
     (
       id: 'harbor_boats',
       label: 'Harbor & Ships',
-      targetX: TsumaMapData.mapUToX(0.39),
-      targetZ: TsumaMapData.mapVToZ(0.83),
+      targetX: CourtsOfStoneData.tsumaUvToWorld(0.39, 0.83).x,
+      targetZ: CourtsOfStoneData.tsumaUvToWorld(0.39, 0.83).z,
       zoom: 2.65,
       yaw: 0.0,
     ),
     (
       id: 'central_sake_house',
       label: 'Sake House & Market',
-      targetX: TsumaMapData.mapUToX(0.49),
-      targetZ: TsumaMapData.mapVToZ(0.64),
+      targetX: CourtsOfStoneData.tsumaUvToWorld(0.49, 0.64).x,
+      targetZ: CourtsOfStoneData.tsumaUvToWorld(0.49, 0.64).z,
       zoom: 2.95,
       yaw: 0.0,
     ),
     (
       id: 'amaterasu_shrine',
       label: 'Temple to Amaterasu',
-      targetX: TsumaMapData.mapUToX(0.42),
-      targetZ: TsumaMapData.mapVToZ(0.39),
+      targetX: CourtsOfStoneData.tsumaUvToWorld(0.42, 0.39).x,
+      targetZ: CourtsOfStoneData.tsumaUvToWorld(0.42, 0.39).z,
       zoom: 2.55,
       yaw: 0.0,
     ),
     (
       id: 'west_gate_estates',
       label: 'West Gate & Estates',
-      targetX: TsumaMapData.mapUToX(0.21),
-      targetZ: TsumaMapData.mapVToZ(0.51),
+      targetX: CourtsOfStoneData.tsumaUvToWorld(0.21, 0.51).x,
+      targetZ: CourtsOfStoneData.tsumaUvToWorld(0.21, 0.51).z,
       zoom: 2.65,
       yaw: 0.0,
     ),
     (
       id: 'academy_east',
       label: 'Kakita Academy',
-      targetX: TsumaMapData.mapUToX(0.80),
-      targetZ: TsumaMapData.mapVToZ(0.62),
+      targetX: CourtsOfStoneData.tsumaUvToWorld(0.80, 0.62).x,
+      targetZ: CourtsOfStoneData.tsumaUvToWorld(0.80, 0.62).z,
       zoom: 2.45,
       yaw: 0.0,
     ),
     (
       id: 'rotated_harbor',
-      label: 'Rotated Harbor',
-      targetX: TsumaMapData.mapUToX(0.39),
-      targetZ: TsumaMapData.mapVToZ(0.83),
-      zoom: 2.60,
-      yaw: 0.72,
+      label: 'Tsuma Poster',
+      targetX: CourtsOfStoneData.tsumaUvToWorld(0.50, 0.54).x,
+      targetZ: CourtsOfStoneData.tsumaUvToWorld(0.50, 0.54).z,
+      zoom: 1.12,
+      yaw: -CourtsOfStoneData.tsumaWorldYaw,
     ),
   ];
 
@@ -178,9 +223,10 @@ class Tsuma2dCamera {
   ) {
     final centerU = (uMin + uMax) * 0.5;
     final centerV = (vMin + vMax) * 0.5;
-    targetX = TsumaMapData.mapUToX(centerU);
-    targetZ = TsumaMapData.mapVToZ(centerV);
-    yaw = 0;
+    final wTarget = CourtsOfStoneData.tsumaUvToWorld(centerU, centerV);
+    targetX = wTarget.x;
+    targetZ = wTarget.z;
+    yaw = -CourtsOfStoneData.tsumaWorldYaw;
     final worldW = (uMax - uMin) * TsumaMapData.mapSpanX;
     final worldH = (vMax - vMin) * TsumaMapData.mapSpanZ;
     final zoomX = viewport.width / math.max(1, worldW);
@@ -200,16 +246,16 @@ class Tsuma2dCamera {
     final rz = delta.dy / (zoom * pitchRatio);
     final c = math.cos(yaw);
     final s = math.sin(yaw);
-    targetX = (targetX + rx * c + rz * s).clamp(-740.0, 740.0);
-    targetZ = (targetZ - rx * s + rz * c).clamp(-620.0, 660.0);
+    targetX = (targetX + rx * c + rz * s).clamp(-14600.0, 12600.0);
+    targetZ = (targetZ - rx * s + rz * c).clamp(-30800.0, 4800.0);
   }
 
   void zoomAtScreenPoint(double factor, Offset screenPos, Size viewport) {
     final before = screenToWorldXZ(screenPos, viewport);
     zoom = (zoom * factor).clamp(minZoom, maxZoom);
     final after = screenToWorldXZ(screenPos, viewport);
-    targetX = (targetX + before.x - after.x).clamp(-740.0, 740.0);
-    targetZ = (targetZ + before.z - after.z).clamp(-620.0, 660.0);
+    targetX = (targetX + before.x - after.x).clamp(-14600.0, 12600.0);
+    targetZ = (targetZ + before.z - after.z).clamp(-30800.0, 4800.0);
   }
 
   ({double rx, double rz}) toCameraPlane(double x, double z) {

@@ -9,6 +9,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:kage_no_machi/shukuba/verify/capture_host.dart';
 import 'package:kage_no_machi/shukuba/view/shukuba_page.dart';
+import 'package:kage_no_machi/tsuma_2d/data/courts_of_stone_data.dart';
 import 'package:kage_no_machi/tsuma_2d/data/tsuma_map_data.dart';
 import 'package:kage_no_machi/tsuma_2d/render/cartographic_base_baker.dart';
 import 'package:kage_no_machi/tsuma_2d/render/tsuma_2d_camera.dart';
@@ -49,6 +50,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
   String _activePresetId = Tsuma2dCamera.presets.first.id;
   bool _showDistrictLabels = true;
   bool _showHatchShadows = true;
+  bool _showInteriors = false;
   final bool _useWindShader = true;
 
   bool _showInspector = false;
@@ -220,7 +222,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
             headingDeg: 32,
           ),
           (
-            file: '07_rotated_harbor.png',
+            file: '07_tsuma_poster.png',
             presetId: 'rotated_harbor',
             labels: false,
             inspector: false,
@@ -246,6 +248,24 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
             spread: 3.2,
             headingDeg: 28,
           ),
+          (
+            file: '10_northern_crane.png',
+            presetId: 'kakita_region',
+            labels: true,
+            inspector: false,
+            tab: InspectorTab.sliceStack,
+            spread: 2.8,
+            headingDeg: 32,
+          ),
+          (
+            file: '11_courts_of_stone_full.png',
+            presetId: 'courts_of_stone',
+            labels: true,
+            inspector: false,
+            tab: InspectorTab.sliceStack,
+            spread: 2.8,
+            headingDeg: 32,
+          ),
         ];
 
     for (final s in shots) {
@@ -270,11 +290,40 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
         final path = '$kTsuma2dCaptureDir/${s.file}';
         await captureWriteFileBytes(path, bytes);
         captured.add(s.file);
+        captureWriteStdout('TSUMA_2D_SHOT ${s.file}');
+        await captureFlushStdout();
+      }
+    }
+
+    if (mounted) {
+      setState(() {
+        _camera
+          ..targetX = CourtsOfStoneData.fxToWorldX(0.558)
+          ..targetZ = CourtsOfStoneData.fyToWorldZ(0.188)
+          ..zoom = 0.40
+          ..yaw = 0.0;
+        _activePresetId = 'kakita_region';
+        _showDistrictLabels = true;
+        _showInspector = false;
+        _hoveredLabel = null;
+        _hoveredWorldPos = null;
+        _selectedTitle = null;
+        _selectedMeta = null;
+        _selectedWorldPos = null;
+      });
+      await _waitFrames(3);
+      final dojiBytes = await _grabPngBytes();
+      if (dojiBytes != null) {
+        await captureWriteFileBytes(
+          '$kTsuma2dCaptureDir/12_kyuden_doji_coast.png',
+          dojiBytes,
+        );
+        captured.add('12_kyuden_doji_coast.png');
       }
     }
 
     final summary = <String, Object?>{
-      'allPassed': captured.length == shots.length,
+      'allPassed': captured.length == shots.length + 1,
       'capturedCount': captured.length,
       'capturedFiles': captured,
       'baseBakeMillis': _cartographicAssets?.bakeMillis,
@@ -295,7 +344,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
       summaryBytes,
     );
     captureWriteStdout(
-      'TSUMA_2D_CAPTURE_DONE ${captured.length}/${shots.length}',
+      'TSUMA_2D_CAPTURE_DONE ${captured.length}/${shots.length + 1}',
     );
     await captureFlushStdout();
 
@@ -387,6 +436,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
   })?
   _pickEntityAt(Offset localPos, Size viewport) {
     final w = _camera.screenToWorldXZ(localPos, viewport);
+    final t = CourtsOfStoneData.worldToTsumaLocal(w.x, w.z);
     ({
       String label,
       String title,
@@ -395,12 +445,12 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
       String? conceptAsset,
     })?
     best;
-    var bestDist = 18.0;
+    var bestDist = (18.0 / math.max(0.25, _camera.zoom)).clamp(14.0, 90.0);
 
     for (final boat in TsumaMapData.boats) {
       final bx = TsumaMapData.mapUToX(boat.u);
       final bz = TsumaMapData.mapVToZ(boat.v);
-      final d = math.sqrt((w.x - bx) * (w.x - bx) + (w.z - bz) * (w.z - bz));
+      final d = math.sqrt((t.x - bx) * (t.x - bx) + (t.z - bz) * (t.z - bz));
       if (d < bestDist) {
         bestDist = d;
         final arch = BoatArchetype.forBoat(boat);
@@ -410,7 +460,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
           meta:
               'Harbor Vessel · ${boat.id} · '
               '(${boat.u.toStringAsFixed(2)}, ${boat.v.toStringAsFixed(2)})',
-          pos: (x: bx, z: bz),
+          pos: CourtsOfStoneData.tsumaLocalToWorld(bx, bz),
           conceptAsset: null,
         );
       }
@@ -420,7 +470,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
       for (final b in TsumaMapData.buildings) {
         final bx = TsumaMapData.mapUToX(b.u);
         final bz = TsumaMapData.mapVToZ(b.v);
-        final d = math.sqrt((w.x - bx) * (w.x - bx) + (w.z - bz) * (w.z - bz));
+        final d = math.sqrt((t.x - bx) * (t.x - bx) + (t.z - bz) * (t.z - bz));
         if (d < bestDist) {
           bestDist = d;
           final deg = (b.yawRadians * 180 / math.pi).round();
@@ -432,7 +482,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
                 '${b.widthMeters.toStringAsFixed(1)}×'
                 '${b.depthMeters.toStringAsFixed(1)}m · yaw $deg° · '
                 'uv(${b.u.toStringAsFixed(3)}, ${b.v.toStringAsFixed(3)})',
-            pos: (x: bx, z: bz),
+            pos: CourtsOfStoneData.tsumaLocalToWorld(bx, bz),
             conceptAsset: _conceptAssetForId(b.id, b.district),
           );
         }
@@ -443,7 +493,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
       for (final g in TsumaMapData.gates) {
         final gx = TsumaMapData.mapUToX(g.u);
         final gz = TsumaMapData.mapVToZ(g.v);
-        final d = math.sqrt((w.x - gx) * (w.x - gx) + (w.z - gz) * (w.z - gz));
+        final d = math.sqrt((t.x - gx) * (t.x - gx) + (t.z - gz) * (t.z - gz));
         if (d < bestDist) {
           bestDist = d;
           final deg = (g.yawRadians * 180 / math.pi).round();
@@ -455,7 +505,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
                 '${g.widthMeters.toStringAsFixed(1)}×'
                 '${g.depthMeters.toStringAsFixed(1)}m · yaw $deg° · '
                 'uv(${g.u.toStringAsFixed(3)}, ${g.v.toStringAsFixed(3)})',
-            pos: (x: gx, z: gz),
+            pos: CourtsOfStoneData.tsumaLocalToWorld(gx, gz),
             conceptAsset: _conceptAssetForId(g.id, 'Gate'),
           );
         }
@@ -466,7 +516,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
       for (final sp in TsumaMapData.spans) {
         final sx = TsumaMapData.mapUToX((sp.u0 + sp.u1) * 0.5);
         final sz = TsumaMapData.mapVToZ((sp.v0 + sp.v1) * 0.5);
-        final d = math.sqrt((w.x - sx) * (w.x - sx) + (w.z - sz) * (w.z - sz));
+        final d = math.sqrt((t.x - sx) * (t.x - sx) + (t.z - sz) * (t.z - sz));
         if (d < bestDist) {
           bestDist = d;
           best = (
@@ -478,8 +528,46 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
                 'w ${sp.widthMeters.toStringAsFixed(1)}m · '
                 'uv(${((sp.u0 + sp.u1) * 0.5).toStringAsFixed(3)}, '
                 '${((sp.v0 + sp.v1) * 0.5).toStringAsFixed(3)})',
-            pos: (x: sx, z: sz),
+            pos: CourtsOfStoneData.tsumaLocalToWorld(sx, sz),
             conceptAsset: _conceptAssetForId(sp.id, 'Bridge'),
+          );
+        }
+      }
+    }
+
+    if (best == null) {
+      var cosBestDist = (35.0 / _camera.zoom).clamp(24.0, 950.0);
+      for (final b in CourtsOfStoneData.placeholderBuildings) {
+        final bx = CourtsOfStoneData.fxToWorldX(b.u);
+        final bz = CourtsOfStoneData.fyToWorldZ(b.v);
+        final d = math.sqrt((w.x - bx) * (w.x - bx) + (w.z - bz) * (w.z - bz));
+        if (d < cosBestDist) {
+          cosBestDist = d;
+          best = (
+            label: '${b.district} · ${b.id}',
+            title: b.district,
+            meta:
+                'Courts of Stone · ${b.kind.name} · '
+                'fx(${b.u.toStringAsFixed(3)}, ${b.v.toStringAsFixed(3)})',
+            pos: (x: bx, z: bz),
+            conceptAsset: null,
+          );
+        }
+      }
+      for (final s in CourtsOfStoneData.cosSettlements) {
+        final sx = CourtsOfStoneData.fxToWorldX(s.fx);
+        final sz = CourtsOfStoneData.fyToWorldZ(s.fy);
+        final d = math.sqrt((w.x - sx) * (w.x - sx) + (w.z - sz) * (w.z - sz));
+        if (d < cosBestDist) {
+          cosBestDist = d;
+          best = (
+            label: '${s.name} · ${s.kind}',
+            title: s.name,
+            meta:
+                'Courts of Stone · ${s.kind} · '
+                'fx(${s.fx.toStringAsFixed(3)}, ${s.fy.toStringAsFixed(3)})',
+            pos: (x: sx, z: sz),
+            conceptAsset: null,
           );
         }
       }
@@ -558,6 +646,10 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
     }
     if (key == LogicalKeyboardKey.keyH) {
       setState(() => _showHatchShadows = !_showHatchShadows);
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.keyX) {
+      setState(() => _showInteriors = !_showInteriors);
       return KeyEventResult.handled;
     }
     final digitKeys = [
@@ -651,6 +743,7 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
                           waterProgram: _waterProgram,
                           showDistrictLabels: _showDistrictLabels,
                           showHatchShadows: _showHatchShadows,
+                          showInteriors: _showInteriors,
                           useWindShader: _useWindShader,
                           hoveredLabel: _hoveredLabel,
                           hoveredWorldPos: _hoveredWorldPos,
@@ -789,6 +882,12 @@ class _Tsuma2dPageState extends State<Tsuma2dPage>
           label: 'Shadows (H)',
           selected: _showHatchShadows,
           onTap: () => setState(() => _showHatchShadows = !_showHatchShadows),
+        ),
+        _HudButton(
+          key: const Key('toggle_interiors_btn'),
+          label: 'Interiors (X)',
+          selected: _showInteriors,
+          onTap: () => setState(() => _showInteriors = !_showInteriors),
         ),
         _HudButton(
           label: '3D Mode',

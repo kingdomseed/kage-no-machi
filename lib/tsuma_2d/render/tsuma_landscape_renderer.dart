@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:kage_no_machi/tsuma_2d/data/courts_of_stone_data.dart';
 import 'package:kage_no_machi/tsuma_2d/data/tsuma_map_data.dart';
 import 'package:kage_no_machi/tsuma_2d/render/cartographic_base_baker.dart';
 import 'package:kage_no_machi/tsuma_2d/render/tsuma_2d_camera.dart';
@@ -103,7 +104,7 @@ class TsumaLandscapeRenderer {
       final sp = TsumaMapData.worldMountainSpires[i];
       final rawUV = TsumaMapData.mountainSpiresUV[i];
       final snowy = rawUV.$1 < 0.30 && rawUV.$2 > 0.16;
-      final isBackdrop = i >= 14;
+      final isBackdrop = i >= 17;
       final seed = 1009 + i * 97;
       out.add(
         _buildKarstMesh(
@@ -134,6 +135,105 @@ class TsumaLandscapeRenderer {
     }
     return out;
   }();
+
+  static List<_KarstMesh>? _cosMountainMeshes;
+  static List<Tsuma2dFlora>? _cosFlora;
+
+  static void _ensureRegionalLoaded() {
+    final sdf =
+        CourtsOfStoneSdf.maybeInstance ??
+        CourtsOfStoneSdf.ensureSyncLoadedForTest();
+    if (_cosMountainMeshes == null && sdf != null) {
+      final out = <_KarstMesh>[];
+      for (var i = 0; i < CourtsOfStoneData.cosMountains.length; i++) {
+        final r = CourtsOfStoneData.cosMountains[i];
+        final cx = CourtsOfStoneData.fxToWorldX(r.fx);
+        final cz = CourtsOfStoneData.fyToWorldZ(r.fy);
+        final seed = 5003 + i * 113;
+        final isBackdrop = r.heightM < 300;
+        final hScale = r.heightM * 1.65;
+        final rxScale = r.radXM * 1.45;
+        final rzScale = r.radZM * 1.45;
+        out.add(
+          _buildKarstMesh(
+            cx: cx,
+            cz: cz,
+            heightM: hScale,
+            radX: rxScale,
+            radZ: rzScale,
+            snowyNW: r.snowy,
+            seed: seed,
+            isBackdrop: isBackdrop,
+            regionalSdf: sdf,
+          ),
+        );
+        if (!isBackdrop && r.heightM >= 360) {
+          final sign = _signedNoise(seed, 5) >= 0 ? 1.0 : -1.0;
+          out.add(
+            _buildKarstMesh(
+              cx: cx + sign * 0.42 * rxScale,
+              cz: cz + _signedNoise(seed, 6) * 0.18 * rzScale,
+              heightM: hScale * 0.54,
+              radX: rxScale * 0.56,
+              radZ: rzScale * 0.52,
+              snowyNW: r.snowy,
+              seed: seed + 509,
+              regionalSdf: sdf,
+            ),
+          );
+        }
+      }
+      _cosMountainMeshes = out;
+    }
+
+    if (_cosFlora == null && sdf != null) {
+      final flora = <Tsuma2dFlora>[];
+      final rng = math.Random(16030999);
+      for (final g in CourtsOfStoneData.cosPineGroves) {
+        final gx = CourtsOfStoneData.fxToWorldX(g.$1);
+        final gz = CourtsOfStoneData.fyToWorldZ(g.$2);
+        for (var i = 0; i < g.$3; i++) {
+          final ang = rng.nextDouble() * math.pi * 2;
+          final rad = math.sqrt(rng.nextDouble()) * g.$4;
+          final x = gx + math.cos(ang) * rad;
+          final z = gz + math.sin(ang) * rad;
+          if (x * x + z * z <= 680.0 * 680.0) continue;
+          if (sdf.sampleWaterDist(x, z) < 35.0) continue;
+          flora.add((
+            id: 'cos_pine_${flora.length}',
+            kind: Tsuma2dFloraKind.pine,
+            x: x,
+            y: 0,
+            z: z,
+            yaw: rng.nextDouble() * math.pi * 2,
+            scale: 78.0 + rng.nextDouble() * 44.0,
+          ));
+        }
+      }
+      for (final b in CourtsOfStoneData.cosBlossomGroves) {
+        final bx = CourtsOfStoneData.fxToWorldX(b.$1);
+        final bz = CourtsOfStoneData.fyToWorldZ(b.$2);
+        for (var i = 0; i < b.$3; i++) {
+          final ang = rng.nextDouble() * math.pi * 2;
+          final rad = math.sqrt(rng.nextDouble()) * b.$4;
+          final x = bx + math.cos(ang) * rad;
+          final z = bz + math.sin(ang) * rad;
+          if (x * x + z * z <= 680.0 * 680.0) continue;
+          if (sdf.sampleWaterDist(x, z) < 35.0) continue;
+          flora.add((
+            id: 'cos_blossom_${flora.length}',
+            kind: Tsuma2dFloraKind.blossom,
+            x: x,
+            y: 0,
+            z: z,
+            yaw: rng.nextDouble() * math.pi * 2,
+            scale: 68.0 + rng.nextDouble() * 34.0,
+          ));
+        }
+      }
+      _cosFlora = flora;
+    }
+  }
 
   static final Map<String, _KarstMesh> _cragMeshes = {
     for (final f in _cachedFlora)
@@ -174,9 +274,14 @@ class TsumaLandscapeRenderer {
     double cz,
     double bx,
     double bz,
-    double minSafeWater,
-  ) {
-    if (TsumaMapData.sampleWaterField(bx, bz).signedDist >= minSafeWater) {
+    double minSafeWater, {
+    CourtsOfStoneSdf? regionalSdf,
+  }) {
+    double waterDist(double x, double z) => regionalSdf != null
+        ? regionalSdf.sampleWaterDist(x, z)
+        : TsumaMapData.sampleWaterField(x, z).signedDist;
+
+    if (waterDist(bx, bz) >= minSafeWater) {
       return (x: bx, z: bz);
     }
     var lo = 0.15;
@@ -187,7 +292,7 @@ class TsumaLandscapeRenderer {
       final mid = (lo + hi) * 0.5;
       final mx = cx + (bx - cx) * mid;
       final mz = cz + (bz - cz) * mid;
-      if (TsumaMapData.sampleWaterField(mx, mz).signedDist >= minSafeWater) {
+      if (waterDist(mx, mz) >= minSafeWater) {
         bestX = mx;
         bestZ = mz;
         lo = mid;
@@ -195,8 +300,8 @@ class TsumaLandscapeRenderer {
         hi = mid;
       }
     }
-    if (TsumaMapData.sampleWaterField(bestX, bestZ).signedDist < minSafeWater) {
-      if (TsumaMapData.sampleWaterField(cx, cz).signedDist >= minSafeWater) {
+    if (waterDist(bestX, bestZ) < minSafeWater) {
+      if (waterDist(cx, cz) >= minSafeWater) {
         return (x: cx, z: cz);
       }
     }
@@ -213,6 +318,7 @@ class TsumaLandscapeRenderer {
     required int seed,
     bool isCrag = false,
     bool isBackdrop = false,
+    CourtsOfStoneSdf? regionalSdf,
   }) {
     final verts = <_Vec3>[];
     final tris = <_KarstTri>[];
@@ -224,7 +330,7 @@ class TsumaLandscapeRenderer {
     final peakH = isCrag
         ? heightM * 0.72
         : heightM * (isBackdrop ? 0.44 : 0.68);
-    final minSafeWater = isCrag ? 1.2 : 4.5;
+    final minSafeWater = isCrag ? 1.2 : (regionalSdf != null ? 40.0 : 4.5);
 
     final ridgeYaw = _signedNoise(seed, 3) * 0.35;
     final ux = math.cos(ridgeYaw);
@@ -267,7 +373,14 @@ class TsumaLandscapeRenderer {
       ribAngles.add(ang);
       final rawX = cx + math.cos(ang) * radX * rScale;
       final rawZ = cz + math.sin(ang) * radZ * rScale;
-      final safe = _clampBaseAwayFromWater(cx, cz, rawX, rawZ, minSafeWater);
+      final safe = _clampBaseAwayFromWater(
+        cx,
+        cz,
+        rawX,
+        rawZ,
+        minSafeWater,
+        regionalSdf: regionalSdf,
+      );
       final idx = verts.length;
       verts.add(_Vec3(safe.x, 0, safe.z));
       r0.add(idx);
@@ -490,8 +603,31 @@ class TsumaLandscapeRenderer {
     Tsuma2dCamera camera,
     Paint hatchPaint,
   ) {
+    _drawFloraShadowsFor(canvas, viewport, camera, hatchPaint, _cachedFlora);
+  }
+
+  static void drawRegionalHatchedShadows(
+    Canvas canvas,
+    Size viewport,
+    Tsuma2dCamera camera,
+    Paint hatchPaint,
+  ) {
+    if (camera.zoom < 0.08) return;
+    _ensureRegionalLoaded();
+    final cosFlora = _cosFlora;
+    if (cosFlora == null || cosFlora.isEmpty) return;
+    _drawFloraShadowsFor(canvas, viewport, camera, hatchPaint, cosFlora);
+  }
+
+  static void _drawFloraShadowsFor(
+    Canvas canvas,
+    Size viewport,
+    Tsuma2dCamera camera,
+    Paint hatchPaint,
+    List<Tsuma2dFlora> items,
+  ) {
     final shadowPath = Path();
-    for (final f in _cachedFlora) {
+    for (final f in items) {
       if (f.kind == Tsuma2dFloraKind.crag || f.kind == Tsuma2dFloraKind.reeds) {
         continue;
       }
@@ -503,8 +639,8 @@ class TsumaLandscapeRenderer {
         continue;
       }
 
-      final sx = -0.45 * f.scale * 0.64;
-      final sz = -0.68 * f.scale * 0.64;
+      final sx = camera.shadowDirX * f.scale * 0.86;
+      final sz = camera.shadowDirZ * f.scale * 0.86;
       final pTip = camera.project(f.x + sx, 0, f.z + sz, viewport);
       final pMid = Offset.lerp(pBase, pTip, 0.58)!;
 
@@ -545,7 +681,7 @@ class TsumaLandscapeRenderer {
   ) {
     final strokeW = (0.28 * camera.zoom).clamp(0.85, 1.5);
     final s0 = camera.project(0, 0, 0, viewport);
-    final s1 = camera.project(10, 0, 10, viewport);
+    final s1 = camera.project(camera.sunX * 15, 0, camera.sunZ * 15, viewport);
     final sdx = s1.dx - s0.dx;
     final sdy = s1.dy - s0.dy;
     final slen = math.max(1e-4, math.sqrt(sdx * sdx + sdy * sdy));
@@ -599,6 +735,66 @@ class TsumaLandscapeRenderer {
     }
   }
 
+  static void collectRegionalDrawItems(
+    List<Tsuma2dDrawItem> out,
+    Size viewport,
+    Tsuma2dCamera camera,
+    CartographicAssets assets,
+  ) {
+    _ensureRegionalLoaded();
+    final strokeW = (0.28 * camera.zoom).clamp(0.65, 1.35);
+    final s0 = camera.project(0, 0, 0, viewport);
+    final s1 = camera.project(camera.sunX * 15, 0, camera.sunZ * 15, viewport);
+    final sdx = s1.dx - s0.dx;
+    final sdy = s1.dy - s0.dy;
+    final slen = math.max(1e-4, math.sqrt(sdx * sdx + sdy * sdy));
+    final sunScreen = Offset(sdx / slen, sdy / slen);
+
+    final meshes = _cosMountainMeshes;
+    if (meshes != null) {
+      for (final mesh in meshes) {
+        final p = camera.project(mesh.cx, 0, mesh.cz, viewport);
+        if (p.dx < -460 ||
+            p.dx > viewport.width + 460 ||
+            p.dy < -480 ||
+            p.dy > viewport.height + 400) {
+          continue;
+        }
+        out.add((
+          depth: camera.depthKey(mesh.cx, mesh.cz),
+          draw: (canvas) =>
+              _drawKarstMesh(canvas, viewport, camera, mesh, strokeW),
+        ));
+      }
+    }
+
+    final flora = _cosFlora;
+    if (flora != null) {
+      final decimate = camera.zoom < 0.06;
+      for (var i = 0; i < flora.length; i++) {
+        if (decimate && i.isOdd) continue;
+        final f = flora[i];
+        final p = camera.project(f.x, f.y, f.z, viewport);
+        if (p.dx < -140 ||
+            p.dx > viewport.width + 140 ||
+            p.dy < -140 ||
+            p.dy > viewport.height + 140) {
+          continue;
+        }
+        out.add((
+          depth: camera.depthKey(f.x, f.z),
+          draw: (canvas) {
+            if (f.kind == Tsuma2dFloraKind.blossom) {
+              _drawBlossom(canvas, viewport, camera, f, strokeW, sunScreen);
+            } else {
+              _drawPine(canvas, viewport, camera, f, strokeW, sunScreen);
+            }
+          },
+        ));
+      }
+    }
+  }
+
   static void _drawKarstMesh(
     Canvas canvas,
     Size viewport,
@@ -606,9 +802,9 @@ class TsumaLandscapeRenderer {
     _KarstMesh mesh,
     double strokeW,
   ) {
-    const sunX = 0.5396;
+    final sunX = camera.sunX;
     const sunY = 0.5796;
-    const sunZ = 0.6096;
+    final sunZ = camera.sunZ;
 
     final projected = [
       for (final v in mesh.verts) camera.project(v.x, v.y, v.z, viewport),
@@ -841,8 +1037,43 @@ class TsumaLandscapeRenderer {
     final hash = f.id.hashCode.abs();
     final variant = hash % 3;
     final flip = (hash >> 2).isOdd ? -1.0 : 1.0;
-    final hPx = (base.dy - top.dy).abs().clamp(12.0, 280.0);
+    final hPx = (base.dy - top.dy).abs().clamp(4.0, 280.0);
     final wScale = f.scale * camera.zoom;
+    if (wScale < 6.0) {
+      final r = wScale.clamp(2.2, 6.0);
+      final inkSmall = Paint()
+        ..color = CartographicPalette.inkDark
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.7;
+      canvas.drawLine(
+        base,
+        Offset(base.dx, base.dy - r * 0.9),
+        Paint()
+          ..color = const Color(0xFF564233)
+          ..strokeWidth = math.max(1.2, r * 0.25)
+          ..strokeCap = StrokeCap.round,
+      );
+      final crownRect = Rect.fromCenter(
+        center: Offset(base.dx, base.dy - r * 1.15),
+        width: r * 1.45,
+        height: r * 1.15,
+      );
+      canvas
+        ..drawOval(crownRect, Paint()..color = const Color(0xFF3E593E))
+        ..drawOval(
+          Rect.fromCenter(
+            center: Offset(
+              base.dx + sunScreen.dx * r * 0.2,
+              base.dy - r * 1.32,
+            ),
+            width: r * 0.9,
+            height: r * 0.65,
+          ),
+          Paint()..color = const Color(0xFF5D7E57),
+        )
+        ..drawOval(crownRect, inkSmall);
+      return;
+    }
 
     // Compact curved tapered trunk mostly nestled beneath lush bough tiers
     final midTrunk = Offset(
@@ -964,8 +1195,43 @@ class TsumaLandscapeRenderer {
   ) {
     final base = camera.project(f.x, 0, f.z, viewport);
     final top = camera.project(f.x, f.scale, f.z, viewport);
-    final hPx = (base.dy - top.dy).abs().clamp(12.0, 260.0);
+    final hPx = (base.dy - top.dy).abs().clamp(4.0, 260.0);
     final wScale = f.scale * camera.zoom;
+    if (wScale < 6.0) {
+      final r = wScale.clamp(2.2, 6.0);
+      final inkSmall = Paint()
+        ..color = CartographicPalette.inkDark
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.7;
+      canvas.drawLine(
+        base,
+        Offset(base.dx, base.dy - r * 0.85),
+        Paint()
+          ..color = const Color(0xFF574236)
+          ..strokeWidth = math.max(1.1, r * 0.22)
+          ..strokeCap = StrokeCap.round,
+      );
+      final crown = Rect.fromCenter(
+        center: Offset(base.dx, base.dy - r * 1.1),
+        width: r * 1.5,
+        height: r * 1.05,
+      );
+      canvas
+        ..drawOval(crown, Paint()..color = const Color(0xFFDF8E99))
+        ..drawOval(
+          Rect.fromCenter(
+            center: Offset(
+              base.dx + sunScreen.dx * r * 0.2,
+              base.dy - r * 1.24,
+            ),
+            width: r * 0.8,
+            height: r * 0.55,
+          ),
+          Paint()..color = const Color(0xFFF3C9D0),
+        )
+        ..drawOval(crown, inkSmall);
+      return;
+    }
     final hash = f.id.hashCode.abs();
     final flip = hash.isOdd ? -1.0 : 1.0;
     final warmCoral = (hash % 3) == 0;
@@ -1133,8 +1399,43 @@ class TsumaLandscapeRenderer {
   ) {
     final base = camera.project(f.x, 0, f.z, viewport);
     final top = camera.project(f.x, f.scale, f.z, viewport);
-    final hPx = (base.dy - top.dy).abs().clamp(12.0, 260.0);
+    final hPx = (base.dy - top.dy).abs().clamp(4.0, 260.0);
     final wScale = f.scale * camera.zoom;
+    if (wScale < 6.0) {
+      final r = wScale.clamp(2.2, 6.0);
+      final inkSmall = Paint()
+        ..color = CartographicPalette.inkDark
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.7;
+      canvas.drawLine(
+        base,
+        Offset(base.dx, base.dy - r * 0.85),
+        Paint()
+          ..color = const Color(0xFF574236)
+          ..strokeWidth = math.max(1.1, r * 0.22)
+          ..strokeCap = StrokeCap.round,
+      );
+      final crown = Rect.fromCenter(
+        center: Offset(base.dx, base.dy - r * 1.1),
+        width: r * 1.5,
+        height: r * 1.05,
+      );
+      canvas
+        ..drawOval(crown, Paint()..color = const Color(0xFFDF8E99))
+        ..drawOval(
+          Rect.fromCenter(
+            center: Offset(
+              base.dx + sunScreen.dx * r * 0.2,
+              base.dy - r * 1.24,
+            ),
+            width: r * 0.8,
+            height: r * 0.55,
+          ),
+          Paint()..color = const Color(0xFFF3C9D0),
+        )
+        ..drawOval(crown, inkSmall);
+      return;
+    }
     final flip = f.id.hashCode.isOdd ? -1.0 : 1.0;
 
     final trunkTop = Offset(

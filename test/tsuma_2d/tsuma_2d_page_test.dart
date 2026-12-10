@@ -21,11 +21,16 @@ void main() {
       expect(find.text('TSUMA · 2D Sea Chart'), findsOneWidget);
       expect(find.byKey(const Key('toggle_labels_btn')), findsOneWidget);
       expect(find.byKey(const Key('toggle_shadows_btn')), findsOneWidget);
+      expect(find.byKey(const Key('toggle_interiors_btn')), findsOneWidget);
       expect(find.byKey(const Key('toggle_inspector_btn')), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('toggle_labels_btn')));
       await tester.pump();
       await tester.tap(find.byKey(const Key('toggle_shadows_btn')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('toggle_interiors_btn')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('toggle_interiors_btn')));
       await tester.pump();
 
       // Switch camera presets and tap canvas cleanly
