@@ -44,6 +44,7 @@ class TsumaWallRunSpec {
     this.cornerFilletRadiusMeters = 8.0,
     this.stairFractions = const [],
     this.minTerraceHeightMeters = 4.8,
+    this.raisedTerraceBoardwalk = false,
   });
 
   final String id;
@@ -72,6 +73,10 @@ class TsumaWallRunSpec {
   /// Minimum exposed outer escarpment drop on
   /// [TsumaWallStyle.sanctuaryTerraceAshlar].
   final double minTerraceHeightMeters;
+
+  /// Uses extra uphill deck clearance on steep terrace flanks such as
+  /// `wall_academy_west_south`.
+  final bool raisedTerraceBoardwalk;
 }
 
 /// One continuous or stepped structural flight derived from a
@@ -117,6 +122,7 @@ class TsumaWallMeshBuffers {
       dressedGranite = GeometryBuilder(deduplicate: false),
       charredCedar = GeometryBuilder(deduplicate: false),
       warmTimber = GeometryBuilder(deduplicate: false),
+      boardwalkSubstructure = GeometryBuilder(deduplicate: false),
       boardwalkPlanks = GeometryBuilder(deduplicate: false),
       shikkuiPlaster = GeometryBuilder(deduplicate: false),
       kawaraTile = GeometryBuilder(deduplicate: false),
@@ -127,6 +133,7 @@ class TsumaWallMeshBuffers {
   final GeometryBuilder dressedGranite;
   final GeometryBuilder charredCedar;
   final GeometryBuilder warmTimber;
+  final GeometryBuilder boardwalkSubstructure;
   final GeometryBuilder boardwalkPlanks;
   final GeometryBuilder shikkuiPlaster;
   final GeometryBuilder kawaraTile;
@@ -138,6 +145,7 @@ class TsumaWallMeshBuffers {
       dressedGranite.vertexCount +
       charredCedar.vertexCount +
       warmTimber.vertexCount +
+      boardwalkSubstructure.vertexCount +
       boardwalkPlanks.vertexCount +
       shikkuiPlaster.vertexCount +
       kawaraTile.vertexCount +
@@ -149,6 +157,7 @@ class TsumaWallMeshBuffers {
       dressedGranite.triangleCount +
       charredCedar.triangleCount +
       warmTimber.triangleCount +
+      boardwalkSubstructure.triangleCount +
       boardwalkPlanks.triangleCount +
       shikkuiPlaster.triangleCount +
       kawaraTile.triangleCount +
@@ -164,6 +173,7 @@ class TsumaWallMaterialPalette {
     required this.dressedGranite,
     required this.charredCedar,
     required this.warmTimber,
+    required this.boardwalkSubstructure,
     required this.boardwalkPlanks,
     required this.shikkuiPlaster,
     required this.kawaraTile,
@@ -175,6 +185,7 @@ class TsumaWallMaterialPalette {
   final PhysicallyBasedMaterial dressedGranite;
   final PhysicallyBasedMaterial charredCedar;
   final PhysicallyBasedMaterial warmTimber;
+  final PhysicallyBasedMaterial boardwalkSubstructure;
   final PhysicallyBasedMaterial boardwalkPlanks;
   final PhysicallyBasedMaterial shikkuiPlaster;
   final PhysicallyBasedMaterial kawaraTile;
@@ -200,12 +211,14 @@ class TsumaWallMaterialPalette {
     required double roughness,
     TextureSource? normal,
     double normalScale = 1,
+    int depthLayer = 0,
   }) {
     final mat =
         PhysicallyBasedMaterial(baseColorTexture: albedo, normalTexture: normal)
           ..baseColorFactor = baseColorFactor
           ..metallicFactor = 0
-          ..roughnessFactor = roughness;
+          ..roughnessFactor = roughness
+          ..depthLayer = depthLayer;
     if (normal != null) {
       mat.normalScale = normalScale;
     }
@@ -265,6 +278,15 @@ class TsumaWallMaterialPalette {
         baseColorFactor: Vector4(0.62, 0.45, 0.31, 1),
         roughness: 0.80,
         normalScale: 0.92,
+        depthLayer: 3,
+      ),
+      boardwalkSubstructure: _makePbr(
+        albedo: cedarAlb,
+        normal: cedarNrm,
+        baseColorFactor: Vector4(0.62, 0.45, 0.31, 1),
+        roughness: 0.80,
+        normalScale: 0.92,
+        depthLayer: 1,
       ),
       boardwalkPlanks: _makePbr(
         albedo: planksAlb,
@@ -272,6 +294,7 @@ class TsumaWallMaterialPalette {
         baseColorFactor: Vector4(0.84, 0.70, 0.52, 1),
         roughness: 0.82,
         normalScale: 0.95,
+        depthLayer: 2,
       ),
       shikkuiPlaster: _makePbr(
         albedo: shikkuiAlb,
@@ -377,10 +400,15 @@ List<TsumaWallFlight> planMiteredWallFlights({
       final yIn1 = sampleGroundY(p.x + inN.x * 1.5, p.y + inN.y * 1.5);
       final yIn2 = sampleGroundY(p.x + inN.x * 2.4, p.y + inN.y * 2.4);
       final yOut = sampleGroundY(p.x - inN.x * 2.6, p.y - inN.y * 2.6);
-      rawDeck[i] = math.max(
-        math.max(yCenter + 1.20, yIn1 + 0.62),
-        math.max(yIn2 + 0.35, yOut + 1.30),
-      );
+      rawDeck[i] = run.raisedTerraceBoardwalk
+          ? math.max(
+              math.max(yCenter + 1.45, yIn1 + 1.25),
+              math.max(yIn2 + 0.90, yOut + 1.55),
+            )
+          : math.max(
+              math.max(yCenter + 1.20, yIn1 + 0.62),
+              math.max(yIn2 + 0.35, yOut + 1.30),
+            );
     }
     baseYPerPoint = _laplacianSmoothY(
       rawDeck,
@@ -672,6 +700,11 @@ Future<Node> buildMiteredWallsNode({
   );
   addBucket('tsuma_g07_charred_cedar', buffers.charredCedar, mat.charredCedar);
   addBucket('tsuma_g07_warm_timber', buffers.warmTimber, mat.warmTimber);
+  addBucket(
+    'tsuma_g07_boardwalk_substructure',
+    buffers.boardwalkSubstructure,
+    mat.boardwalkSubstructure,
+  );
   addBucket(
     'tsuma_g07_boardwalk_planks',
     buffers.boardwalkPlanks,
@@ -1515,18 +1548,18 @@ void _appendAcademyBoardwalkFlight(
     vScale: 0.55,
   );
 
-  // 2. Longitudinal outer & inner ledger girders (2 mm below plank soffit)
+  // 2. Longitudinal outer & inner ledger girders (below plank soffit)
   for (final lat in [-(halfW - 0.14 * ws), (halfW - 0.14 * ws)]) {
     _addTerrainSweptStrip(
-      b.warmTimber,
+      b.boardwalkSubstructure,
       pts,
       geom,
       deckY,
       (i, p, dz) => [
-        (lat - 0.10 * ws, dz - 0.34),
-        (lat + 0.10 * ws, dz - 0.34),
-        (lat + 0.10 * ws, dz - 0.104),
-        (lat - 0.10 * ws, dz - 0.104),
+        (lat - 0.10 * ws, dz - 0.36),
+        (lat + 0.10 * ws, dz - 0.36),
+        (lat + 0.10 * ws, dz - 0.18),
+        (lat - 0.10 * ws, dz - 0.18),
       ],
       uScale: 0.55,
       vScale: 0.55,
@@ -1595,12 +1628,12 @@ void _appendAcademyBoardwalkFlight(
     final np = posXZ + n * outHalfW;
     _addOrientedBox(
       b.warmTimber,
-      center: Vector3(np.x, dy + 0.525, np.y),
+      center: Vector3(np.x, dy + 0.565, np.y),
       xAxis: t3,
       yAxis: up3,
       zAxis: n3,
       sx: 0.12,
-      sy: 1.11,
+      sy: 1.07,
       sz: 0.12,
       uvScale: 0.55,
       verticalGrain: true,
@@ -1641,27 +1674,33 @@ void _appendAcademyBoardwalkFlight(
     final pIn = smp.posXZ - smp.normal * (sOut * (halfW - 0.14 * ws));
 
     for (final px in [pIn, pOut]) {
+      final gPiling = sampleGroundY != null
+          ? sampleGroundY(px.x, px.y)
+          : smp.y - 1.5;
+      final pTop = smp.y - 0.18;
+      final pBot = math.min(pTop - 0.90, gPiling - 0.35);
+      final pH = math.max(0.90, pTop - pBot);
       _addOrientedBox(
-        b.warmTimber,
-        center: Vector3(px.x, smp.y - 1.38, px.y),
+        b.boardwalkSubstructure,
+        center: Vector3(px.x, pTop - pH * 0.5, px.y),
         xAxis: t3,
         yAxis: up3,
         zAxis: n3,
         sx: 0.21,
-        sy: 2.48,
+        sy: pH,
         sz: 0.21,
         uvScale: 0.55,
         verticalGrain: true,
       );
     }
     _addOrientedBox(
-      b.warmTimber,
-      center: Vector3(smp.posXZ.x, smp.y - 0.242, smp.posXZ.y),
+      b.boardwalkSubstructure,
+      center: Vector3(smp.posXZ.x, smp.y - 0.275, smp.posXZ.y),
       xAxis: t3,
       yAxis: up3,
       zAxis: n3,
       sx: 0.18,
-      sy: 0.194,
+      sy: 0.18,
       sz: halfW * 2.0 + 0.14 * ws,
       uvScale: 0.55,
     );
@@ -1680,12 +1719,12 @@ void _appendAcademyBoardwalkFlight(
         final bw = bs.posXZ + bs.normal * outHalfW;
         _addOrientedBox(
           b.warmTimber,
-          center: Vector3(bw.x, bs.y + 0.48, bw.y),
+          center: Vector3(bw.x, bs.y + 0.525, bw.y),
           xAxis: Vector3(bs.tangent.x, 0, bs.tangent.y),
           yAxis: up3,
           zAxis: Vector3(bs.normal.x, 0, bs.normal.y),
           sx: 0.055,
-          sy: 1,
+          sy: 0.95,
           sz: 0.055,
           uvScale: 0.6,
           verticalGrain: true,
@@ -1713,12 +1752,12 @@ void _appendAcademyBoardwalkFlight(
     final yHiA = bA.deckY - 0.28;
     final yHiB = bB.deckY - 0.28;
     final yLoA = math.min(
-      bA.deckY - 0.55,
-      math.max(gSpan + 0.28, bA.deckY - 1.65),
+      bA.deckY - 0.50,
+      math.max(gSpan + 0.55, bA.deckY - 1.45),
     );
     final yLoB = math.min(
-      bB.deckY - 0.55,
-      math.max(gSpan + 0.28, bB.deckY - 1.65),
+      bB.deckY - 0.50,
+      math.max(gSpan + 0.55, bB.deckY - 1.45),
     );
 
     final nAvg = (bA.n + bB.n).normalized();
@@ -1738,7 +1777,7 @@ void _appendAcademyBoardwalkFlight(
       if (yPerp.y < 0) yPerp = -yPerp;
       final nOrtho = yPerp.cross(dAx).normalized();
       _addOrientedBox(
-        b.warmTimber,
+        b.boardwalkSubstructure,
         center: (a3 + b3) * 0.5,
         xAxis: nOrtho,
         yAxis: yPerp,
@@ -1761,13 +1800,13 @@ void _appendAcademyBoardwalkFlight(
     final gBot = sampleGroundY != null
         ? sampleGroundY(stBotXZ.x, stBotXZ.y)
         : st.y - 1.5;
-    final yTop = st.y - 0.105;
-    final yBot = math.min(st.y - 1.15, gBot - 0.24);
+    final yTop = st.y - 0.18;
+    final yBot = math.min(st.y - 1.15, gBot + 0.04);
 
     final stairTop = Vector3(
-      st.posXZ.x + outN.x * (halfW + 0.04),
+      st.posXZ.x + outN.x * (halfW + 0.14),
       yTop,
-      st.posXZ.y + outN.y * (halfW + 0.04),
+      st.posXZ.y + outN.y * (halfW + 0.14),
     );
     final stairBot = Vector3(stBotXZ.x, yBot, stBotXZ.y);
     final stairVec = stairBot - stairTop;
@@ -1780,14 +1819,14 @@ void _appendAcademyBoardwalkFlight(
     for (final side in const [-1.12, 1.12]) {
       final sc = (stairTop + stairBot) * 0.5 + t3 * side;
       _addOrientedBox(
-        b.warmTimber,
+        b.boardwalkSubstructure,
         center: sc,
         xAxis: t3,
         yAxis: stairUp,
         zAxis: stairDir,
         sx: 0.12,
         sy: 0.24,
-        sz: stairLen + 0.14,
+        sz: stairLen,
         uvScale: 0.6,
       );
       _addOrientedBox(
@@ -1862,7 +1901,7 @@ void _appendAcademyBoardwalkFlight(
         xAxis: t3,
         yAxis: up3,
         zAxis: n3,
-        sx: 2.04,
+        sx: 1.98,
         sy: 0.08,
         sz: 0.36,
         uvScale: 0.6,
@@ -1924,13 +1963,13 @@ void _emitContinuousRoofAndDetails(
       (0.00, bz + zr - 0.10 * hs),
       (w2, bz + lerpSlopeZ(w2) - 0.13 * hs),
       (ew - 0.03 * ws, bz + zb - 0.03 * hs),
-      (ew - 0.02 * ws, bz + zb + 0.02 * hs),
-      (w1, bz + lerpSlopeZ(w1) - 0.04 * hs),
-      (w2, bz + lerpSlopeZ(w2) - 0.04 * hs),
-      (0.00, bz + zr - 0.04 * hs),
-      (-w2, bz + lerpSlopeZ(w2) - 0.04 * hs),
-      (-w1, bz + lerpSlopeZ(w1) - 0.04 * hs),
-      (-(ew - 0.02 * ws), bz + zb + 0.02 * hs),
+      (ew - 0.02 * ws, bz + zb - 0.005 * hs),
+      (w1, bz + lerpSlopeZ(w1) - 0.075 * hs),
+      (w2, bz + lerpSlopeZ(w2) - 0.075 * hs),
+      (0.00, bz + zr - 0.065 * hs),
+      (-w2, bz + lerpSlopeZ(w2) - 0.075 * hs),
+      (-w1, bz + lerpSlopeZ(w1) - 0.075 * hs),
+      (-(ew - 0.02 * ws), bz + zb - 0.005 * hs),
     ],
     uScale: 0.55,
     vScale: 0.55,
@@ -2289,7 +2328,7 @@ void _emitContinuousRoofAndDetails(
 
   // Open overhanging gables (hafu, tsuka king-post, munagi & onigawara)
   void emitGable(Vector2 pWall, double bz, Vector2 tOut, Vector2 nDir) {
-    final pGable = pWall + tOut * 0.22;
+    final pGable = pWall + tOut * 0.19;
     final t3 = Vector3(tOut.x, 0, tOut.y);
     final n3 = Vector3(nDir.x, 0, nDir.y);
     final up3 = Vector3(0, 1, 0);
@@ -2339,24 +2378,24 @@ void _emitContinuousRoofAndDetails(
       b.charredCedar,
       center: Vector3(
         pWall.x + tOut.x * 0.13,
-        bz + zr - 0.06 * hs,
+        bz + zr - 0.095 * hs,
         pWall.y + tOut.y * 0.13,
       ),
       xAxis: t3,
       yAxis: up3,
       zAxis: n3,
       sx: 0.15,
-      sy: 0.13 * hs,
+      sy: 0.11 * hs,
       sz: 0.13 * ws,
       uvScale: 0.65,
     );
 
     for (final side in const [-1.0, 1.0]) {
-      final top = Vector3(pGable.x, bz + zr - 0.01 * hs, pGable.y);
+      final top = Vector3(pGable.x, bz + zr - 0.085 * hs, pGable.y);
       final bot = Vector3(
-        pGable.x + nDir.x * side * ew,
-        bz + zb + 0.02 * hs,
-        pGable.y + nDir.y * side * ew,
+        pGable.x + nDir.x * side * (ew - 0.03 * ws),
+        bz + zb - 0.055 * hs,
+        pGable.y + nDir.y * side * (ew - 0.03 * ws),
       );
       final dSlope = (bot - top).normalized();
       var upB = t3.cross(dSlope).normalized();
@@ -2368,7 +2407,7 @@ void _emitContinuousRoofAndDetails(
         yAxis: upB,
         zAxis: dSlope,
         sx: 0.065,
-        sy: 0.115,
+        sy: 0.095,
         sz: (bot - top).length + 0.04,
         uvScale: 0.65,
       );

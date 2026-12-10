@@ -47,6 +47,10 @@ const bool kShukubaVerifyReentry = bool.fromEnvironment(
   'SHUKUBA_VERIFY_REENTRY',
 );
 
+const int kShukubaCaptureWidth = int.fromEnvironment('SHUKUBA_CAPTURE_WIDTH');
+
+const int kShukubaCaptureHeight = int.fromEnvironment('SHUKUBA_CAPTURE_HEIGHT');
+
 @immutable
 class FramePixelStats {
   const new({
@@ -399,12 +403,12 @@ class ShukubaFrameHarness {
     final isTsuma = realm == ShowcaseRealm.tsuma;
     final target = switch (realm) {
       ShowcaseRealm.minatoJo => const Vec3(6, 9.5, -13),
-      ShowcaseRealm.tsuma => const Vec3(0, 10, 28),
+      ShowcaseRealm.tsuma => const Vec3(0, 14, 38),
       ShowcaseRealm.shukubaValley => const Vec3(0, 3.5, 0),
     };
-    final radius = isTsuma ? 340.0 : 72.0;
-    final orbitY = isTsuma ? 145.0 : 32.0;
-    final farMeters = isTsuma ? 1200.0 : 580.0;
+    final radius = isTsuma ? 460.0 : 72.0;
+    final orbitY = isTsuma ? 195.0 : 32.0;
+    final farMeters = isTsuma ? 1700.0 : 580.0;
     const labels = <(String, String)>[
       ('n', 'North'),
       ('ne', 'Northeast'),
@@ -441,22 +445,22 @@ class ShukubaFrameHarness {
         id: 'audit_09_high_aerial',
         label: '360° Audit — High Aerial',
         eye: isTsuma
-            ? const Vec3(0, 290, -290)
+            ? const Vec3(0, 390, -390)
             : Vec3(target.x - 16, 92, target.z + 32),
         target: target,
         timeOfDay: const TimeOfDayRig(0.28),
         verticalFovDegrees: 38,
         nearMeters: isTsuma ? 8 : 4,
-        farMeters: isTsuma ? 1300 : 600,
+        farMeters: isTsuma ? 1850 : 600,
       ),
       CameraPreset(
         id: 'audit_10_low_west',
         label: '360° Audit — Low West',
         eye: isTsuma
-            ? const Vec3(-232, 32, -32)
+            ? const Vec3(-313, 43, -43)
             : (isMinato ? const Vec3(-52, 16.5, -8) : const Vec3(-52, 15, 6)),
         target: isTsuma
-            ? const Vec3(-165, 2, 30)
+            ? const Vec3(-223, 3, 40)
             : (isMinato ? const Vec3(8, 9.5, -18) : const Vec3(0, 3.5, 0)),
         timeOfDay: const TimeOfDayRig(0.28),
         verticalFovDegrees: 34,
@@ -892,17 +896,31 @@ class ShukubaFrameHarness {
       for (var i = 0; i < valleyPresets.length; i++) {
         final preset = valleyPresets[i];
         final frames = math.min(settleFrames, i == 0 ? 24 : 8);
-        final shot = await _capturePresetFrame(
-          preset: preset,
-          outputPath: '${directory.path}/${preset.id}.png',
-          framesToSettle: frames,
-          startElapsedSeconds: elapsedSeconds,
-          pumpCount: resolvePumpCount(preset),
-          cachedOverlaps: staticValleyOverlaps,
-        );
-        staticValleyOverlaps ??= shot.overlaps;
-        elapsedSeconds += frames / 60;
-        await recordShot(shot);
+        final isCutawayPreset =
+            preset.id == 'tsuma_tactical_amaterasu_rotunda_interior' &&
+            world is EdoWorldDriver;
+        if (isCutawayPreset) {
+          (world as EdoWorldDriver).setPeekAllHouses(true);
+        }
+        try {
+          final shot = await _capturePresetFrame(
+            preset: preset,
+            outputPath: '${directory.path}/${preset.id}.png',
+            framesToSettle: frames,
+            startElapsedSeconds: elapsedSeconds,
+            pumpCount: resolvePumpCount(preset),
+            cachedOverlaps: staticValleyOverlaps,
+          );
+          if (!isCutawayPreset) {
+            staticValleyOverlaps ??= shot.overlaps;
+          }
+          elapsedSeconds += frames / 60;
+          await recordShot(shot);
+        } finally {
+          if (isCutawayPreset) {
+            (world as EdoWorldDriver).setPeekAllHouses(false);
+          }
+        }
       }
 
       if (captureInteriorPeek && world is EdoWorldDriver) {

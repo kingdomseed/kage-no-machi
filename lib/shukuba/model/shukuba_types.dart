@@ -140,15 +140,15 @@ enum ShowcaseRealm {
 
   static ShowcaseRealm fromId(String raw) {
     final normalized = raw.trim().toLowerCase();
-    if (normalized == 'tsuma') {
-      return ShowcaseRealm.tsuma;
+    if (normalized == 'shukuba' || normalized == 'shukuba_valley') {
+      return ShowcaseRealm.shukubaValley;
     }
     if (normalized == 'minato' ||
         normalized == 'minato_jo' ||
         normalized == 'minato-jo') {
       return ShowcaseRealm.minatoJo;
     }
-    return ShowcaseRealm.shukubaValley;
+    return ShowcaseRealm.tsuma;
   }
 
   final String id;
@@ -2556,600 +2556,654 @@ class CameraPreset {
   static const CameraPreset tsumaMapOverview = CameraPreset(
     id: 'tsuma_map_overview',
     label: 'Tsuma Map Overview',
-    eye: Vec3(-8, 420, -575),
-    target: Vec3(-4, 8, -28),
+    eye: Vec3(-10.8, 567, -776.25),
+    target: Vec3(-5.4, 8, -37.8),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 33,
     nearMeters: 12,
-    farMeters: 2400,
+    farMeters: 3200,
   );
 
   static const CameraPreset tsumaWestApproach = CameraPreset(
     id: 'tsuma_west_approach',
     label: 'West Approach',
-    eye: Vec3(-285, 118, -125),
-    target: Vec3(-245, 3, 28),
+    eye: Vec3(-384.8, 159.3, -168.8),
+    target: Vec3(-330.8, 3, 37.8),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 34,
     nearMeters: 4,
-    farMeters: 1800,
+    farMeters: 2600,
   );
 
   static const CameraPreset tsumaCentralDelta = CameraPreset(
     id: 'tsuma_central_delta',
     label: 'Harbor & Pagoda Peninsula',
-    eye: Vec3(-102, 138, -352),
-    target: Vec3(-102, 2, -172),
+    eye: Vec3(-137.7, 186.3, -475.2),
+    target: Vec3(-137.7, 2, -232.2),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 34,
     nearMeters: 4,
-    farMeters: 1800,
+    farMeters: 2600,
   );
 
   static const CameraPreset tsumaNorthSpires = CameraPreset(
     id: 'tsuma_north_spires',
     label: 'Crane Spires',
-    eye: Vec3(-24, 96, -155),
-    target: Vec3(-16, 52, 235),
+    eye: Vec3(-32.4, 129.6, -209.3),
+    target: Vec3(-21.6, 70.2, 317.3),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 34,
     nearMeters: 5,
-    farMeters: 2000,
+    farMeters: 2800,
   );
 
   static const CameraPreset tsumaEastAcademyIsland = CameraPreset(
     id: 'tsuma_east_academy_island',
     label: 'East Harbor & Academy',
-    eye: Vec3(145, 195, -265),
-    target: Vec3(155, 4, -35),
+    eye: Vec3(195.8, 263.3, -357.8),
+    target: Vec3(209.3, 4, -47.3),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 34,
     nearMeters: 4,
-    farMeters: 1800,
+    farMeters: 2600,
   );
 
   static const CameraPreset tsumaPlanNorthwest = CameraPreset(
     id: 'tsuma_plan_northwest',
     label: 'City Plan — NW Estates, Temple & Gate of Tsuma',
-    eye: Vec3(-175, 175, -145),
-    target: Vec3(-172, 4, 48),
+    eye: Vec3(-236.3, 236.3, -195.8),
+    target: Vec3(-232.2, 4, 64.8),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 34,
     nearMeters: 4,
-    farMeters: 1800,
+    farMeters: 2600,
   );
 
   static const CameraPreset tsumaPlanCentralMarket = CameraPreset(
     id: 'tsuma_plan_central_market',
     label: 'City Plan — Central Canal, Shrine & Market',
-    eye: Vec3(-12, 178, -190),
-    target: Vec3(-12, 4, 10),
+    eye: Vec3(-16.2, 240.3, -256.5),
+    target: Vec3(-16.2, 4, 13.5),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 34,
     nearMeters: 4,
-    farMeters: 1800,
+    farMeters: 2600,
   );
 
   static const CameraPreset tsumaGateOfTsuma1to1 = CameraPreset(
     id: 'tsuma_gate_of_tsuma_1to1',
     label: '1:1 Plan — Gate of Tsuma & West Quarter',
-    eye: Vec3(-247, 132, -82),
-    target: Vec3(-247, 2, 33),
+    eye: Vec3(-333.5, 178.2, -110.7),
+    target: Vec3(-333.5, 2, 44.6),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 34,
     nearMeters: 3,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaMagistrateKakita1to1 = CameraPreset(
     id: 'tsuma_magistrate_kakita_1to1',
     label: '1:1 Plan — Magistrate & Kakita Estates',
-    eye: Vec3(-198, 175, -72),
-    target: Vec3(-198, 3, 78),
+    eye: Vec3(-267.3, 236.3, -97.2),
+    target: Vec3(-267.3, 3, 105.3),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 34,
     nearMeters: 4,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaWestSouth1to1 = CameraPreset(
     id: 'tsuma_west_south_1to1',
     label: '1:1 Plan — Red Lotus, Brewery & West South',
-    eye: Vec3(-220, 165, -158),
-    target: Vec3(-220, 2, -32),
+    eye: Vec3(-297, 222.8, -213.3),
+    target: Vec3(-297, 2, -43.2),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 34,
     nearMeters: 4,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaSwOuterAndKhanbulak1to1 = CameraPreset(
     id: 'tsuma_sw_outer_khanbulak_1to1',
     label: '1:1 Plan — SW Outer Bank, Twin Bridges & Little Khanbulak',
-    eye: Vec3(-218, 168, -298),
-    target: Vec3(-218, 2, -138),
+    eye: Vec3(-294.3, 226.8, -402.3),
+    target: Vec3(-294.3, 2, -186.3),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 34,
     nearMeters: 4,
-    farMeters: 1800,
+    farMeters: 2600,
   );
 
   static const CameraPreset tsumaBlueHourDelta = CameraPreset(
     id: 'tsuma_blue_hour_delta',
     label: 'Blue-Hour Delta',
-    eye: Vec3(-102, 138, -352),
-    target: Vec3(-102, 2, -172),
+    eye: Vec3(-137.7, 186.3, -475.2),
+    target: Vec3(-137.7, 2, -232.2),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 34,
     nearMeters: 4,
-    farMeters: 1800,
+    farMeters: 2600,
   );
 
   static const CameraPreset tsumaTacticalPeninsula = CameraPreset(
     id: 'tsuma_tactical_peninsula',
     label: 'Tactical Isometric — Pagoda Peninsula Quay (30 m)',
-    eye: Vec3(-121, 21.8, -198.5),
-    target: Vec3(-133.8, 1.8, -178.2),
+    eye: Vec3(-163.4, 28.5, -268),
+    target: Vec3(-180.6, 2.2, -240.6),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalHarborWide = CameraPreset(
     id: 'tsuma_tactical_harbor_wide',
     label: 'Tactical Isometric — Harbor Basin & Barge Wide (58 m)',
-    eye: Vec3(-106, 40.5, -236),
-    target: Vec3(-126, 2, -176),
+    eye: Vec3(-143.1, 54, -318.6),
+    target: Vec3(-170.1, 2.5, -237.6),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 28,
     nearMeters: 2,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalNorthQuay = CameraPreset(
     id: 'tsuma_tactical_north_quay',
     label: 'Tactical Isometric — North Harbor Quay (34 m)',
-    eye: Vec3(-112.2, 23.2, -168.5),
-    target: Vec3(-94.2, 1.8, -146.5),
+    eye: Vec3(-151.5, 30.5, -227.5),
+    target: Vec3(-127.2, 2.2, -197.8),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalWestBridge = CameraPreset(
     id: 'tsuma_tactical_west_bridge',
     label: 'Tactical Isometric — Gate of Tsuma Bridge (36 m)',
-    eye: Vec3(-278, 25, -20),
-    target: Vec3(-254, 2.2, 7),
+    eye: Vec3(-375.3, 33.5, -27),
+    target: Vec3(-342.9, 2.8, 9.5),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalWestBridgeNight = CameraPreset(
     id: 'tsuma_tactical_west_bridge_night',
     label: 'Tactical Isometric — Gate of Tsuma Bridge Blue-Hour Night (36 m)',
-    eye: Vec3(-278, 25, -20),
-    target: Vec3(-254, 2.2, 7),
+    eye: Vec3(-375.3, 33.5, -27),
+    target: Vec3(-342.9, 2.8, 9.5),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalCanalBridge = CameraPreset(
     id: 'tsuma_tactical_canal_bridge',
     label: 'Tactical Isometric — Little Khanbulak Canal Arch Bridge (36 m)',
-    eye: Vec3(-145, 20, -124),
-    target: Vec3(-121, 2.8, -103),
+    eye: Vec3(-195.8, 27, -167.4),
+    target: Vec3(-163.4, 3.6, -139.1),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalEastBridge = CameraPreset(
     id: 'tsuma_tactical_east_bridge',
     label: 'Tactical Isometric — East Basin Harbor Footbridge (36 m)',
-    eye: Vec3(48, 22, -120),
-    target: Vec3(70.7, 2.2, -97),
+    eye: Vec3(64.8, 29.5, -162),
+    target: Vec3(95.4, 2.8, -131),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalTwinCovered = CameraPreset(
     id: 'tsuma_tactical_twin_covered',
     label: 'Tactical Isometric — Twin Covered Bridges #009 & #010 (45 m)',
-    eye: Vec3(-218, 24.5, -142),
-    target: Vec3(-259, 3.5, -109),
+    eye: Vec3(-294.3, 33, -191.7),
+    target: Vec3(-349.7, 4.5, -147.2),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalTwinCoveredNight = CameraPreset(
     id: 'tsuma_tactical_twin_covered_night',
     label: 'Tactical Isometric — Twin Covered Bridges Blue-Hour Night (45 m)',
-    eye: Vec3(-218, 24.5, -142),
-    target: Vec3(-259, 3.5, -109),
+    eye: Vec3(-294.3, 33, -191.7),
+    target: Vec3(-349.7, 4.5, -147.2),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalCentralCovered = CameraPreset(
     id: 'tsuma_tactical_central_covered',
     label: 'Tactical Isometric — Grand Central Covered Bridge #011 (40 m)',
-    eye: Vec3(-5, 26.5, -32),
-    target: Vec3(-25.1, 4.2, 2),
+    eye: Vec3(-6.8, 35.5, -43.2),
+    target: Vec3(-33.9, 5.5, 2.7),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalCentralCoveredNight = CameraPreset(
     id: 'tsuma_tactical_central_covered_night',
     label:
         'Tactical Isometric — Grand Central Covered Blue-Hour Night (40 m)',
-    eye: Vec3(-5, 26.5, -32),
-    target: Vec3(-25.1, 4.2, 2),
+    eye: Vec3(-6.8, 35.5, -43.2),
+    target: Vec3(-33.9, 5.5, 2.7),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalEastCovered = CameraPreset(
     id: 'tsuma_tactical_east_covered',
     label: 'Tactical Isometric — East Gorge Covered Arch Bridge #012 (41 m)',
-    eye: Vec3(98, 24.5, -88),
-    target: Vec3(120.8, 5.2, -56.1),
+    eye: Vec3(132.3, 33, -118.8),
+    target: Vec3(163.1, 6.8, -75.7),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalEastCoveredNight = CameraPreset(
     id: 'tsuma_tactical_east_covered_night',
     label: 'Tactical Isometric — East Gorge Covered Blue-Hour Night (41 m)',
-    eye: Vec3(98, 24.5, -88),
-    target: Vec3(120.8, 5.2, -56.1),
+    eye: Vec3(132.3, 33, -118.8),
+    target: Vec3(163.1, 6.8, -75.7),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalWaterwheelBridge = CameraPreset(
     id: 'tsuma_tactical_waterwheel_bridge',
     label: 'Tactical Isometric — Waterwheel Mill Bridge #013 (45 m)',
-    eye: Vec3(14, 21.5, -184),
-    target: Vec3(-21.5, 4.2, -156.5),
+    eye: Vec3(18.9, 29, -248.4),
+    target: Vec3(-29, 5.5, -211.3),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalWaterwheelBridgeNight = CameraPreset(
     id: 'tsuma_tactical_waterwheel_bridge_night',
     label:
         'Tactical Isometric — Waterwheel Mill Bridge Blue-Hour Night (45 m)',
-    eye: Vec3(14, 21.5, -184),
-    target: Vec3(-21.5, 4.2, -156.5),
+    eye: Vec3(18.9, 29, -248.4),
+    target: Vec3(-29, 5.5, -211.3),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalHarborDocks = CameraPreset(
     id: 'tsuma_tactical_harbor_docks',
     label: 'Tactical Isometric — Pagoda Peninsula T-Pier & Quay (44 m)',
-    eye: Vec3(-128, 25, -233),
-    target: Vec3(-140, 1.2, -191),
+    eye: Vec3(-172.8, 33, -314.6),
+    target: Vec3(-189, 1.5, -257.9),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalHarborDocksNight = CameraPreset(
     id: 'tsuma_tactical_harbor_docks_night',
     label: 'Tactical Isometric — Pagoda Peninsula Docks Blue-Hour Night (44 m)',
-    eye: Vec3(-128, 25, -233),
-    target: Vec3(-140, 1.2, -191),
+    eye: Vec3(-172.8, 33, -314.6),
+    target: Vec3(-189, 1.5, -257.9),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalEastDoglegDocks = CameraPreset(
     id: 'tsuma_tactical_east_dogleg_docks',
     label: 'Tactical Isometric — East Dogleg & South Dockland Piers (52 m)',
-    eye: Vec3(-92, 31, -228),
-    target: Vec3(-59, 1.2, -182),
+    eye: Vec3(-124.2, 41.5, -307.8),
+    target: Vec3(-79.7, 1.5, -245.7),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalEastInnerWharf = CameraPreset(
     id: 'tsuma_tactical_east_inner_wharf',
     label: 'Tactical Isometric — East Inner Harbor Wharf & Stone Quay (46 m)',
-    eye: Vec3(44, 26, -162),
-    target: Vec3(31, 1.4, -112),
+    eye: Vec3(59.4, 34.5, -218.7),
+    target: Vec3(41.9, 1.8, -151.2),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalEastInnerWharfNight = CameraPreset(
     id: 'tsuma_tactical_east_inner_wharf_night',
     label: 'Tactical Isometric — East Inner Wharf Blue-Hour Night (46 m)',
-    eye: Vec3(44, 26, -162),
-    target: Vec3(31, 1.4, -112),
+    eye: Vec3(59.4, 34.5, -218.7),
+    target: Vec3(41.9, 1.8, -151.2),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalSwOuterDock = CameraPreset(
     id: 'tsuma_tactical_sw_outer_dock',
     label: 'Tactical Isometric — SW Outer Bank Skiff Landing Jetty (36 m)',
-    eye: Vec3(-222, 19, -153),
-    target: Vec3(-243, 1.2, -126),
+    eye: Vec3(-299.7, 25.5, -206.6),
+    target: Vec3(-328.1, 1.5, -170.1),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalSouthBarge = CameraPreset(
     id: 'tsuma_tactical_south_barge',
     label: 'Tactical Isometric — Noble Crane Covered Pleasure Barge (46 m)',
-    eye: Vec3(-88, 24, -242),
-    target: Vec3(-110, 2.2, -196),
+    eye: Vec3(-118.8, 28, -326.7),
+    target: Vec3(-148.5, 2.5, -264.6),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalSouthBargeNight = CameraPreset(
     id: 'tsuma_tactical_south_barge_night',
     label: 'Tactical Isometric — Noble Covered Barge Blue-Hour Night (46 m)',
-    eye: Vec3(-88, 24, -242),
-    target: Vec3(-110, 2.2, -196),
+    eye: Vec3(-118.8, 28, -326.7),
+    target: Vec3(-148.5, 2.5, -264.6),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalEstuaryBoats = CameraPreset(
     id: 'tsuma_tactical_estuary_boats',
     label: 'Tactical Isometric — SW Estuary Sailer & Harbor Fleet (64 m)',
-    eye: Vec3(-166, 36, -288),
-    target: Vec3(-164, 2.5, -210),
+    eye: Vec3(-224.1, 46, -388.8),
+    target: Vec3(-221.4, 3, -283.5),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalWestRiverSkiff = CameraPreset(
     id: 'tsuma_tactical_west_river_skiff',
     label: 'Tactical Isometric — West River Wasen Skiff (32 m)',
-    eye: Vec3(-156, 17, -172),
-    target: Vec3(-170, 0.8, -144),
+    eye: Vec3(-210.6, 22, -232.2),
+    target: Vec3(-229.5, 1, -194.4),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalGateOfTsuma = CameraPreset(
     id: 'tsuma_tactical_gate_of_tsuma',
     label: 'Tactical Isometric — Gate of Tsuma & West Lane Gate (52 m)',
-    eye: Vec3(-284, 24, -14),
-    target: Vec3(-250, 3.5, 24),
+    eye: Vec3(-383.4, 32, -18.9),
+    target: Vec3(-337.5, 4.5, 32.4),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalGateOfTsumaNight = CameraPreset(
     id: 'tsuma_tactical_gate_of_tsuma_night',
     label: 'Tactical Isometric — Gate of Tsuma Blue-Hour Night (52 m)',
-    eye: Vec3(-284, 24, -14),
-    target: Vec3(-250, 3.5, 24),
+    eye: Vec3(-383.4, 32, -18.9),
+    target: Vec3(-337.5, 4.5, 32.4),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalMagistrateTorii = CameraPreset(
     id: 'tsuma_tactical_magistrate_torii',
     label: 'Tactical Isometric — Magistrate Estate Nagayamon Gate #040 (50 m)',
-    eye: Vec3(-210, 25, 38),
-    target: Vec3(-221, 4.5, 84),
+    eye: Vec3(-283.5, 33, 51.3),
+    target: Vec3(-298.4, 5.8, 113.4),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalAmaterasuTorii = CameraPreset(
     id: 'tsuma_tactical_amaterasu_torii',
-    label: 'Tactical Isometric — Amaterasu 7x Torii Staircase (85 m)',
-    eye: Vec3(-176, 44, 42),
-    target: Vec3(-123, 12, 100),
+    label: 'Tactical Isometric — Amaterasu 7x Wide Torii & Stair S1',
+    eye: Vec3(-226, 52, 56),
+    target: Vec3(-164, 10.5, 140),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalAmaterasuStairA04 = CameraPreset(
     id: 'tsuma_tactical_amaterasu_stair_a04',
-    label: 'Tactical Isometric — Amaterasu A-04 & L1/L2 Gap (42 m)',
-    eye: Vec3(-119, 26, 64),
-    target: Vec3(-103.5, 9.5, 99),
+    label: 'Tactical Isometric — Amaterasu S4 Outer Entry & G3',
+    eye: Vec3(-172, 32, 62),
+    target: Vec3(-148.5, 9, 108.3),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalAmaterasuGroundsScale = CameraPreset(
     id: 'tsuma_tactical_amaterasu_grounds_scale',
-    label:
-        'Tactical Isometric — Amaterasu Two-Level Hill Overview (161 m)',
-    eye: Vec3(-170, 88, -4),
-    target: Vec3(-92, 11, 114),
+    label: 'Tactical Isometric — Amaterasu 1.35x Grand Compound Overview',
+    eye: Vec3(-225, 118, 6),
+    target: Vec3(-112, 12, 174),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 28,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2600,
   );
 
   static const CameraPreset tsumaTacticalAmaterasuPlan = CameraPreset(
     id: 'tsuma_tactical_amaterasu_plan',
-    label: 'Plan View — Amaterasu Two-Level Foundation Distances (181 m)',
-    eye: Vec3(-104, 186, 72),
-    target: Vec3(-94, 10, 115),
+    label: 'Plan View — Amaterasu 1.35x 66-Piece Compound Layout',
+    eye: Vec3(-130, 275, 110),
+    target: Vec3(-110, 10, 170),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 28,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2600,
+  );
+
+  static const CameraPreset tsumaTacticalAmaterasuNwBelfry = CameraPreset(
+    id: 'tsuma_tactical_amaterasu_nw_belfry',
+    label: 'Tactical Isometric — Amaterasu G1 3-Piece NW Corner Belfry & C1',
+    eye: Vec3(-156, 28, 168),
+    target: Vec3(-178, 13.5, 215),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 2400,
+  );
+
+  static const CameraPreset tsumaTacticalAmaterasuCloister = CameraPreset(
+    id: 'tsuma_tactical_amaterasu_cloister',
+    label: 'Tactical Isometric — Amaterasu C2, S2, S3 & Cloister CL1',
+    eye: Vec3(-112, 48, 66),
+    target: Vec3(-84, 8.5, 146),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 26,
+    nearMeters: 1.5,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalRedLotusKakita = CameraPreset(
     id: 'tsuma_tactical_red_lotus_kakita',
     label: 'Tactical Isometric — Red Lotus Teahouse Nagayamon #042 (44 m)',
-    eye: Vec3(-172, 21, -29),
-    target: Vec3(-179, 3.5, 8.6),
+    eye: Vec3(-232.2, 28, -39.2),
+    target: Vec3(-241.7, 4.5, 11.6),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalEastGorgeGates = CameraPreset(
     id: 'tsuma_tactical_east_gorge_gates',
     label: 'Tactical Isometric — Gate of Duels & East Bridge #048 (51 m)',
-    eye: Vec3(148, 25, -36),
-    target: Vec3(122, 4.5, 4),
+    eye: Vec3(199.8, 33, -48.6),
+    target: Vec3(164.7, 5.8, 5.4),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalEastGorgeGatesNight = CameraPreset(
     id: 'tsuma_tactical_east_gorge_gates_night',
     label: 'Tactical Isometric — Gate of Duels Blue-Hour Night (51 m)',
-    eye: Vec3(148, 25, -36),
-    target: Vec3(122, 4.5, 4),
+    eye: Vec3(199.8, 33, -48.6),
+    target: Vec3(164.7, 5.8, 5.4),
     timeOfDay: TimeOfDayRig.blueHourNight,
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalGateOfHorizons = CameraPreset(
     id: 'tsuma_tactical_gate_of_horizons',
     label: 'Tactical Isometric — Gate of Horizons & Upper Gorge #047 (42 m)',
-    eye: Vec3(168, 25, 58),
-    target: Vec3(138, 5.5, 79.5),
+    eye: Vec3(226.8, 33, 78.3),
+    target: Vec3(186.3, 7, 107.3),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalAcademyWestGate = CameraPreset(
     id: 'tsuma_tactical_academy_west_gate',
     label: 'Tactical Isometric — Kakita Academy West Yakuimon #043 (46 m)',
-    eye: Vec3(154, 22, -44),
-    target: Vec3(173, 3.8, -5),
+    eye: Vec3(207.9, 29, -59.4),
+    target: Vec3(233.6, 4.8, -6.8),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalMagistrateWalls = CameraPreset(
     id: 'tsuma_tactical_magistrate_walls',
     label: 'Tactical Isometric — Magistrate Estate Garden Walls #062 (78 m)',
-    eye: Vec3(-308, 32, 34),
-    target: Vec3(-262, 4.5, 92),
+    eye: Vec3(-415.8, 42, 45.9),
+    target: Vec3(-353.7, 5.8, 124.2),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalAmaterasuBastion = CameraPreset(
     id: 'tsuma_tactical_amaterasu_bastion',
-    label: 'Tactical Isometric — Amaterasu Sanctuary Bastion #065 (82 m)',
-    eye: Vec3(-68, 42, 8),
-    target: Vec3(-60, 10, 105),
+    label: 'Tactical Isometric — Amaterasu SE Bastion, K1 & PG1',
+    eye: Vec3(-84, 52, 4),
+    target: Vec3(-66, 11, 112),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaTacticalAmaterasuBastionNight = CameraPreset(
     id: 'tsuma_tactical_amaterasu_bastion_night',
-    label:
-        'Tactical Isometric — Amaterasu Bastion Blue-Hour Night (82 m)',
-    eye: Vec3(-68, 42, 8),
-    target: Vec3(-60, 10, 105),
+    label: 'Tactical Isometric — Amaterasu SE Bastion Blue-Hour Night',
+    eye: Vec3(-84, 52, 4),
+    target: Vec3(-66, 11, 112),
     timeOfDay: TimeOfDayRig(0.78),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
+
+  static const CameraPreset tsumaTacticalAmaterasuRotunda = CameraPreset(
+    id: 'tsuma_tactical_amaterasu_rotunda',
+    label: 'Tactical Isometric — Amaterasu Sun Rotunda R1 (49.3 m)',
+    eye: Vec3(-168, 74, 74),
+    target: Vec3(-115, 29, 172),
+    timeOfDay: TimeOfDayRig(0.16),
+    verticalFovDegrees: 27,
+    nearMeters: 1.5,
+    farMeters: 2400,
+  );
+
+  static const CameraPreset tsumaTacticalAmaterasuRotundaNight = CameraPreset(
+    id: 'tsuma_tactical_amaterasu_rotunda_night',
+    label: 'Tactical Isometric — Amaterasu Sun Rotunda Blue-Hour Night',
+    eye: Vec3(-168, 74, 74),
+    target: Vec3(-115, 29, 172),
+    timeOfDay: TimeOfDayRig(0.78),
+    verticalFovDegrees: 27,
+    nearMeters: 1.5,
+    farMeters: 2400,
+  );
+
+  static const CameraPreset tsumaTacticalAmaterasuRotundaInterior =
+      CameraPreset(
+        id: 'tsuma_tactical_amaterasu_rotunda_interior',
+        label: 'Cutaway Interior — Amaterasu Sun Rotunda Roof-Off (1.35x)',
+        eye: Vec3(-148, 70, 124),
+        target: Vec3(-115, 21, 172),
+        timeOfDay: TimeOfDayRig(0.16),
+        verticalFovDegrees: 27,
+        nearMeters: 1.5,
+        farMeters: 2400,
+      );
 
   static const CameraPreset tsumaTacticalAcademyWalls = CameraPreset(
     id: 'tsuma_tactical_academy_walls',
     label:
         'Tactical Isometric — Kakita Academy Perimeter Walls #067-#068 (86 m)',
-    eye: Vec3(148, 36, -122),
-    target: Vec3(212, 4.5, -62),
+    eye: Vec3(199.8, 46, -164.7),
+    target: Vec3(286.2, 5.8, -83.7),
     timeOfDay: TimeOfDayRig(0.16),
     verticalFovDegrees: 26,
     nearMeters: 1.5,
-    farMeters: 1600,
+    farMeters: 2400,
   );
 
   static const CameraPreset tsumaHeroMasakoCloseup = CameraPreset(
     id: 'tsuma_hero_masako_closeup',
     label: 'Hero Character Close-Up — Rokugan Warrior (4.8 m)',
-    eye: Vec3(-131.6, 2.8, -182.4),
-    target: Vec3(-133.8, 2.3, -178.2),
+    eye: Vec3(-178.4, 2.8, -243),
+    target: Vec3(-180.6, 2.3, -238.8),
     timeOfDay: TimeOfDayRig(0.18),
     verticalFovDegrees: 26,
     nearMeters: 0.4,
-    farMeters: 1200,
+    farMeters: 2400,
   );
 
   static const List<CameraPreset> tsumaTacticalScalePresets = [
@@ -3185,6 +3239,8 @@ class CameraPreset {
     tsumaTacticalAmaterasuStairA04,
     tsumaTacticalAmaterasuGroundsScale,
     tsumaTacticalAmaterasuPlan,
+    tsumaTacticalAmaterasuNwBelfry,
+    tsumaTacticalAmaterasuCloister,
     tsumaTacticalRedLotusKakita,
     tsumaTacticalEastGorgeGates,
     tsumaTacticalEastGorgeGatesNight,
@@ -3193,6 +3249,9 @@ class CameraPreset {
     tsumaTacticalMagistrateWalls,
     tsumaTacticalAmaterasuBastion,
     tsumaTacticalAmaterasuBastionNight,
+    tsumaTacticalAmaterasuRotunda,
+    tsumaTacticalAmaterasuRotundaNight,
+    tsumaTacticalAmaterasuRotundaInterior,
     tsumaTacticalAcademyWalls,
     tsumaHeroMasakoCloseup,
   ];

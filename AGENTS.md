@@ -20,5 +20,5 @@ Only Carbon, Argon, and Flash 3.8 are used in this workspace:
 ## Mandatory verification
 
 1. Run `flutter analyze` and `flutter test` to zero warnings and zero failures.
-2. Run macOS Metal captures with `flutter run -d macos --enable-flutter-gpu --dart-define=SHUKUBA_CAPTURE_DIR=/tmp/shukuba_cap --dart-define=SHUKUBA_AUTO_EXIT=true`.
+2. Run Tsuma macOS Metal captures only (`flutter run -d macos --enable-flutter-gpu --dart-define=SHUKUBA_REALM=tsuma --dart-define=SHUKUBA_CAPTURE_FILTER=<filter> --dart-define=SHUKUBA_CAPTURE_DIR=/tmp/tsuma_cap --dart-define=SHUKUBA_AUTO_EXIT=true`). Never run legacy Shukuba Valley or Minato-jō Metal captures.
 3. Confirm `coplanarOverlapCount == 0` and `depthConflictCount == 0` across all presets in `summary.json`, and have Carbon visually inspect the captured PNGs directly against `docs/references/shadow-tactics/`.

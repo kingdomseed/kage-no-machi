@@ -23,6 +23,10 @@ const bool kShukubaVerifyReentry = bool.fromEnvironment(
   'SHUKUBA_VERIFY_REENTRY',
 );
 
+const int kShukubaCaptureWidth = int.fromEnvironment('SHUKUBA_CAPTURE_WIDTH');
+
+const int kShukubaCaptureHeight = int.fromEnvironment('SHUKUBA_CAPTURE_HEIGHT');
+
 typedef ApplyPresetCallback = Camera Function(CameraPreset preset);
 typedef CaptureUiAtlasCallback =
     Future<List<String>> Function(String uiDirPath);

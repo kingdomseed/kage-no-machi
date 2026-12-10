@@ -125,6 +125,57 @@ void main() {
     );
 
     test(
+      'toggles 4-layer A-16 Sun Rotunda peek_upper and peek_roof nodes cleanly',
+      () {
+        final root = Node(name: 'tsuma_amaterasu_a16_sun_rotunda');
+        final baseGround = Node(name: 'base_rotunda_ground')
+          ..shadowStatic = true;
+        final shinkyo = Node(name: 'a16_prop_shinkyo_mirror')
+          ..shadowStatic = true;
+        baseGround.add(shinkyo);
+
+        final chukai = Node(name: 'peek_upper_chukai')..shadowStatic = true;
+        final outerRoof = Node(name: 'peek_roof_outer_ring')
+          ..shadowStatic = true;
+        final hondenRoof = Node(name: 'peek_roof_honden')..shadowStatic = true;
+        final sunOrb = Node(name: 'a16_prop_sun_orb')..shadowStatic = true;
+        hondenRoof.add(sunOrb);
+
+        root
+          ..add(baseGround)
+          ..add(chukai)
+          ..add(outerRoof)
+          ..add(hondenRoof);
+
+        expect(
+          EdoWorldDriver.applyPeekStateToSubtree(root, peeked: false),
+          isTrue,
+        );
+        expect(baseGround.visible, isTrue);
+        expect(shinkyo.visible, isTrue);
+        expect(chukai.visible, isTrue);
+        expect(outerRoof.visible, isTrue);
+        expect(hondenRoof.visible, isTrue);
+        expect(sunOrb.visible, isTrue);
+
+        expect(
+          EdoWorldDriver.applyPeekStateToSubtree(root, peeked: true),
+          isTrue,
+        );
+        expect(baseGround.visible, isTrue);
+        expect(shinkyo.visible, isTrue);
+        expect(chukai.visible, isFalse);
+        expect(outerRoof.visible, isFalse);
+        expect(hondenRoof.visible, isFalse);
+        expect(sunOrb.visible, isFalse);
+        expect(chukai.shadowStatic, isFalse);
+        expect(outerRoof.shadowStatic, isFalse);
+        expect(hondenRoof.shadowStatic, isFalse);
+        expect(sunOrb.shadowStatic, isFalse);
+      },
+    );
+
+    test(
       'hit-tests peekable buildings and adds interior lantern origin on peek',
       () {
         final world = EdoWorldDriver()

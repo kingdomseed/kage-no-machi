@@ -6,7 +6,7 @@ import 'package:kage_no_machi/shukuba/view/shukuba_controller.dart';
 import 'package:kage_no_machi/shukuba/view/shukuba_hud.dart';
 import 'package:material_ui/material_ui.dart' hide Material;
 
-import '../../e2e/helpers/e2e_test_harness.dart';
+import '../../helpers/shukuba_test_harness.dart';
 
 void main() {
   group('Feature 18: Collapsible 4-Category Builder Dock & Sumi-e Icons', () {

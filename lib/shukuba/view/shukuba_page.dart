@@ -747,6 +747,18 @@ class _ShukubaPageState extends State<ShukubaPage> {
           builder: (context, constraints) {
             final viewSize = Size(constraints.maxWidth, constraints.maxHeight);
             final scene = _scene;
+            final Widget sceneBoundary = RepaintBoundary(
+              key: _repaintBoundaryKey,
+              child: _gpuAvailable && scene != null
+                  ? SceneView(
+                      scene,
+                      key: ValueKey(scene),
+                      camera: _cameraRig.camera,
+                      autoTick: kShukubaCaptureDir.isEmpty,
+                      onTick: _onSceneTick,
+                    )
+                  : const ColoredBox(color: Color(0xFF0E131B)),
+            );
             return RepaintBoundary(
               key: _uiRepaintBoundaryKey,
               child: Stack(
@@ -870,18 +882,18 @@ class _ShukubaPageState extends State<ShukubaPage> {
                           });
                         }
                       },
-                      child: RepaintBoundary(
-                        key: _repaintBoundaryKey,
-                        child: _gpuAvailable && scene != null
-                            ? SceneView(
-                                scene,
-                                key: ValueKey(scene),
-                                camera: _cameraRig.camera,
-                                autoTick: kShukubaCaptureDir.isEmpty,
-                                onTick: _onSceneTick,
-                              )
-                            : const ColoredBox(color: Color(0xFF0E131B)),
-                      ),
+                      child: kShukubaCaptureDir.isNotEmpty &&
+                              kShukubaCaptureWidth > 0 &&
+                              kShukubaCaptureHeight > 0
+                          ? OverflowBox(
+                              alignment: Alignment.topLeft,
+                              minWidth: kShukubaCaptureWidth.toDouble(),
+                              maxWidth: kShukubaCaptureWidth.toDouble(),
+                              minHeight: kShukubaCaptureHeight.toDouble(),
+                              maxHeight: kShukubaCaptureHeight.toDouble(),
+                              child: sceneBoundary,
+                            )
+                          : sceneBoundary,
                     ),
                   ),
                   if (showHud)

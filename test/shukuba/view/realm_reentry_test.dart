@@ -10,7 +10,7 @@ import 'package:kage_no_machi/shukuba/view/shukuba_shell_overlays.dart';
 import 'package:kage_no_machi/shukuba/world/world.dart';
 import 'package:material_ui/material_ui.dart' hide Material;
 
-import '../../e2e/helpers/e2e_test_harness.dart';
+import '../../helpers/shukuba_test_harness.dart';
 
 bool _checkGpuAvailable() {
   try {

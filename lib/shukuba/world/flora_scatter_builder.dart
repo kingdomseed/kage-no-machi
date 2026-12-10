@@ -26,6 +26,8 @@ import 'package:kage_no_machi/shukuba/world/edo_kit_builder.dart'
 import 'package:kage_no_machi/shukuba/world/scene_shadow_helper.dart';
 import 'package:kage_no_machi/shukuba/world/terrain_builder.dart'
     show TerrainBuilder, TerrainConfig;
+import 'package:kage_no_machi/shukuba/world/tsuma_city_plan.dart'
+    show TsumaCityPlan;
 import 'package:kage_no_machi/shukuba/world/tsuma_terrain.dart'
     show TsumaTerrain;
 import 'package:vector_math/vector_math.dart'
@@ -874,9 +876,10 @@ class FloraScatterBuilder {
       target.addInstance(xform, color: color);
     }
 
-    for (var i = 0; i < 4800; i++) {
-      final x = -410.0 + rng.nextDouble() * 820.0;
-      final z = -320.0 + rng.nextDouble() * 600.0;
+    const scale = TsumaTerrain.worldScale;
+    for (var i = 0; i < 6400; i++) {
+      final x = -410.0 * scale + rng.nextDouble() * 820.0 * scale;
+      final z = -320.0 * scale + rng.nextDouble() * 600.0 * scale;
       final y = terrain.sampleRawTerrain(x, z);
       if (y < 0.08 || y > 20.0) {
         continue;
@@ -888,6 +891,9 @@ class FloraScatterBuilder {
         continue;
       }
 
+      if (TsumaCityPlan.isBlockedForFlora(x, z)) {
+        continue;
+      }
       final wf = TsumaTerrain.sampleWaterField(x, z);
       if (wf.signedDist < 0.6) {
         continue;

@@ -1,6 +1,6 @@
 # Kage no Machi direction
 
-*Kage no Machi* is an isometric city builder running on Flutter `3.50.1`, `flutter_scene` (pinned at `d64780d4`), `flutter_scene_soloud`, and macOS Metal. Its active flagship goal is building **Tsuma** (the Crane Clan river-delta city from `Beginner_Game_Map_Tsuma.pdf`) as a faithful, high-detail painted diorama (`ShowcaseRealm.tsuma`). The earlier Edo technical demos — **Shukuba Valley** (*shukuba* riverside post-town) and **Minato-jō** (*港城*, coastal castle & harbor port) — remain temporarily available for regression checks and will be retired once Tsuma reaches target fidelity.
+*Kage no Machi* is an isometric city builder running on Flutter `3.50.1`, `flutter_scene` (pinned at `d64780d4`), `flutter_scene_soloud`, and macOS Metal. Its active flagship goal is building **Tsuma** (the Crane Clan river-delta city from `Beginner_Game_Map_Tsuma.pdf`) as a faithful, high-detail painted diorama (`ShowcaseRealm.tsuma`). Legacy Shukuba Valley and Minato-jō capture suites are retired; all active verification runs exclusively against Tsuma.
 
 ## Tsuma city direction (active flagship)
 
@@ -27,10 +27,10 @@ Watchtowers, Magistrate's Eye sightcone decals, and nighttime smuggling mechanic
 
 ## Visual evaluation loop
 
-Every rendering, shader, or geometry change follows a closed Metal screenshot loop:
+Every rendering, shader, or geometry change follows a closed Metal screenshot loop running exclusively against `ShowcaseRealm.tsuma` (`--dart-define=SHUKUBA_REALM=tsuma`); legacy Shukuba Valley and Minato-jō captures are retired:
 
-1. Capture settled `1440x778` frames for both **Shukuba Valley** and **Minato-jō** (`--dart-define=SHUKUBA_REALM=minato_jo`), plus the 10-angle `SHUKUBA_AUDIT_360=true` orbital sweep (34 total presets across both realms), 4-corner building turntables, ten close-up geometry-seam cameras, and live UI screenshots via `SHUKUBA_CAPTURE_ATLAS=true` with [`ShukubaFrameHarness`](../lib/shukuba/verify/frame_harness.dart). On time-of-day transitions, the harness pumps `26` frames so `SkyEnvironment` finishes its time-sliced cubemap, prefilter, and spherical-harmonics bake before reading pixels, while unchanged time-of-day shots pump `2` frames. Confirm zero coplanar overlaps, zero perturbed depth conflicts, and zero engine punctual-light or near-plane warnings across all capture runs.
-2. Inspect the captured PNGs directly side by side against `docs/references/shadow-tactics/st-01.jpg` through `st-25.jpg`.
+1. Capture settled `1440x778` frames for **Tsuma** (filtering to active preset groups via `SHUKUBA_CAPTURE_FILTER=<filter>` when iterating on a landmark or ward) with [`ShukubaFrameHarness`](../lib/shukuba/verify/frame_harness.dart). On time-of-day transitions, the harness pumps `26` frames so `SkyEnvironment` finishes its time-sliced cubemap, prefilter, and spherical-harmonics bake before reading pixels, while unchanged time-of-day shots pump `2` frames. Confirm zero coplanar overlaps, zero perturbed depth conflicts, and zero engine punctual-light or near-plane warnings across all capture runs.
+2. Inspect the captured PNGs directly side by side against `docs/references/shadow-tactics/st-01.jpg` through `st-25.jpg` and the cropped `Beginner_Game_Map_Tsuma.pdf` tiles.
 3. Check house-to-person proportions, structural variation across repeated buildings, blended road-to-path and *tanada* junctions, `flora_tile_r_c` ground overgrowth and countryside groves, mip-filtered parallax relief, refractive riverbed caustics, crisp close-up foreground clarity, nocturnal Prussian-indigo roof luminance, and calm HUD legibility before accepting the change.
 
 ## Model roles

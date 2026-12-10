@@ -46,7 +46,7 @@ class EdoLookDriver implements ShukubaLookDriver {
     _realm = realm;
     final key = _keyLight;
     if (key != null) {
-      key.shadowMaxDistance = realm == ShowcaseRealm.tsuma ? 980 : 145;
+      key.shadowMaxDistance = realm == ShowcaseRealm.tsuma ? 1320 : 145;
     }
     final scene = _scene;
     if (scene != null) {
@@ -567,7 +567,7 @@ class EdoLookDriver implements ShukubaLookDriver {
       priority: 10,
       angularRadius: 0.052,
       shadowSoftness: 0.28,
-      shadowMaxDistance: _realm == ShowcaseRealm.tsuma ? 980 : 145,
+      shadowMaxDistance: _realm == ShowcaseRealm.tsuma ? 1320 : 145,
       shadowCascadeSplitLambda: 0.65,
       cascadeOverlap: 0.08,
       shadowMapResolution: kIsWeb ? 1536 : 2048,

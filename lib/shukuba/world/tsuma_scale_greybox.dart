@@ -714,10 +714,15 @@ class TsumaScaleGreybox {
     final humanBuilder = GeometryBuilder();
 
     // 1. Building foundations & tiered greybox massing blocks
+    const s = TsumaTerrain.worldScale;
     for (final b in buildings) {
       final cx = TsumaTerrain.mapUToX(b.u);
       final cz = TsumaTerrain.mapVToZ(b.v);
       final gy = sampleGroundY(cx, cz);
+      final bw = b.widthMeters * s;
+      final bd = b.depthMeters * s;
+      final bwh = b.wallHeightMeters * s;
+      final brh = b.roofHeightMeters * s;
 
       // Stone foundation pad (extends 1.2 m below ground so no slope gap)
       _addOrientedBox(
@@ -725,9 +730,9 @@ class TsumaScaleGreybox {
         cx: cx,
         baseY: gy - 1.2,
         cz: cz,
-        width: b.widthMeters + 1.2,
+        width: bw + 1.2 * s,
         height: 1.8,
-        depth: b.depthMeters + 1.2,
+        depth: bd + 1.2 * s,
         yaw: b.yawRadians,
       );
 
@@ -738,41 +743,41 @@ class TsumaScaleGreybox {
           cx: cx,
           baseY: plinthTop,
           cz: cz,
-          width: b.widthMeters,
-          height: b.wallHeightMeters,
-          depth: b.depthMeters,
+          width: bw,
+          height: bwh,
+          depth: bd,
           yaw: b.yawRadians,
         );
         // Stepped greybox roof crown (2 crisp stepped eaves, zero coplanar)
         _addOrientedBox(
           roofBuilder,
           cx: cx,
-          baseY: plinthTop + b.wallHeightMeters + 0.04,
+          baseY: plinthTop + bwh + 0.04,
           cz: cz,
-          width: b.widthMeters + 1.6,
-          height: b.roofHeightMeters * 0.48,
-          depth: b.depthMeters + 1.6,
+          width: bw + 1.6 * s,
+          height: brh * 0.48,
+          depth: bd + 1.6 * s,
           yaw: b.yawRadians,
         );
         _addOrientedBox(
           roofBuilder,
           cx: cx,
-          baseY: plinthTop + b.wallHeightMeters + b.roofHeightMeters * 0.54,
+          baseY: plinthTop + bwh + brh * 0.54,
           cz: cz,
-          width: b.widthMeters * 0.72,
-          height: b.roofHeightMeters * 0.46,
-          depth: b.depthMeters * 0.56,
+          width: bw * 0.72,
+          height: brh * 0.46,
+          depth: bd * 0.56,
           yaw: b.yawRadians,
         );
       } else {
         // Multi-tier pagoda / gatehouse silhouette
         var cursorY = plinthTop;
-        final tierWallH = b.wallHeightMeters / b.tiers;
-        final tierRoofH = b.roofHeightMeters / b.tiers;
+        final tierWallH = bwh / b.tiers;
+        final tierRoofH = brh / b.tiers;
         for (var t = 0; t < b.tiers; t++) {
           final shrink = 1.0 - t * 0.18;
-          final tw = b.widthMeters * shrink;
-          final td = b.depthMeters * shrink;
+          final tw = bw * shrink;
+          final td = bd * shrink;
           _addOrientedBox(
             wallBuilder,
             cx: cx,
@@ -789,9 +794,9 @@ class TsumaScaleGreybox {
             cx: cx,
             baseY: cursorY,
             cz: cz,
-            width: tw + 2.2,
+            width: tw + 2.2 * s,
             height: tierRoofH,
-            depth: td + 2.2,
+            depth: td + 2.2 * s,
             yaw: b.yawRadians,
           );
           cursorY += tierRoofH + 0.04;

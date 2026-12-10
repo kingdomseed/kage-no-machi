@@ -241,6 +241,10 @@ class TsumaCityPlan {
   static const String toriiAmaterasuAssetPath =
       'assets/models/tsuma_032_torii_amaterasu.glb';
 
+  /// Wide-pillar Group G05 Torii for Temple to Amaterasu T1–T7 approach.
+  static const String toriiAmaterasuWideAssetPath =
+      'assets/models/tsuma_032_torii_amaterasu_wide.glb';
+
   /// Group G05 (`G1-B`) Weathered cinnabar-vermilion torii.
   static const String toriiVermilionAssetPath =
       'assets/models/tsuma_038_torii_vermilion.glb';
@@ -305,6 +309,258 @@ class TsumaCityPlan {
   /// plaster corner bastion with beveled arris and limestone coping.
   static const String shikkuiCornerOuterAssetPath =
       'assets/models/tsuma_shikkui_corner_outer.glb';
+
+  /// Double-battered freestanding outer compound shikkui wall kit (visible
+  /// inside `C1/C2/C3/C4` from Ground Level `L0` as well as outside).
+  static const String shikkuiFreestandingAAssetPath =
+      'assets/models/tsuma_shikkui_freestanding_a.glb';
+  static const String shikkuiFreestandingBAssetPath =
+      'assets/models/tsuma_shikkui_freestanding_b.glb';
+  static const String shikkuiFreestandingCornerAssetPath =
+      'assets/models/tsuma_shikkui_freestanding_corner.glb';
+
+  /// Sculpted Group G08 Amaterasu temple wall-top defensive architecture kit.
+  static const String amaterasuW101GalleryStraightAssetPath =
+      'assets/models/tsuma_w1_01_gallery_straight.glb';
+  static const String amaterasuW102GalleryDoorwayAssetPath =
+      'assets/models/tsuma_w1_02_gallery_doorway.glb';
+  static const String amaterasuW103GalleryCornerAssetPath =
+      'assets/models/tsuma_w1_03_gallery_corner.glb';
+  static const String amaterasuW104GalleryEndcapAssetPath =
+      'assets/models/tsuma_w1_04_gallery_endcap.glb';
+  static const String amaterasuW105SwGatehouseAssetPath =
+      'assets/models/tsuma_w1_05_sw_gatehouse.glb';
+  static const String amaterasuW106NwMidGateAssetPath =
+      'assets/models/tsuma_w1_06_nw_mid_gate.glb';
+  static const String amaterasuW107NwBelfryGateAssetPath =
+      'assets/models/tsuma_w1_07_nw_belfry_gate.glb';
+  static const String amaterasuW107NwBelfry3PieceAssetPath =
+      'assets/models/tsuma_w1_07_nw_belfry_3piece.glb';
+  static const String amaterasuW108EastPortalGateAssetPath =
+      'assets/models/tsuma_w1_08_east_portal_gate.glb';
+  static const String amaterasuW109SeKeepAssetPath =
+      'assets/models/tsuma_w1_09_se_keep.glb';
+  static const String amaterasuW110ForecourtWallAssetPath =
+      'assets/models/tsuma_w1_10_forecourt_wall.glb';
+  static const String amaterasuW110ForecourtCornerAssetPath =
+      'assets/models/tsuma_w1_10_forecourt_corner.glb';
+  static const String amaterasuW201ParapetStraightAssetPath =
+      'assets/models/tsuma_w2_01_parapet_straight.glb';
+  static const String amaterasuW202ParapetCornerAssetPath =
+      'assets/models/tsuma_w2_02_parapet_corner.glb';
+  static const String amaterasuW203ParapetEndpierAssetPath =
+      'assets/models/tsuma_w2_03_parapet_endpier.glb';
+  static const String amaterasuW204CornerTurretAssetPath =
+      'assets/models/tsuma_w2_04_corner_turret.glb';
+  static const String amaterasuW205StairPortalAssetPath =
+      'assets/models/tsuma_w2_05_stair_portal.glb';
+  static const String amaterasuW206RearCloisterAssetPath =
+      'assets/models/tsuma_w2_06_rear_cloister.glb';
+
+  /// Group G08 (`A-16`, `#069`) Temple to Amaterasu Central Sun Rotunda
+  /// (4-layer cutaway GLB with `peek_upper_*` and `peek_roof_*` nodes).
+  static const String amaterasuSunRotundaAssetPath =
+      'assets/models/tsuma_069_amaterasu_sun_rotunda.glb';
+
+  /// Tripo Batch 1 Group G08 Shrine to the Fortunes main sanctuary.
+  static const String shrineFortunesSanctuaryAssetPath =
+      'assets/models/tsuma_g08_shrine_fortunes_sanctuary.glb';
+
+  /// Tripo Batch 1 Group G08 Shrine to the Fortunes east priest hall.
+  static const String shrineEastPriestHallAssetPath =
+      'assets/models/tsuma_g08_shrine_east_priest_hall.glb';
+
+  /// Tripo Batch 1 Group G09 Magistrate's Estate corner watchtower.
+  static const String magistrateWatchtowerAssetPath =
+      'assets/models/tsuma_g09_magistrate_watchtower.glb';
+
+  /// Tripo Batch 1 Group G09 House of the Red Lotus grand central hall.
+  static const String redLotusGrandHallAssetPath =
+      'assets/models/tsuma_g09_red_lotus_grand_hall.glb';
+
+  /// Tripo Batch 1 Group G09 Town Magistrate's Estate main hall.
+  static const String magistrateMainHallAssetPath =
+      'assets/models/tsuma_g09_magistrate_main_hall.glb';
+
+  /// Tripo Batch 1 Group G09 Kakita Estate main residence hall.
+  static const String kakitaMainHallAssetPath =
+      'assets/models/tsuma_g09_kakita_main_hall.glb';
+
+  /// Tripo Batch 1 Group G09 House of the Red Lotus middle return wing.
+  static const String redLotusMidReturnAssetPath =
+      'assets/models/tsuma_g09_red_lotus_mid_return.glb';
+
+  /// Tripo Batch 1 Group G10 Gate of Duels & outer Amaterasu court hall.
+  static const String gateOfDuelsCourtAssetPath =
+      'assets/models/tsuma_g10_gate_of_duels_court.glb';
+
+  /// Tripo Batch 1 Group G10 Shrine Quarter lodge & hall.
+  static const String shrineQuarterHallAssetPath =
+      'assets/models/tsuma_g10_shrine_quarter_hall.glb';
+
+  /// Tripo Batch 1 Group G10 Central Market compact shopfront.
+  static const String centralMarketShopAssetPath =
+      'assets/models/tsuma_g10_central_market_shop.glb';
+
+  static const ({
+    String assetPath,
+    double baseW,
+    double baseD,
+    double baseH,
+    bool isUniqueLandmark,
+  })
+  _gateOfDuelsCourtSpec = (
+    assetPath: gateOfDuelsCourtAssetPath,
+    baseW: 22.0,
+    baseD: 9.3,
+    baseH: 8.8,
+    isUniqueLandmark: false,
+  );
+
+  static const ({
+    String assetPath,
+    double baseW,
+    double baseD,
+    double baseH,
+    bool isUniqueLandmark,
+  })
+  _shrineQuarterHallSpec = (
+    assetPath: shrineQuarterHallAssetPath,
+    baseW: 18.9,
+    baseD: 11.2,
+    baseH: 8.9,
+    isUniqueLandmark: false,
+  );
+
+  static const ({
+    String assetPath,
+    double baseW,
+    double baseD,
+    double baseH,
+    bool isUniqueLandmark,
+  })
+  _centralMarketShopSpec = (
+    assetPath: centralMarketShopAssetPath,
+    baseW: 18.9,
+    baseD: 10.2,
+    baseH: 8.6,
+    isUniqueLandmark: false,
+  );
+
+  /// Foundation-to-GLB mapping for all 59 Batch 1 normalized buildings.
+  static const Map<
+    String,
+    ({
+      String assetPath,
+      double baseW,
+      double baseD,
+      double baseH,
+      bool isUniqueLandmark,
+    })
+  >
+  batch1BuildingAssetByFoundationId = {
+    'shrine_fortunes_sanctuary': (
+      assetPath: shrineFortunesSanctuaryAssetPath,
+      baseW: 24.3,
+      baseD: 24.3,
+      baseH: 22.8,
+      isUniqueLandmark: true,
+    ),
+    'shrine_east_priest_hall': (
+      assetPath: shrineEastPriestHallAssetPath,
+      baseW: 19.58,
+      baseD: 12.2,
+      baseH: 11.4,
+      isUniqueLandmark: true,
+    ),
+    'magistrate_watchtower': (
+      assetPath: magistrateWatchtowerAssetPath,
+      baseW: 12.15,
+      baseD: 12.15,
+      baseH: 14.2,
+      isUniqueLandmark: true,
+    ),
+    'red_lotus_grand_hall': (
+      assetPath: redLotusGrandHallAssetPath,
+      baseW: 50.0,
+      baseD: 17.2,
+      baseH: 16.0,
+      isUniqueLandmark: true,
+    ),
+    'magistrate_main_hall': (
+      assetPath: magistrateMainHallAssetPath,
+      baseW: 33.08,
+      baseD: 13.8,
+      baseH: 14.2,
+      isUniqueLandmark: true,
+    ),
+    'kakita_main_hall': (
+      assetPath: kakitaMainHallAssetPath,
+      baseW: 36.0,
+      baseD: 13.2,
+      baseH: 13.8,
+      isUniqueLandmark: true,
+    ),
+    'red_lotus_mid_return': (
+      assetPath: redLotusMidReturnAssetPath,
+      baseW: 17.55,
+      baseD: 8.9,
+      baseH: 10.6,
+      isUniqueLandmark: true,
+    ),
+    'torii_wing_nw_front': _gateOfDuelsCourtSpec,
+    'torii_wing_nw_side': _gateOfDuelsCourtSpec,
+    'torii_wing_se_front': _gateOfDuelsCourtSpec,
+    'torii_wing_se_side': _gateOfDuelsCourtSpec,
+    'temple_amaterasu_north_annex1': _gateOfDuelsCourtSpec,
+    'temple_amaterasu_north_annex2': _gateOfDuelsCourtSpec,
+    'temple_amaterasu_north_annex3': _gateOfDuelsCourtSpec,
+    'temple_amaterasu_ne_village_b1': _gateOfDuelsCourtSpec,
+    'temple_amaterasu_ne_village_b2': _gateOfDuelsCourtSpec,
+    'temple_amaterasu_ne_village_b3': _gateOfDuelsCourtSpec,
+    'temple_amaterasu_ne_village_b4': _gateOfDuelsCourtSpec,
+    'temple_amaterasu_ne_village_b5': _gateOfDuelsCourtSpec,
+    'temple_amaterasu_east_hall': _gateOfDuelsCourtSpec,
+    'temple_amaterasu_se_outer_hall': _gateOfDuelsCourtSpec,
+    'ne_docks_warehouse_n': _gateOfDuelsCourtSpec,
+    'ne_docks_hut_m': _gateOfDuelsCourtSpec,
+    'ne_docks_warehouse_s': _gateOfDuelsCourtSpec,
+    'gate_of_duels_west_court_n': _gateOfDuelsCourtSpec,
+    'gate_of_duels_west_court_s': _gateOfDuelsCourtSpec,
+    'gate_of_duels_flank_n': _gateOfDuelsCourtSpec,
+    'gate_of_duels_east_wharf': _gateOfDuelsCourtSpec,
+    'gate_of_duels_court_pav': _gateOfDuelsCourtSpec,
+    'gate_of_duels_court_diag': _gateOfDuelsCourtSpec,
+    'gate_of_duels_west_court_n_copy': _gateOfDuelsCourtSpec,
+    'gate_of_duels_west_court_s_copy': _gateOfDuelsCourtSpec,
+    'gate_of_duels_court_diag_copy': _gateOfDuelsCourtSpec,
+    'shrine_west_approach_hall': _shrineQuarterHallSpec,
+    'shrine_moat_watch_w': _shrineQuarterHallSpec,
+    'shrine_moat_gate_hut': _shrineQuarterHallSpec,
+    'shrine_south_row_1': _shrineQuarterHallSpec,
+    'shrine_south_row_2': _shrineQuarterHallSpec,
+    'shrine_south_row_3': _shrineQuarterHallSpec,
+    'shrine_south_row_4': _shrineQuarterHallSpec,
+    'shrine_south_row_5': _shrineQuarterHallSpec,
+    'shrine_south_row_6': _shrineQuarterHallSpec,
+    'shrine_south_row_7': _shrineQuarterHallSpec,
+    'shrine_south_row_8': _shrineQuarterHallSpec,
+    'shrine_south_row_9': _shrineQuarterHallSpec,
+    'shrine_south_row_10': _shrineQuarterHallSpec,
+    'shrine_south_row_11': _shrineQuarterHallSpec,
+    'shrine_south_row_12': _shrineQuarterHallSpec,
+    'shrine_south_row_3e': _shrineQuarterHallSpec,
+    'shrine_south_row_5_diag': _shrineQuarterHallSpec,
+    'shrine_south_row_5_nw': _shrineQuarterHallSpec,
+    'shrine_south_row_7_hut': _shrineQuarterHallSpec,
+    'shrine_south_row_11_copy': _shrineQuarterHallSpec,
+    'central_west_row_5': _centralMarketShopSpec,
+    'central_west_row_6': _centralMarketShopSpec,
+    'canal_east_row_3_copy2': _centralMarketShopSpec,
+    'canal_east_row_1_copy': _centralMarketShopSpec,
+    'canal_east_row_1_copy2': _centralMarketShopSpec,
+    'central_north_row_s1_copy': _centralMarketShopSpec,
+  };
 
   /// Procedural boat IDs replaced by sculpted Group G04 river & harbor craft.
   static const Set<String> replacedBoatIds = {
@@ -393,6 +649,80 @@ class TsumaCityPlan {
     'wall_amaterasu_west_bastion',
   };
 
+  /// Procedural foundations replaced by sculpted Group G08 Amaterasu wall-top
+  /// gatehouses, watchtowers, cloisters, turrets, and Tripo Batch 1 buildings.
+  static const Set<String> replacedFoundationIds = {
+    'temple_amaterasu_sun_rotunda',
+    'torii_east_gatehouse',
+    'temple_amaterasu_nw_mid_gate',
+    'temple_amaterasu_sw_gate',
+    'temple_amaterasu_nw_gate',
+    'temple_amaterasu_west_cloister',
+    'temple_east_watchtower',
+    'temple_amaterasu_sw_turret',
+    'temple_amaterasu_se_turret',
+    'temple_amaterasu_nw_stair_turret',
+    'shrine_fortunes_sanctuary',
+    'shrine_east_priest_hall',
+    'magistrate_watchtower',
+    'red_lotus_grand_hall',
+    'magistrate_main_hall',
+    'kakita_main_hall',
+    'red_lotus_mid_return',
+    'torii_wing_nw_front',
+    'torii_wing_nw_side',
+    'torii_wing_se_front',
+    'torii_wing_se_side',
+    'temple_amaterasu_north_annex1',
+    'temple_amaterasu_north_annex2',
+    'temple_amaterasu_north_annex3',
+    'temple_amaterasu_ne_village_b1',
+    'temple_amaterasu_ne_village_b2',
+    'temple_amaterasu_ne_village_b3',
+    'temple_amaterasu_ne_village_b4',
+    'temple_amaterasu_ne_village_b5',
+    'temple_amaterasu_east_hall',
+    'temple_amaterasu_se_outer_hall',
+    'ne_docks_warehouse_n',
+    'ne_docks_hut_m',
+    'ne_docks_warehouse_s',
+    'gate_of_duels_west_court_n',
+    'gate_of_duels_west_court_s',
+    'gate_of_duels_flank_n',
+    'gate_of_duels_east_wharf',
+    'gate_of_duels_court_pav',
+    'gate_of_duels_court_diag',
+    'gate_of_duels_west_court_n_copy',
+    'gate_of_duels_west_court_s_copy',
+    'gate_of_duels_court_diag_copy',
+    'shrine_west_approach_hall',
+    'shrine_moat_watch_w',
+    'shrine_moat_gate_hut',
+    'shrine_south_row_1',
+    'shrine_south_row_2',
+    'shrine_south_row_3',
+    'shrine_south_row_4',
+    'shrine_south_row_5',
+    'shrine_south_row_6',
+    'shrine_south_row_7',
+    'shrine_south_row_8',
+    'shrine_south_row_9',
+    'shrine_south_row_10',
+    'shrine_south_row_11',
+    'shrine_south_row_12',
+    'shrine_south_row_3e',
+    'shrine_south_row_5_diag',
+    'shrine_south_row_5_nw',
+    'shrine_south_row_7_hut',
+    'shrine_south_row_11_copy',
+    'central_west_row_5',
+    'central_west_row_6',
+    'canal_east_row_3_copy2',
+    'canal_east_row_1_copy',
+    'canal_east_row_1_copy2',
+    'central_north_row_s1_copy',
+  };
+
   /// Returns world-space `.glb` placements for sculpted Tsuma structures that
   /// replace their procedural blueprint placeholders.
   static List<
@@ -425,6 +755,7 @@ class TsumaCityPlan {
             double scaleZ,
           })
         >[];
+    const ws = TsumaTerrain.worldScale;
     for (final s in spans) {
       if (!replacedSpanIds.contains(s.id)) {
         continue;
@@ -451,70 +782,75 @@ class TsumaCityPlan {
         case 'bridge_gate_of_tsuma':
           assetPath = bridge001AssetPath;
           endSeat = 3.90;
-          scaleX = 1;
-          scaleY = 1;
-          scaleZ = 1;
+          scaleX = (spanLen + 1.0 * ws) / 32.60;
+          scaleY = 1.25;
+          scaleZ = ws;
         case 'bridge_gate_of_horizons':
           assetPath = bridge001AssetPath;
           endSeat = 3.90;
-          scaleX = (spanLen + 1.0) / 32.60;
-          scaleY = 0.96;
-          scaleZ = 0.92;
+          scaleX = (spanLen + 1.0 * ws) / 32.60;
+          scaleY = 0.96 * 1.22;
+          scaleZ = 0.92 * ws;
         case 'bridge_gate_of_duels':
           assetPath = bridge001AssetPath;
           endSeat = 3.90;
-          scaleX = (spanLen + 1.0) / 32.60;
-          scaleY = 0.95;
-          scaleZ = 0.96;
+          scaleX = (spanLen + 1.0 * ws) / 32.60;
+          scaleY = 0.95 * 1.22;
+          scaleZ = 0.96 * ws;
         case 'bridge_central_arched':
           assetPath = bridge002AssetPath;
           endSeat = 3.12;
-          scaleX = (spanLen - 2.6) / 24.40;
-          scaleY = 1;
-          scaleZ = (s.widthMeters + 0.6) / 5.80;
-          cx -= (dx / spanLen) * 1.2;
-          cz -= (dz / spanLen) * 1.2;
+          scaleX = (spanLen - 2.6 * ws) / 24.40;
+          scaleY = 1.22;
+          scaleZ = (s.widthMeters * ws + 0.6 * ws) / 5.80;
+          cx -= (dx / spanLen) * 1.2 * ws;
+          cz -= (dz / spanLen) * 1.2 * ws;
         case 'bridge_shrine_upper':
         case 'bridge_shrine_lower':
-        case 'bridge_little_khanbulak':
           assetPath = bridge002AssetPath;
           endSeat = 3.12;
-          scaleX = (spanLen - 0.4) / 24.40;
-          scaleY = 1;
-          scaleZ = (s.widthMeters + 0.6) / 5.80;
+          scaleX = (spanLen - 0.4 * ws) / 24.40;
+          scaleY = 1.22;
+          scaleZ = (s.widthMeters * ws + 0.6 * ws) / 5.80;
+        case 'bridge_little_khanbulak':
+          assetPath = bridge002AssetPath;
+          endSeat = 3.04;
+          scaleX = (spanLen - 0.4 * ws) / 24.40;
+          scaleY = 1.22;
+          scaleZ = (s.widthMeters * ws + 0.6 * ws) / 5.80;
         case 'bridge_east_basin_mid':
           assetPath = bridge008AssetPath;
           endSeat = 3.30;
-          scaleX = (spanLen + 1.4) / 26.80;
-          scaleY = 1;
-          scaleZ = (s.widthMeters + 0.6) / 5.80;
+          scaleX = (spanLen + 1.4 * ws) / 26.80;
+          scaleY = 1.22;
+          scaleZ = (s.widthMeters * ws + 0.6 * ws) / 5.80;
         case 'bridge_twin_upper':
         case 'bridge_twin_lower':
           assetPath = bridge009AssetPath;
           endSeat = 4.15;
-          scaleX = (spanLen + 1.0) / 25.80;
-          scaleY = 1;
-          scaleZ = (s.widthMeters + 1.0) / 6.50;
+          scaleX = (spanLen + 1.0 * ws) / 25.80;
+          scaleY = 1.28;
+          scaleZ = (s.widthMeters * ws + 1.0 * ws) / 6.50;
         case 'bridge_central_covered':
           assetPath = bridge011AssetPath;
           endSeat = 3.22;
-          scaleX = (spanLen - 0.2) / 25.80;
-          scaleY = 1;
-          scaleZ = (s.widthMeters + 1.0) / 6.50;
+          scaleX = (spanLen - 0.2 * ws) / 25.80;
+          scaleY = 1.28;
+          scaleZ = (s.widthMeters * ws + 1.0 * ws) / 6.50;
         case 'bridge_east_covered_arch':
           assetPath = bridge012AssetPath;
           endSeat = 5.95;
-          scaleX = (spanLen + 1.2) / 27.00;
-          scaleY = 1;
-          scaleZ = (s.widthMeters + 0.8) / 7.00;
+          scaleX = (spanLen + 1.2 * ws) / 27.00;
+          scaleY = 1.28;
+          scaleZ = (s.widthMeters * ws + 0.8 * ws) / 7.00;
         case 'bridge_waterwheel':
           assetPath = bridge013AssetPath;
           endSeat = 5.15;
-          scaleX = (spanLen - 3.2) / 30.50;
-          scaleY = 1;
-          scaleZ = (s.widthMeters + 0.8) / 7.80;
-          cx -= (dx / spanLen) * 5.6;
-          cz -= (dz / spanLen) * 5.6;
+          scaleX = (spanLen - 3.2 * ws) / 30.50;
+          scaleY = 1.28;
+          scaleZ = (s.widthMeters * ws + 0.8 * ws) / 7.80;
+          cx -= (dx / spanLen) * 5.6 * ws;
+          cz -= (dz / spanLen) * 5.6 * ws;
         default:
           continue;
       }
@@ -540,7 +876,7 @@ class TsumaCityPlan {
     const quayWallCopingZ = 3.200;
     const quayBastionCopingZ = 3.450;
     const quayStepsCopingZ = 3.1285;
-    const bastionTrimHalf = 1.25;
+    const bastionTrimHalf = 1.25 * ws;
 
     final quayCopingByWallId = <String, double>{};
     final stairBayByKey =
@@ -608,9 +944,9 @@ class TsumaCityPlan {
           y: quayCopingY + 0.14 - quayBastionCopingZ,
           z: pts[i].y,
           yaw: bastionYaw + math.pi,
-          scaleX: 1,
+          scaleX: ws,
           scaleY: 1,
-          scaleZ: 1,
+          scaleZ: ws,
         ));
       }
 
@@ -627,7 +963,7 @@ class TsumaCityPlan {
           continue;
         }
         final usableLen = len - trim;
-        final bayCount = math.max(1, (usableLen / 8.0).round());
+        final bayCount = math.max(1, (usableLen / (8.0 * ws)).round());
         final subLen = usableLen / bayCount;
         final segYaw = segYaws[i];
         final yaw = segYaw + math.pi;
@@ -671,7 +1007,7 @@ class TsumaCityPlan {
             yaw: yaw,
             scaleX: math.max(0.1, (subLen - 0.02) / 8),
             scaleY: 1,
-            scaleZ: 1,
+            scaleZ: ws,
           ));
         }
       }
@@ -685,7 +1021,8 @@ class TsumaCityPlan {
     const rusticJettyDeckZ = 2.9856;
     const defaultWharfDeckY = 0.88;
     const hubProudOffset = 0.03; // +3 cm proud at junctions/tips (0 z-fighting)
-    const hubHalf = 1.82;
+    const pierWidthScale = 1.20;
+    const hubHalf = 1.82 * pierWidthScale;
 
     void addWharfRun({
       required String id,
@@ -695,7 +1032,7 @@ class TsumaCityPlan {
       required double z1,
       required int bayCount,
       double deckY = defaultWharfDeckY,
-      double widthMeters = 3.2,
+      double widthMeters = 3.2 * pierWidthScale,
     }) {
       final dx = x1 - x0;
       final dz = z1 - z0;
@@ -735,9 +1072,9 @@ class TsumaCityPlan {
         y: deckY + hubProudOffset - wharfHeadDeckZ,
         z: z,
         yaw: yaw,
-        scaleX: 1,
+        scaleX: pierWidthScale,
         scaleY: 1,
-        scaleZ: 1,
+        scaleZ: pierWidthScale,
       ));
     }
 
@@ -766,8 +1103,8 @@ class TsumaCityPlan {
     final deckY14 = quayCopingByWallId['seawall_pagoda_peninsula']! - 0.51;
     final bay14 = stairBayByKey['seawall_pagoda_peninsula_s1_b0']!;
     final s15 = spanById['pier_peninsula_crossbar']!;
-    final x14a = bay14.x - bay14.wx * 0.25;
-    final z14a = bay14.z - bay14.wz * 0.25;
+    final x14a = bay14.x - bay14.wx * 0.25 * ws;
+    final z14a = bay14.z - bay14.wz * 0.25 * ws;
     final x15a = TsumaTerrain.mapUToX(s15.u0);
     final z15a = TsumaTerrain.mapVToZ(s15.v0);
     final x15b = TsumaTerrain.mapUToX(s15.u1);
@@ -776,8 +1113,8 @@ class TsumaCityPlan {
     final dz15 = z15b - z15a;
     final len15 = math.sqrt(dx15 * dx15 + dz15 * dz15);
     final yaw15 = -math.atan2(dz15, dx15);
-    final hub14X = x15a - 0.4;
-    final hub14Z = z15a + 0.6;
+    final hub14X = x15a - 0.4 * ws;
+    final hub14Z = z15a + 0.6 * ws;
     addWharfHead(
       name: 'tsuma_pier_peninsula_hub',
       x: hub14X,
@@ -803,7 +1140,7 @@ class TsumaCityPlan {
       z0: hub14Z + (dz15 / len15) * hubHalf,
       x1: x15b - (dx15 / len15) * hubHalf,
       z1: z15b - (dz15 / len15) * hubHalf,
-      bayCount: 3,
+      bayCount: 4,
       deckY: deckY14,
     );
     addWharfHead(
@@ -829,8 +1166,8 @@ class TsumaCityPlan {
     final dz17 = z17b - z17a;
     final len17 = math.sqrt(dx17 * dx17 + dz17 * dz17);
     final yaw17 = -math.atan2(dz17, dx17);
-    final hub17X = x17a + 0.7;
-    final hub17Z = z17a - 1.2;
+    final hub17X = x17a + 0.7 * ws;
+    final hub17Z = z17a - 1.2 * ws;
     addWharfHead(
       name: 'tsuma_pier_east_dogleg_hub',
       x: hub17X,
@@ -844,7 +1181,7 @@ class TsumaCityPlan {
       z0: hub17Z + (dz17 / len17) * hubHalf,
       x1: x17b - (dx17 / len17) * hubHalf,
       z1: z17b - (dz17 / len17) * hubHalf,
-      bayCount: 3,
+      bayCount: 4,
       deckY: deckY17,
     );
     final dist17 = rayToLineDist(
@@ -859,10 +1196,10 @@ class TsumaCityPlan {
     );
     addWharfRun(
       id: 'pier_east_dogleg_gangway',
-      x0: bay17.x - bay17.wx * 0.25,
-      z0: bay17.z - bay17.wz * 0.25,
-      x1: bay17.x + bay17.wx * (dist17 - 1.35),
-      z1: bay17.z + bay17.wz * (dist17 - 1.35),
+      x0: bay17.x - bay17.wx * 0.25 * ws,
+      z0: bay17.z - bay17.wz * 0.25 * ws,
+      x1: bay17.x + bay17.wx * (dist17 - 1.35 * pierWidthScale),
+      z1: bay17.z + bay17.wz * (dist17 - 1.35 * pierWidthScale),
       bayCount: 1,
       deckY: deckY17 - 0.02,
     );
@@ -910,7 +1247,7 @@ class TsumaCityPlan {
       z0: z19a,
       x1: x19b - (dx19 / len19) * hubHalf,
       z1: z19b - (dz19 / len19) * hubHalf,
-      bayCount: 2,
+      bayCount: 3,
     );
     addWharfHead(
       name: 'tsuma_pier_south_dockland_tip',
@@ -944,7 +1281,7 @@ class TsumaCityPlan {
       z0: z20a + (dz20 / len20) * hubHalf,
       x1: x20b - (dx20 / len20) * hubHalf,
       z1: z20b - (dz20 / len20) * hubHalf,
-      bayCount: 3,
+      bayCount: 4,
       deckY: deckY20,
     );
     final dist20 = rayToLineDist(
@@ -959,10 +1296,16 @@ class TsumaCityPlan {
     );
     addWharfRun(
       id: 'pier_east_inner_gangway',
-      x0: bay20.x - bay20.wx * 0.32,
-      z0: bay20.z - bay20.wz * 0.32,
-      x1: bay20.x + bay20.wx * (dist20 - 1.35) + bay20.ax * 0.18,
-      z1: bay20.z + bay20.wz * (dist20 - 1.35) + bay20.az * 0.18,
+      x0: bay20.x - bay20.wx * 0.32 * ws,
+      z0: bay20.z - bay20.wz * 0.32 * ws,
+      x1:
+          bay20.x +
+          bay20.wx * (dist20 - 1.35 * pierWidthScale) +
+          bay20.ax * 0.18,
+      z1:
+          bay20.z +
+          bay20.wz * (dist20 - 1.35 * pierWidthScale) +
+          bay20.az * 0.18,
       bayCount: 1,
       deckY: deckY20 - 0.02,
     );
@@ -974,8 +1317,7 @@ class TsumaCityPlan {
       deckY: deckY20,
     );
 
-    // #016: North Harbor Torii Skiff Jetty (parallel to s1_b0 under Torii gate,
-    // bridged to Step 2 at -0.47 m via a cedar landing apron aligned waterward)
+    // #016: North Harbor Torii Skiff Jetty
     final s16 = spanById['pier_north_torii']!;
     final x16a = TsumaTerrain.mapUToX(s16.u0);
     final z16a = TsumaTerrain.mapVToZ(s16.v0);
@@ -991,27 +1333,27 @@ class TsumaCityPlan {
       ..add((
         name: 'tsuma_${s16.id}',
         assetPath: pierRusticJettyAssetPath,
-        x: bay16.x + bay16.wx * 2.85 + bay16.ax * 1.2,
+        x: bay16.x + bay16.wx * 2.85 * ws + bay16.ax * 1.2 * ws,
         y: jettyDeckY16 - rusticJettyDeckZ,
-        z: bay16.z + bay16.wz * 2.85 + bay16.az * 1.2,
+        z: bay16.z + bay16.wz * 2.85 * ws + bay16.az * 1.2 * ws,
         yaw: bay16.segYaw,
         scaleX: len16 / 11.6,
         scaleY: 1,
-        scaleZ: s16.widthMeters / 3.1,
+        scaleZ: (s16.widthMeters * pierWidthScale) / 3.1,
       ))
       ..add((
         name: 'tsuma_${s16.id}_stair_apron',
         assetPath: pierWharfSpanAssetPath,
-        x: bay16.x + bay16.wx * 0.58,
+        x: bay16.x + bay16.wx * 0.58 * ws,
         y: jettyDeckY16 - 0.02 - wharfSpanDeckZ,
-        z: bay16.z + bay16.wz * 0.58,
+        z: bay16.z + bay16.wz * 0.58 * ws,
         yaw: bay16.segYaw,
-        scaleX: 3.6 / 8,
+        scaleX: (3.6 * ws) / 8,
         scaleY: 1,
-        scaleZ: 1.75 / 3.2,
+        scaleZ: 1.75 * pierWidthScale / 3.2,
       ));
 
-    // #021: SW Outer River Skiff Jetty (grounded firmly on dry SW riverbank)
+    // #021: SW Outer River Skiff Jetty
     final s21 = spanById['pier_sw_outer_dock']!;
     final x21a = TsumaTerrain.mapUToX(s21.u0);
     final z21a = TsumaTerrain.mapVToZ(s21.v0);
@@ -1029,7 +1371,7 @@ class TsumaCityPlan {
       yaw: -math.atan2(dz21, dx21),
       scaleX: len21 / 11.6,
       scaleY: 1,
-      scaleZ: s21.widthMeters / 3.1,
+      scaleZ: (s21.widthMeters * pierWidthScale) / 3.1,
     ));
 
     // -------------------------------------------------------------------------
@@ -1053,8 +1395,8 @@ class TsumaCityPlan {
         ),
         'boat_peninsula_south_skiff' => (
           assetPath: boatMerchantSailAssetPath,
-          x: -135.65,
-          z: -195.95,
+          x: -135.65 * ws,
+          z: -195.95 * ws,
           yaw: -0.322,
           scaleX: 10.5 / 13.5,
           scaleY: 0.78,
@@ -1098,8 +1440,8 @@ class TsumaCityPlan {
         ),
         'boat_east_inner_basin' => (
           assetPath: boatHarborLighterAssetPath,
-          x: 32.0,
-          z: -125.0,
+          x: 32.0 * ws,
+          z: -125.0 * ws,
           yaw: -0.265,
           scaleX: 1.0,
           scaleY: 1.0,
@@ -1131,6 +1473,7 @@ class TsumaCityPlan {
     // -------------------------------------------------------------------------
     // GROUP G05: TORII, ESTATE GATES & CITY GATES (#032-#048, grade Y + skirts)
     // -------------------------------------------------------------------------
+    const gs = 1.28;
     for (final gate in gates) {
       if (!replacedGateIds.contains(gate.id)) {
         continue;
@@ -1138,15 +1481,15 @@ class TsumaCityPlan {
       final gx = TsumaTerrain.mapUToX(gate.u);
       final gz = TsumaTerrain.mapVToZ(gate.v);
       final baseX = switch (gate.id) {
-        'gate_west_inner_lane' => gx + 0.8,
-        'torii_shrine_fortunes' => gx + 3.2,
-        'gate_academy_west' => gx - 0.5,
+        'gate_west_inner_lane' => gx + 0.8 * ws,
+        'torii_shrine_fortunes' => gx + 3.2 * ws,
+        'gate_academy_west' => gx - 0.5 * ws,
         _ => gx,
       };
       final baseZ = switch (gate.id) {
-        'gate_west_inner_lane' => gz + 1.4,
-        'torii_shrine_fortunes' => gz + 2.4,
-        'gate_academy_west' => gz + 2.4,
+        'gate_west_inner_lane' => gz + 1.4 * ws,
+        'torii_shrine_fortunes' => gz + 2.4 * ws,
+        'gate_academy_west' => gz + 2.4 * ws,
         _ => gz,
       };
       final gy = sampleGroundY(baseX, baseZ);
@@ -1164,9 +1507,27 @@ class TsumaCityPlan {
           gy,
           (quayCopingByWallId['seawall_north_harbor_quay'] ?? gy) - 0.02,
         ),
+        'gate_red_lotus_south' => () {
+          final c = math.cos(gate.yawRadians);
+          final s = math.sin(gate.yawRadians);
+          var maxY = gy;
+          for (final (lx, lz) in const [
+            (-10.8, -4.2),
+            (10.8, -4.2),
+            (-10.8, 4.2),
+            (10.8, 4.2),
+            (-10.8, 0.0),
+            (10.8, 0.0),
+          ]) {
+            final wx = baseX + lx * c - lz * s;
+            final wz = baseZ + lx * s + lz * c;
+            final sy = sampleGroundY(wx, wz);
+            if (sy > maxY) maxY = sy;
+          }
+          return maxY + 0.08;
+        }(),
         _ => gy,
       };
-      final toriiScale = TsumaAmaterasuLayout.activeToriiVariant.scale;
       final spec = switch (gate.id) {
         'torii_amaterasu_1' ||
         'torii_amaterasu_2' ||
@@ -1175,94 +1536,94 @@ class TsumaCityPlan {
         'torii_amaterasu_5' ||
         'torii_amaterasu_6' ||
         'torii_amaterasu_7' => (
-          assetPath: toriiAmaterasuAssetPath,
-          scaleX: toriiScale,
-          scaleY: toriiScale,
-          scaleZ: toriiScale,
+          assetPath: toriiAmaterasuWideAssetPath,
+          scaleX: TsumaAmaterasuLayout.toriiWideScaleX,
+          scaleY: TsumaAmaterasuLayout.toriiWideScaleY,
+          scaleZ: TsumaAmaterasuLayout.toriiWideScaleZ,
         ),
         'torii_amaterasu_east' => (
           assetPath: toriiAmaterasuAssetPath,
-          scaleX: 6.0 / 6.4,
-          scaleY: 5.8 / 6.2,
-          scaleZ: 1.0,
+          scaleX: (6.0 / 6.4) * ws,
+          scaleY: (5.8 / 6.2) * ws,
+          scaleZ: ws,
         ),
         'torii_shrine_fortunes' => (
           assetPath: toriiVermilionAssetPath,
-          scaleX: 1.0,
-          scaleY: 1.0,
-          scaleZ: 1.0,
+          scaleX: gs,
+          scaleY: gs,
+          scaleZ: gs,
         ),
         'torii_north_harbor' => (
           assetPath: toriiVermilionAssetPath,
-          scaleX: 1.0,
-          scaleY: 5.2 / 5.6,
-          scaleZ: 1.0,
+          scaleX: gs,
+          scaleY: (5.2 / 5.6) * gs,
+          scaleZ: gs,
         ),
         'gate_of_tsuma_portal' => (
           assetPath: gateOfTsumaAssetPath,
-          scaleX: 1.0,
-          scaleY: 1.0,
-          scaleZ: 1.0,
+          scaleX: gs,
+          scaleY: gs,
+          scaleZ: gs,
         ),
         'gate_west_inner_lane' => (
           assetPath: gateKabukimonLaneAssetPath,
-          scaleX: 1.0,
-          scaleY: 1.0,
-          scaleZ: 1.0,
+          scaleX: gs,
+          scaleY: gs,
+          scaleZ: gs,
         ),
         'gate_of_horizons_portal' => (
           assetPath: gateGorgeWatchAssetPath,
-          scaleX: 1.0,
-          scaleY: 8.2 / 9.2,
-          scaleZ: 5.2 / 6.0,
+          scaleX: gs,
+          scaleY: (8.2 / 9.2) * gs,
+          scaleZ: (5.2 / 6.0) * gs,
         ),
         'gate_of_duels_portal' => (
           assetPath: gateGorgeWatchAssetPath,
-          scaleX: 1.0,
-          scaleY: 8.8 / 9.2,
-          scaleZ: 5.0 / 6.0,
+          scaleX: gs,
+          scaleY: (8.8 / 9.2) * gs,
+          scaleZ: (5.0 / 6.0) * gs,
         ),
         'gate_magistrate_main' => (
           assetPath: gateEstateNagayamonAssetPath,
-          scaleX: 1.0,
-          scaleY: 1.0,
-          scaleZ: 1.0,
+          scaleX: gs,
+          scaleY: gs,
+          scaleZ: gs,
         ),
         'gate_kakita_se' => (
           assetPath: gateEstateNagayamonAssetPath,
-          scaleX: 13.8 / 16.5,
-          scaleY: 1.0,
-          scaleZ: 0.96,
+          scaleX: (13.8 / 16.5) * gs,
+          scaleY: gs,
+          scaleZ: 0.96 * gs,
         ),
         'gate_red_lotus_south' => (
           assetPath: gateRedLotusAssetPath,
-          scaleX: 1.0,
-          scaleY: 1.0,
-          scaleZ: 1.0,
+          scaleX: gs,
+          scaleY: gs,
+          scaleZ: gs,
         ),
         'gate_academy_west' => (
           assetPath: gateCompoundYakuimonAssetPath,
-          scaleX: 1.0,
-          scaleY: 1.0,
-          scaleZ: 4.4 / 5.4,
+          scaleX: gs,
+          scaleY: gs,
+          scaleZ: (4.4 / 5.4) * gs,
         ),
         'gate_academy_south' => (
           assetPath: gateCompoundYakuimonAssetPath,
-          scaleX: 9.0 / 9.5,
-          scaleY: 6.4 / 6.8,
-          scaleZ: 4.2 / 5.4,
+          scaleX: (9.0 / 9.5) * gs,
+          scaleY: (6.4 / 6.8) * gs,
+          scaleZ: (4.2 / 5.4) * gs,
         ),
         'gate_se_docks_arch' => (
           assetPath: gateCompoundYakuimonAssetPath,
-          scaleX: 8.2 / 9.5,
-          scaleY: 5.8 / 6.8,
-          scaleZ: 3.8 / 5.4,
+          scaleX: (8.2 / 9.5) * gs,
+          scaleY: (5.8 / 6.8) * gs,
+          scaleZ: (3.8 / 5.4) * gs,
         ),
         _ => (
           assetPath: gateCompoundYakuimonAssetPath,
-          scaleX: 1.0,
-          scaleY: 1.0,
-          scaleZ: 1.0,
+          scaleX: gs,
+          scaleY: gs,
+          scaleZ: gs,
         ),
       };
       placements.add((
@@ -1279,317 +1640,954 @@ class TsumaCityPlan {
     }
 
     // -------------------------------------------------------------------------
-    // GROUP G07: 100% TRIPO KIRIKOMI-HAGI RETAINING WALL BASES (AMATERASU)
-    // Phase 1 retaining bases only (flat coping; Phase 2 top walls stay
-    // strictly separate). Top outer coping lip sits 1.11 * depthScale outward
-    // from mesh origin along local -Z (and +X on RW-03 corners).
+    // GROUP G07 + G08: TEMPLE TO AMATERASU (1.35x GRAND 66-PIECE LAYOUT)
+    // All outer walls stand freestanding on flat L0 (3.80 m -> 15.95 m) with
+    // double-battered white shikkui bases visible inside C1/C2/C3/C4 & outside.
+    // Only P1 rises as an elevated inner masonry structure (3.80 m -> 13.00 m).
     // -------------------------------------------------------------------------
     const yawSw = TsumaAmaterasuLayout.yawForward;
     const yawNw = TsumaAmaterasuLayout.yawForward + math.pi * 0.5;
     const yawNe = TsumaAmaterasuLayout.yawForward + math.pi;
     const yawSe = TsumaAmaterasuLayout.yawForward - math.pi * 0.5;
-    const copingLipOffset = 1.11;
-    const cornerHalfBase = 3.29;
-    const cornerTrim = 0.012;
-    const bayGap = 0.012;
+    const l0Y = TsumaAmaterasuLayout.level0Y; // 3.80
+    const l2Y = TsumaAmaterasuLayout.level2Y; // 13.00
+    const outerTopY = TsumaAmaterasuLayout.outerBaseTopY; // 10.01
 
-    void addIshigakiCorner({
+    void addModelBaseFR({
       required String id,
-      required double f,
-      required double r,
-      required double baseY,
+      required String assetPath,
+      required double baseF,
+      required double baseR,
+      required double y,
       required double yaw,
-      required double heightScale,
-      required double depthScale,
+      double scaleX = ws,
+      double scaleY = ws,
+      double scaleZ = ws,
     }) {
-      final xz = TsumaAmaterasuLayout.frToXZ(f, r);
+      final xz = TsumaAmaterasuLayout.baseFRToXZ(baseF, baseR);
       placements.add((
         name: 'tsuma_amaterasu_$id',
-        assetPath: shikkuiCornerOuterAssetPath,
+        assetPath: assetPath,
         x: xz.x,
-        y: baseY + 0.01,
+        y: y,
         z: xz.z,
         yaw: yaw,
-        scaleX: depthScale,
-        scaleY: heightScale,
-        scaleZ: depthScale,
+        scaleX: scaleX,
+        scaleY: scaleY,
+        scaleZ: scaleZ,
       ));
     }
 
-    void addIshigakiRun({
+    void addFreestandingOuterRun({
       required String id,
-      required double f0,
-      required double r0,
-      required double f1,
-      required double r1,
-      required double baseY,
+      required double baseF0,
+      required double baseR0,
+      required double baseF1,
+      required double baseR1,
       required double yaw,
-      required double heightScale,
-      required double depthScale,
-      bool startWithVariantB = false,
+      required List<String> topAssets,
+      double topTrimStartBase = 0,
+      double topTrimEndBase = 0,
     }) {
+      final baseDf = baseF1 - baseF0;
+      final baseDr = baseR1 - baseR0;
+      final baseSpan = math.sqrt(baseDf * baseDf + baseDr * baseDr);
+      final df = baseDf * ws;
+      final dr = baseDr * ws;
+      final span = math.sqrt(df * df + dr * dr);
+      final count = topAssets.length;
+      if (count == 0 || span < 0.5) {
+        return;
+      }
+      final dirF = baseSpan > 1e-6 ? baseDf / baseSpan : 0.0;
+      final dirR = baseSpan > 1e-6 ? baseDr / baseSpan : 0.0;
+      final topF0 = baseF0 + dirF * topTrimStartBase;
+      final topR0 = baseR0 + dirR * topTrimStartBase;
+      final topF1 = baseF1 - dirF * topTrimEndBase;
+      final topR1 = baseR1 - dirR * topTrimEndBase;
+      final topDf = topF1 - topF0;
+      final topDr = topR1 - topR0;
+      final topSpan = math.sqrt(topDf * topDf + topDr * topDr) * ws;
+
+      final subLen = span / count;
+      final bayScaleX = math.max(0.1, (subLen - 0.018) / 8.0);
+      final topBayScaleX = math.max(0.1, (topSpan / count - 0.018) / 8.0);
+      for (var bay = 0; bay < count; bay++) {
+        final tm = (bay + 0.5) / count;
+        final bf = baseF0 + baseDf * tm;
+        final br = baseR0 + baseDr * tm;
+        final xz = TsumaAmaterasuLayout.baseFRToXZ(bf, br);
+        final topBf = topF0 + topDf * tm;
+        final topBr = topR0 + topDr * tm;
+        final topXz = TsumaAmaterasuLayout.baseFRToXZ(topBf, topBr);
+        placements
+          ..add((
+            name: 'tsuma_amaterasu_outer_base_${id}_b$bay',
+            assetPath: bay.isOdd
+                ? shikkuiFreestandingBAssetPath
+                : shikkuiFreestandingAAssetPath,
+            x: xz.x,
+            y: l0Y,
+            z: xz.z,
+            yaw: yaw,
+            scaleX: bayScaleX,
+            scaleY: ws,
+            scaleZ: ws,
+          ))
+          ..add((
+            name: 'tsuma_amaterasu_w1_${id}_b$bay',
+            assetPath: topAssets[bay],
+            x: topXz.x,
+            y: outerTopY,
+            z: topXz.z,
+            yaw: yaw,
+            scaleX: topBayScaleX,
+            scaleY: ws,
+            scaleZ: ws,
+          ));
+      }
+    }
+
+    // 1. Enclosed 4-Sided Freestanding Outer Wall Corners & Straight Runs.
+    addModelBaseFR(
+      id: 'outer_corner_sw_nw',
+      assetPath: shikkuiFreestandingCornerAssetPath,
+      baseF: TsumaAmaterasuLayout.w2LBaseF,
+      baseR: TsumaAmaterasuLayout.w1BaseR,
+      y: l0Y,
+      yaw: yawNw,
+    );
+    addModelBaseFR(
+      id: 'w1_corner_sw_nw',
+      assetPath: amaterasuW103GalleryCornerAssetPath,
+      baseF: TsumaAmaterasuLayout.w2LBaseF,
+      baseR: TsumaAmaterasuLayout.w1BaseR,
+      y: outerTopY,
+      yaw: yawNw,
+    );
+    addModelBaseFR(
+      id: 'outer_corner_nw_ne',
+      assetPath: shikkuiFreestandingCornerAssetPath,
+      baseF: TsumaAmaterasuLayout.w4BaseF,
+      baseR: TsumaAmaterasuLayout.w1BaseR,
+      y: l0Y,
+      yaw: yawNe,
+    );
+    addModelBaseFR(
+      id: 'w1_corner_nw_ne',
+      assetPath: amaterasuW103GalleryCornerAssetPath,
+      baseF: TsumaAmaterasuLayout.w4BaseF,
+      baseR: TsumaAmaterasuLayout.w1BaseR,
+      y: outerTopY,
+      yaw: yawNe,
+    );
+    addModelBaseFR(
+      id: 'outer_corner_sw_se',
+      assetPath: shikkuiFreestandingCornerAssetPath,
+      baseF: TsumaAmaterasuLayout.w2RBaseF,
+      baseR: TsumaAmaterasuLayout.w3BaseR,
+      y: l0Y,
+      yaw: yawSw,
+    );
+    addModelBaseFR(
+      id: 'w1_corner_sw_se',
+      assetPath: amaterasuW103GalleryCornerAssetPath,
+      baseF: TsumaAmaterasuLayout.w2RBaseF,
+      baseR: TsumaAmaterasuLayout.w3BaseR,
+      y: outerTopY,
+      yaw: yawSw,
+    );
+    addModelBaseFR(
+      id: 'outer_corner_ne_se',
+      assetPath: shikkuiFreestandingCornerAssetPath,
+      baseF: TsumaAmaterasuLayout.w4BaseF,
+      baseR: TsumaAmaterasuLayout.w3BaseR,
+      y: l0Y,
+      yaw: yawSe,
+    );
+    addModelBaseFR(
+      id: 'w1_corner_ne_se',
+      assetPath: amaterasuW103GalleryCornerAssetPath,
+      baseF: TsumaAmaterasuLayout.w4BaseF,
+      baseR: TsumaAmaterasuLayout.w3BaseR,
+      y: outerTopY,
+      yaw: yawSe,
+    );
+
+    // W1 NW Outer Wall (split cleanly around G1 3-Piece Corner Belfry).
+    addModelBaseFR(
+      id: 'w1_nw_belfry_gate',
+      assetPath: amaterasuW107NwBelfry3PieceAssetPath,
+      baseF: -20,
+      baseR: TsumaAmaterasuLayout.w1BaseR,
+      y: l0Y,
+      yaw: yawNw,
+    );
+    addFreestandingOuterRun(
+      id: 'w1_south',
+      baseF0: TsumaAmaterasuLayout.w2LBaseF + 2.52,
+      baseR0: TsumaAmaterasuLayout.w1BaseR,
+      baseF1: -25.06,
+      baseR1: TsumaAmaterasuLayout.w1BaseR,
+      yaw: yawNw,
+      topTrimStartBase: 0.80,
+      topAssets: const [
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+      ],
+    );
+    addFreestandingOuterRun(
+      id: 'w1_north',
+      baseF0: -14.94,
+      baseR0: TsumaAmaterasuLayout.w1BaseR,
+      baseF1: TsumaAmaterasuLayout.w4BaseF - 2.52,
+      baseR1: TsumaAmaterasuLayout.w1BaseR,
+      yaw: yawNw,
+      topTrimEndBase: 0.80,
+      topAssets: const [
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+      ],
+    );
+
+    // W2L SW-NW Outer Wall -> G2 Mid Gatehouse -> Endcap before T4.
+    addFreestandingOuterRun(
+      id: 'w2l_west',
+      baseF0: TsumaAmaterasuLayout.w2LBaseF,
+      baseR0: TsumaAmaterasuLayout.w1BaseR + 2.52,
+      baseF1: TsumaAmaterasuLayout.w2LBaseF,
+      baseR1: -21.52,
+      yaw: yawSw,
+      topTrimStartBase: 0.80,
+      topAssets: const [
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+      ],
+    );
+    addModelBaseFR(
+      id: 'outer_base_g2_mid_gate',
+      assetPath: shikkuiFreestandingAAssetPath,
+      baseF: TsumaAmaterasuLayout.w2LBaseF,
+      baseR: -17,
+      y: l0Y,
+      yaw: yawSw,
+      scaleX: (9.0 / 8.0) * ws,
+    );
+    addModelBaseFR(
+      id: 'w1_nw_mid_gate',
+      assetPath: amaterasuW106NwMidGateAssetPath,
+      baseF: TsumaAmaterasuLayout.w2LBaseF,
+      baseR: -17,
+      y: outerTopY,
+      yaw: yawSw,
+    );
+    addModelBaseFR(
+      id: 'outer_base_w2l_endcap',
+      assetPath: shikkuiFreestandingAAssetPath,
+      baseF: TsumaAmaterasuLayout.w2LBaseF,
+      baseR: -10.46,
+      y: l0Y,
+      yaw: yawSw,
+      scaleX: 0.49 * ws,
+    );
+    addModelBaseFR(
+      id: 'w1_endcap_w2l_stair',
+      assetPath: amaterasuW104GalleryEndcapAssetPath,
+      baseF: TsumaAmaterasuLayout.w2LBaseF,
+      baseR: -10.46,
+      y: outerTopY,
+      yaw: yawSw,
+    );
+
+    // W2R SW-SE Outer Wall: Endcap -> G3 SW Gatehouse (+S4) -> W2R east.
+    addModelBaseFR(
+      id: 'outer_base_w2r_endcap',
+      assetPath: shikkuiFreestandingAAssetPath,
+      baseF: TsumaAmaterasuLayout.w2RBaseF,
+      baseR: 10.56,
+      y: l0Y,
+      yaw: yawSw,
+      scaleX: 0.49 * ws,
+    );
+    addModelBaseFR(
+      id: 'w1_endcap_w2r_stair',
+      assetPath: amaterasuW104GalleryEndcapAssetPath,
+      baseF: TsumaAmaterasuLayout.w2RBaseF,
+      baseR: 10.56,
+      y: outerTopY,
+      yaw: yawSw + math.pi,
+    );
+    addModelBaseFR(
+      id: 'outer_base_g3_sw_gate',
+      assetPath: shikkuiFreestandingAAssetPath,
+      baseF: TsumaAmaterasuLayout.w2RBaseF,
+      baseR: 16.62,
+      y: l0Y,
+      yaw: yawSw,
+      scaleX: (7.9 / 8.0) * ws,
+    );
+    addModelBaseFR(
+      id: 'w1_sw_gatehouse',
+      assetPath: amaterasuW105SwGatehouseAssetPath,
+      baseF: TsumaAmaterasuLayout.w2RBaseF,
+      baseR: 17,
+      y: outerTopY,
+      yaw: yawSw,
+    );
+    // S4 Exterior SW Wall Stair (A-04) ascending -R -> +R along outer W2R face.
+    addModelBaseFR(
+      id: 'w1_sw_exterior_stair_a04',
+      assetPath: stairAmaterasuBaseAssetPath,
+      baseF: -46.30,
+      baseR: 25,
+      y: l0Y,
+      yaw: yawSe,
+      scaleX: (2.70 * ws) / 3.40,
+      scaleZ: (10.0 * ws) / 6.40,
+    );
+    addFreestandingOuterRun(
+      id: 'w2r_east',
+      baseF0: TsumaAmaterasuLayout.w2RBaseF,
+      baseR0: 20.64,
+      baseF1: TsumaAmaterasuLayout.w2RBaseF,
+      baseR1: TsumaAmaterasuLayout.w3BaseR - 2.52,
+      yaw: yawSw,
+      topTrimEndBase: 0.80,
+      topAssets: const [
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+      ],
+    );
+
+    // W3 SE Outer Wall -> K1 SE Keep before East Corner -> Corner stub.
+    addFreestandingOuterRun(
+      id: 'w3_south',
+      baseF0: TsumaAmaterasuLayout.w2RBaseF + 2.52,
+      baseR0: TsumaAmaterasuLayout.w3BaseR,
+      baseF1: 17.56,
+      baseR1: TsumaAmaterasuLayout.w3BaseR,
+      yaw: yawSe,
+      topTrimStartBase: 0.80,
+      topAssets: const [
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+      ],
+    );
+    addModelBaseFR(
+      id: 'w1_se_keep',
+      assetPath: amaterasuW109SeKeepAssetPath,
+      baseF: 23.5,
+      baseR: TsumaAmaterasuLayout.w3BaseR,
+      y: l0Y,
+      yaw: yawSe,
+    );
+    addFreestandingOuterRun(
+      id: 'w3_corner_stub',
+      baseF0: 29.44,
+      baseR0: TsumaAmaterasuLayout.w3BaseR,
+      baseF1: TsumaAmaterasuLayout.w4BaseF - 2.52,
+      baseR1: TsumaAmaterasuLayout.w3BaseR,
+      yaw: yawSe,
+      topTrimEndBase: 0.80,
+      topAssets: const [amaterasuW101GalleryStraightAssetPath],
+    );
+
+    // W4W -> Centered G4 (open L0 walk-through) -> W4E -> Short Corner W4S.
+    addFreestandingOuterRun(
+      id: 'w4_west',
+      baseF0: TsumaAmaterasuLayout.w4BaseF,
+      baseR0: TsumaAmaterasuLayout.w1BaseR + 2.52,
+      baseF1: TsumaAmaterasuLayout.w4BaseF,
+      baseR1: 4.50,
+      yaw: yawNe,
+      topTrimStartBase: 0.80,
+      topAssets: const [
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+      ],
+    );
+    // Flanking L0 masonry piers leaving rBase in [6.3..11.7] open under G4.
+    addModelBaseFR(
+      id: 'outer_pier_g4_w',
+      assetPath: shikkuiFreestandingAAssetPath,
+      baseF: TsumaAmaterasuLayout.w4BaseF,
+      baseR: 5.40,
+      y: l0Y,
+      yaw: yawNe,
+      scaleX: 0.22 * ws,
+    );
+    addModelBaseFR(
+      id: 'outer_pier_g4_e',
+      assetPath: shikkuiFreestandingAAssetPath,
+      baseF: TsumaAmaterasuLayout.w4BaseF,
+      baseR: 12.60,
+      y: l0Y,
+      yaw: yawNe,
+      scaleX: 0.22 * ws,
+    );
+    addModelBaseFR(
+      id: 'w1_east_portal_gate',
+      assetPath: amaterasuW108EastPortalGateAssetPath,
+      baseF: TsumaAmaterasuLayout.w4BaseF,
+      baseR: 9,
+      y: outerTopY,
+      yaw: yawNe,
+    );
+    addFreestandingOuterRun(
+      id: 'w4_east',
+      baseF0: TsumaAmaterasuLayout.w4BaseF,
+      baseR0: 13.50,
+      baseF1: TsumaAmaterasuLayout.w4BaseF,
+      baseR1: 55,
+      yaw: yawNe,
+      topAssets: const [
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+        amaterasuW102GalleryDoorwayAssetPath,
+        amaterasuW101GalleryStraightAssetPath,
+      ],
+    );
+    addFreestandingOuterRun(
+      id: 'w4_short_corner',
+      baseF0: TsumaAmaterasuLayout.w4BaseF,
+      baseR0: 55.02,
+      baseF1: TsumaAmaterasuLayout.w4BaseF,
+      baseR1: TsumaAmaterasuLayout.w3BaseR - 2.52,
+      yaw: yawNe,
+      topTrimEndBase: 0.80,
+      topAssets: const [amaterasuW101GalleryStraightAssetPath],
+    );
+
+    // 2. Elevated Inner Structure P1 (L0 = 3.80 -> L2 = 13.00 m).
+    const p1HeightScale = (l2Y - l0Y) / 4.60; // 2.00
+    const p1DepthScale = 0.72 * ws; // 0.972
+    const p1Inward = 1.11 * p1DepthScale;
+    const p1CornerHalf = 3.29 * p1DepthScale;
+    const p1CornerTrim = 0.015;
+    const p1FSw = TsumaAmaterasuLayout.p1FMin + p1Inward;
+    const p1FNe = TsumaAmaterasuLayout.p1FMax - p1Inward;
+    const p1RNw = TsumaAmaterasuLayout.p1RMin + p1Inward;
+    const p1RSe = TsumaAmaterasuLayout.p1RMax - p1Inward;
+
+    void addP1Corner(String id, double f, double r, double yaw) {
+      final xz = TsumaAmaterasuLayout.frToXZ(f, r);
+      placements.add((
+        name: 'tsuma_amaterasu_p1_corner_$id',
+        assetPath: shikkuiCornerOuterAssetPath,
+        x: xz.x,
+        y: l0Y,
+        z: xz.z,
+        yaw: yaw,
+        scaleX: p1DepthScale,
+        scaleY: p1HeightScale,
+        scaleZ: p1DepthScale,
+      ));
+    }
+
+    void addP1Run(
+      String id,
+      double f0,
+      double r0,
+      double f1,
+      double r1,
+      double yaw,
+    ) {
       final df = f1 - f0;
       final dr = r1 - r0;
       final span = math.sqrt(df * df + dr * dr);
       if (span < 0.5) {
         return;
       }
-      final bayCount = math.max(1, (span / 7.2).round());
+      final bayCount = math.max(1, (span / (7.2 * ws)).round());
       final subLen = span / bayCount;
-      final bayScaleX = math.max(0.1, (subLen - bayGap) / 8.0);
+      final bayScaleX = math.max(0.1, (subLen - 0.015) / 8.0);
       for (var bay = 0; bay < bayCount; bay++) {
         final tm = (bay + 0.5) / bayCount;
         final xz = TsumaAmaterasuLayout.frToXZ(f0 + df * tm, r0 + dr * tm);
-        final useVariantB =
-            subLen >= 6.0 && (startWithVariantB ? bay.isEven : bay.isOdd);
         placements.add((
-          name: 'tsuma_amaterasu_${id}_b$bay',
-          assetPath: useVariantB
+          name: 'tsuma_amaterasu_p1_${id}_b$bay',
+          assetPath: bay.isOdd
               ? shikkuiStraightBAssetPath
               : shikkuiStraightAAssetPath,
           x: xz.x,
-          y: baseY,
+          y: l0Y,
           z: xz.z,
           yaw: yaw,
           scaleX: bayScaleX,
-          scaleY: heightScale,
-          scaleZ: depthScale,
+          scaleY: p1HeightScale,
+          scaleZ: p1DepthScale,
         ));
       }
     }
 
-    // Level 1 Lower Stonework #1
-    // (heightScale = 1.0, depthScale = 1.0 -> 4.40 m coping at 8.52 m).
-    const l1HeightScale = 1.0;
-    const l1DepthScale = 1.0;
-    const l1BaseY = 3.92;
-    const l1Inward = copingLipOffset * l1DepthScale; // 1.11
-    const l1CornerHalf = cornerHalfBase * l1DepthScale; // 3.29
-    const l1FSw = TsumaAmaterasuLayout.l1FMin + l1Inward; // -34.79
-    const l1RSe = TsumaAmaterasuLayout.l1RMax - l1Inward; // +49.39
-    const l1RNw = TsumaAmaterasuLayout.l1NwRMin + l1Inward; // -43.69
-    const l1FNeSe = 33.0;
-    const l1FNeNw = TsumaAmaterasuLayout.l1NwFMax - l1Inward; // +23.39
+    addP1Corner('sw_nw', p1FSw, p1RNw, yawNw);
+    addP1Corner('sw_se', p1FSw, p1RSe, yawSw);
+    addP1Corner('ne_nw', p1FNe, p1RNw, yawNe);
+    addP1Corner('ne_se', p1FNe, p1RSe, yawSe);
 
-    addIshigakiCorner(
-      id: 'l1_corner_sw_se',
-      f: l1FSw,
-      r: l1RSe,
-      baseY: l1BaseY,
+    const s1ClearHalf = TsumaAmaterasuLayout.giantStairOuterHalfR + 0.08;
+    const s2CenterF = TsumaAmaterasuLayout.s2BaseF * ws;
+    const s2ClearHalf =
+        (TsumaAmaterasuLayout.s2TreadWidth * 0.5 +
+            TsumaAmaterasuLayout.s2CurbWidth) +
+        0.08;
+    const s3CenterF = TsumaAmaterasuLayout.s3BaseF * ws;
+    const s3ClearHalf =
+        (TsumaAmaterasuLayout.s3TreadWidth * 0.5 +
+            TsumaAmaterasuLayout.s3CurbWidth) +
+        0.08;
+
+    addP1Run(
+      'sw_nw',
+      p1FSw,
+      p1RNw + p1CornerHalf + p1CornerTrim,
+      p1FSw,
+      -s1ClearHalf,
+      yawSw,
+    );
+    addP1Run(
+      'sw_se',
+      p1FSw,
+      s1ClearHalf,
+      p1FSw,
+      p1RSe - p1CornerHalf - p1CornerTrim,
+      yawSw,
+    );
+    addP1Run(
+      'nw',
+      p1FSw + p1CornerHalf + p1CornerTrim,
+      p1RNw,
+      p1FNe - p1CornerHalf - p1CornerTrim,
+      p1RNw,
+      yawNw,
+    );
+    addP1Run(
+      'ne',
+      p1FNe,
+      p1RNw + p1CornerHalf + p1CornerTrim,
+      p1FNe,
+      p1RSe - p1CornerHalf - p1CornerTrim,
+      yawNe,
+    );
+    addP1Run(
+      'se_south',
+      p1FSw + p1CornerHalf + p1CornerTrim,
+      p1RSe,
+      s2CenterF - s2ClearHalf,
+      p1RSe,
+      yawSe,
+    );
+    addP1Run(
+      'se_mid',
+      s2CenterF + s2ClearHalf,
+      p1RSe,
+      s3CenterF - s3ClearHalf,
+      p1RSe,
+      yawSe,
+    );
+    addP1Run(
+      'se_north',
+      s3CenterF + s3ClearHalf,
+      p1RSe,
+      p1FNe - p1CornerHalf - p1CornerTrim,
+      p1RSe,
+      yawSe,
+    );
+
+    // 3. Architecture Atop P1 (y = level2Y = 13.00 m): R1 + V1..V4 + W5 + Parapets + T10/T11.
+    addModelBaseFR(
+      id: 'a16_sun_rotunda',
+      assetPath: amaterasuSunRotundaAssetPath,
+      baseF: 0,
+      baseR: 0,
+      y: l2Y,
       yaw: yawSw,
-      heightScale: l1HeightScale,
-      depthScale: l1DepthScale,
     );
-    addIshigakiCorner(
-      id: 'l1_corner_ne_se',
-      f: l1FNeSe,
-      r: l1RSe,
-      baseY: l1BaseY,
+    addModelBaseFR(
+      id: 'w2_turret_sw_se',
+      assetPath: amaterasuW204CornerTurretAssetPath,
+      baseF: -22.5,
+      baseR: 21.5,
+      y: l2Y,
+      yaw: yawSw,
+      scaleX: 1.25,
+      scaleY: 1.25,
+      scaleZ: 1.25,
+    );
+    addModelBaseFR(
+      id: 'w2_turret_ne_se',
+      assetPath: amaterasuW204CornerTurretAssetPath,
+      baseF: 22.9,
+      baseR: 21.5,
+      y: l2Y,
       yaw: yawSe,
-      heightScale: l1HeightScale,
-      depthScale: l1DepthScale,
+      scaleX: 1.25,
+      scaleY: 1.25,
+      scaleZ: 1.25,
     );
-    addIshigakiCorner(
-      id: 'l1_corner_sw_nw',
-      f: l1FSw,
-      r: l1RNw,
-      baseY: l1BaseY,
-      yaw: yawNw,
-      heightScale: l1HeightScale,
-      depthScale: l1DepthScale,
-    );
-    addIshigakiCorner(
-      id: 'l1_corner_ne_nw',
-      f: l1FNeNw,
-      r: l1RNw,
-      baseY: l1BaseY,
+    addModelBaseFR(
+      id: 'w2_turret_ne_nw',
+      assetPath: amaterasuW204CornerTurretAssetPath,
+      baseF: 23,
+      baseR: -19,
+      y: l2Y,
       yaw: yawNe,
-      heightScale: l1HeightScale,
-      depthScale: l1DepthScale,
+      scaleX: 1.25,
+      scaleY: 1.25,
+      scaleZ: 1.25,
+    );
+    addModelBaseFR(
+      id: 'w2_turret_nw_stair',
+      assetPath: amaterasuW204CornerTurretAssetPath,
+      baseF: -22,
+      baseR: -19,
+      y: l2Y,
+      yaw: yawSw,
+      scaleX: 1.25,
+      scaleY: 1.25,
+      scaleZ: 1.25,
     );
 
-    // Level 1 Straight Runs (clearing Giant Stair curbs at R = +-5.85 by 5 cm).
-    addIshigakiRun(
-      id: 'l1_sw_se',
-      f0: l1FSw,
-      r0: 5.90,
-      f1: l1FSw,
-      r1: l1RSe - l1CornerHalf - cornerTrim,
-      baseY: l1BaseY,
-      yaw: yawSw,
-      heightScale: l1HeightScale,
-      depthScale: l1DepthScale,
-    );
-    addIshigakiRun(
-      id: 'l1_se',
-      f0: l1FSw + l1CornerHalf + cornerTrim,
-      r0: l1RSe,
-      f1: l1FNeSe - l1CornerHalf - cornerTrim,
-      r1: l1RSe,
-      baseY: l1BaseY,
-      yaw: yawSe,
-      heightScale: l1HeightScale,
-      depthScale: l1DepthScale,
-    );
-    addIshigakiRun(
-      id: 'l1_sw_nw',
-      f0: l1FSw,
-      r0: l1RNw + l1CornerHalf + cornerTrim,
-      f1: l1FSw,
-      r1: -5.90,
-      baseY: l1BaseY,
-      yaw: yawSw,
-      heightScale: l1HeightScale,
-      depthScale: l1DepthScale,
-      startWithVariantB: true,
-    );
-    addIshigakiRun(
-      id: 'l1_nw',
-      f0: l1FSw + l1CornerHalf + cornerTrim,
-      r0: l1RNw,
-      f1: l1FNeNw - l1CornerHalf - cornerTrim,
-      r1: l1RNw,
-      baseY: l1BaseY,
-      yaw: yawNw,
-      heightScale: l1HeightScale,
-      depthScale: l1DepthScale,
-    );
+    void addW2TopRun({
+      required String id,
+      required double baseF0,
+      required double baseR0,
+      required double baseF1,
+      required double baseR1,
+      required double y,
+      required double yaw,
+      required String assetPath,
+      required int count,
+    }) {
+      final df = (baseF1 - baseF0) * ws;
+      final dr = (baseR1 - baseR0) * ws;
+      final span = math.sqrt(df * df + dr * dr);
+      if (count <= 0 || span < 0.4) {
+        return;
+      }
+      final bayScaleX = math.max(0.1, span / count / 8.0);
+      for (var bay = 0; bay < count; bay++) {
+        final tm = (bay + 0.5) / count;
+        final xz = TsumaAmaterasuLayout.baseFRToXZ(
+          baseF0 + (baseF1 - baseF0) * tm,
+          baseR0 + (baseR1 - baseR0) * tm,
+        );
+        placements.add((
+          name: 'tsuma_amaterasu_${id}_b$bay',
+          assetPath: assetPath,
+          x: xz.x,
+          y: y,
+          z: xz.z,
+          yaw: yaw,
+          scaleX: bayScaleX,
+          scaleY: ws,
+          scaleZ: ws,
+        ));
+      }
+    }
 
-    // Level 2 Upper Stonework #2
-    // (heightScale = 5.60 / 4.60, depthScale = 0.50 -> 2.20 m coping at 14.22 m).
-    const l2HeightScale = 5.60 / 4.60;
-    const l2DepthScale = 0.50;
-    const l2BaseY = 8.62;
-    const l2Inward = copingLipOffset * l2DepthScale; // 0.555
-    const l2CornerHalf = cornerHalfBase * l2DepthScale; // 1.645
-    const l2FSw = TsumaAmaterasuLayout.l2FMin + l2Inward;
-    const l2FNe = TsumaAmaterasuLayout.l2FMax - l2Inward;
-    const l2RNw = TsumaAmaterasuLayout.l2RMin + l2Inward;
-    const l2RSe = TsumaAmaterasuLayout.l2RMax - l2Inward;
-
-    addIshigakiCorner(
-      id: 'l2_corner_sw_se',
-      f: l2FSw,
-      r: l2RSe,
-      baseY: l2BaseY,
-      yaw: yawSw,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
-    );
-    addIshigakiCorner(
-      id: 'l2_corner_sw_nw',
-      f: l2FSw,
-      r: l2RNw,
-      baseY: l2BaseY,
-      yaw: yawNw,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
-    );
-    addIshigakiCorner(
-      id: 'l2_corner_ne_nw',
-      f: l2FNe,
-      r: l2RNw,
-      baseY: l2BaseY,
+    // W5 NE Inner Cloister atop P1 between V3 and V2.
+    addW2TopRun(
+      id: 'w2_ne_rear_cloister',
+      baseF0: 23.2,
+      baseR0: -16.8,
+      baseF1: 23.2,
+      baseR1: 19.3,
+      y: l2Y,
       yaw: yawNe,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
+      assetPath: amaterasuW206RearCloisterAssetPath,
+      count: 6,
     );
-    addIshigakiCorner(
-      id: 'l2_corner_ne_se',
-      f: l2FNe,
-      r: l2RSe,
-      baseY: l2BaseY,
+    // W2 NW Parapet atop P1 between V4 and V3.
+    addW2TopRun(
+      id: 'w2_nw',
+      baseF0: -20.2,
+      baseR0: -20.1,
+      baseF1: 21.1,
+      baseR1: -20.1,
+      y: l2Y,
+      yaw: yawNw,
+      assetPath: amaterasuW201ParapetStraightAssetPath,
+      count: 6,
+    );
+    // W7 & W6 SW Parapets atop P1 flanking S1 + Endpiers.
+    addModelBaseFR(
+      id: 'w2_endpier_s1_w',
+      assetPath: amaterasuW203ParapetEndpierAssetPath,
+      baseF: -22.7,
+      baseR: -(s1ClearHalf / ws) - 0.65,
+      y: l2Y,
+      yaw: yawSw,
+    );
+    addModelBaseFR(
+      id: 'w2_endpier_s1_e',
+      assetPath: amaterasuW203ParapetEndpierAssetPath,
+      baseF: -22.7,
+      baseR: (s1ClearHalf / ws) + 0.65,
+      y: l2Y,
+      yaw: yawSw,
+    );
+    addW2TopRun(
+      id: 'w2_sw_nw_w7',
+      baseF0: -22.7,
+      baseR0: -17.2,
+      baseF1: -22.7,
+      baseR1: -(s1ClearHalf / ws) - 1.2,
+      y: l2Y,
+      yaw: yawSw,
+      assetPath: amaterasuW201ParapetStraightAssetPath,
+      count: 2,
+    );
+    addW2TopRun(
+      id: 'w2_sw_se_w6',
+      baseF0: -22.7,
+      baseR0: (s1ClearHalf / ws) + 1.2,
+      baseF1: -22.7,
+      baseR1: 19.5,
+      y: l2Y,
+      yaw: yawSw,
+      assetPath: amaterasuW201ParapetStraightAssetPath,
+      count: 2,
+    );
+    // T10 (atop S2) and T11 (atop S3) Small Roofed Stair Portals + W4/W8 Parapets.
+    addModelBaseFR(
+      id: 'w2_stair_portal_s2',
+      assetPath: amaterasuW205StairPortalAssetPath,
+      baseF: TsumaAmaterasuLayout.s2BaseF,
+      baseR: 22.8,
+      y: l2Y,
       yaw: yawSe,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
+    );
+    addModelBaseFR(
+      id: 'w2_stair_portal_s3',
+      assetPath: amaterasuW205StairPortalAssetPath,
+      baseF: TsumaAmaterasuLayout.s3BaseF,
+      baseR: 22.8,
+      y: l2Y,
+      yaw: yawSe,
+      scaleX: 1.12 * ws,
+    );
+    addW2TopRun(
+      id: 'w2_se_south',
+      baseF0: -20.6,
+      baseR0: 22.7,
+      baseF1: TsumaAmaterasuLayout.s2BaseF - 3.3,
+      baseR1: 22.7,
+      y: l2Y,
+      yaw: yawSe,
+      assetPath: amaterasuW201ParapetStraightAssetPath,
+      count: 1,
+    );
+    addW2TopRun(
+      id: 'w2_se_mid_w4',
+      baseF0: TsumaAmaterasuLayout.s2BaseF + 3.3,
+      baseR0: 22.7,
+      baseF1: TsumaAmaterasuLayout.s3BaseF - 3.6,
+      baseR1: 22.7,
+      y: l2Y,
+      yaw: yawSe,
+      assetPath: amaterasuW201ParapetStraightAssetPath,
+      count: 3,
+    );
+    addW2TopRun(
+      id: 'w2_se_north_w8',
+      baseF0: TsumaAmaterasuLayout.s3BaseF + 3.6,
+      baseR0: 22.7,
+      baseF1: 21,
+      baseR1: 22.7,
+      y: l2Y,
+      yaw: yawSe,
+      assetPath: amaterasuW201ParapetStraightAssetPath,
+      count: 1,
     );
 
-    // Level 2 Straight Runs (framing Giant Stair R in [-5.85, +5.85] and Twin
-    // Upper Staircases F in [-8.55, -3.45] and [+10.38, +17.62]).
-    addIshigakiRun(
-      id: 'l2_sw_se',
-      f0: l2FSw,
-      r0: 5.90,
-      f1: l2FSw,
-      r1: l2RSe - l2CornerHalf - cornerTrim,
-      baseY: l2BaseY,
+    // 4. Enclosed Cloister Garth CL1 on flat L0 (3.80 m) at foot of S3.
+    addModelBaseFR(
+      id: 'w1_cloister_corner_ne',
+      assetPath: amaterasuW110ForecourtCornerAssetPath,
+      baseF: 22,
+      baseR: 39,
+      y: l0Y + 0.04,
+      yaw: yawSe,
+    );
+    addModelBaseFR(
+      id: 'w1_cloister_corner_se',
+      assetPath: amaterasuW110ForecourtCornerAssetPath,
+      baseF: 6.5,
+      baseR: 39,
+      y: l0Y + 0.04,
       yaw: yawSw,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
     );
-    addIshigakiRun(
-      id: 'l2_sw_nw',
-      f0: l2FSw,
-      r0: l2RNw + l2CornerHalf + cornerTrim,
-      f1: l2FSw,
-      r1: -5.90,
-      baseY: l2BaseY,
-      yaw: yawSw,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
-    );
-    addIshigakiRun(
-      id: 'l2_se_south',
-      f0: l2FSw + l2CornerHalf + cornerTrim,
-      r0: l2RSe,
-      f1: -8.60,
-      r1: l2RSe,
-      baseY: l2BaseY,
-      yaw: yawSe,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
-    );
-    addIshigakiRun(
-      id: 'l2_se_mid',
-      f0: -3.40,
-      r0: l2RSe,
-      f1: 10.33,
-      r1: l2RSe,
-      baseY: l2BaseY,
-      yaw: yawSe,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
-      startWithVariantB: true,
-    );
-    addIshigakiRun(
-      id: 'l2_se_north',
-      f0: 17.67,
-      r0: l2RSe,
-      f1: l2FNe - l2CornerHalf - cornerTrim,
-      r1: l2RSe,
-      baseY: l2BaseY,
-      yaw: yawSe,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
-    );
-    addIshigakiRun(
-      id: 'l2_nw',
-      f0: l2FSw + l2CornerHalf + cornerTrim,
-      r0: l2RNw,
-      f1: l2FNe - l2CornerHalf - cornerTrim,
-      r1: l2RNw,
-      baseY: l2BaseY,
-      yaw: yawNw,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
-    );
-    addIshigakiRun(
-      id: 'l2_ne',
-      f0: l2FNe,
-      r0: l2RNw + l2CornerHalf + cornerTrim,
-      f1: l2FNe,
-      r1: l2RSe - l2CornerHalf - cornerTrim,
-      baseY: l2BaseY,
+    addW2TopRun(
+      id: 'w1_cloister_l1n',
+      baseF0: 22,
+      baseR0: 23.6,
+      baseF1: 22,
+      baseR1: 37.9,
+      y: l0Y + 0.03,
       yaw: yawNe,
-      heightScale: l2HeightScale,
-      depthScale: l2DepthScale,
+      assetPath: amaterasuW110ForecourtWallAssetPath,
+      count: 2,
     );
+    addW2TopRun(
+      id: 'w1_cloister_l1e',
+      baseF0: 7.6,
+      baseR0: 39,
+      baseF1: 20.9,
+      baseR1: 39,
+      y: l0Y + 0.03,
+      yaw: yawSe,
+      assetPath: amaterasuW110ForecourtWallAssetPath,
+      count: 2,
+    );
+    addW2TopRun(
+      id: 'w1_cloister_l1wa',
+      baseF0: 6.5,
+      baseR0: 23.6,
+      baseF1: 6.5,
+      baseR1: 30.2,
+      y: l0Y + 0.03,
+      yaw: yawSw,
+      assetPath: amaterasuW110ForecourtWallAssetPath,
+      count: 1,
+    );
+    addModelBaseFR(
+      id: 'w1_cloister_door_pier_w',
+      assetPath: amaterasuW203ParapetEndpierAssetPath,
+      baseF: 6.5,
+      baseR: 31.1,
+      y: l0Y + 0.05,
+      yaw: yawSw,
+      scaleY: 1.48 * ws,
+    );
+    addModelBaseFR(
+      id: 'w1_cloister_door_pier_e',
+      assetPath: amaterasuW203ParapetEndpierAssetPath,
+      baseF: 6.5,
+      baseR: 34.2,
+      y: l0Y + 0.05,
+      yaw: yawSw,
+      scaleY: 1.48 * ws,
+    );
+    addW2TopRun(
+      id: 'w1_cloister_l1wb',
+      baseF0: 6.5,
+      baseR0: 35.1,
+      baseF1: 6.5,
+      baseR1: 37.9,
+      y: l0Y + 0.03,
+      yaw: yawSw,
+      assetPath: amaterasuW110ForecourtWallAssetPath,
+      count: 1,
+    );
+
+    // -------------------------------------------------------------------------
+    // Tripo Studio Batch 1 (59 normalized G08, G09, and G10 buildings)
+    // -------------------------------------------------------------------------
+    for (var i = 0; i < foundations.length; i++) {
+      final f = foundations[i];
+      final spec = batch1BuildingAssetByFoundationId[f.id];
+      if (spec == null) {
+        continue;
+      }
+      final cx = TsumaTerrain.mapUToX(f.u);
+      final cz = TsumaTerrain.mapVToZ(f.v);
+      final fw = f.widthMeters * ws;
+      final fd = f.depthMeters * ws;
+      final targetH = (f.wallHeightMeters + f.roofHeightMeters) * ws;
+
+      final double yaw;
+      final double scaleX;
+      final double scaleY;
+      final double scaleZ;
+      final double effW;
+      final double effD;
+      if (spec.isUniqueLandmark) {
+        yaw = f.yawRadians;
+        scaleX = 1.0;
+        scaleY = 1.0;
+        scaleZ = 1.0;
+        effW = spec.baseW;
+        effD = spec.baseD;
+      } else {
+        final double longSpan;
+        final double shortSpan;
+        if (fd > fw * 1.15) {
+          longSpan = fd;
+          shortSpan = fw;
+          yaw = f.yawRadians + math.pi * 0.5;
+        } else {
+          longSpan = fw;
+          shortSpan = fd;
+          yaw = f.yawRadians;
+        }
+        final rawSX = longSpan / spec.baseW;
+        final rawSZ = shortSpan / spec.baseD;
+        scaleX = rawSX.clamp(0.55, 1.65);
+        scaleZ = rawSZ.clamp(scaleX / 1.38, scaleX / 0.75).clamp(0.55, 1.55);
+        scaleY =
+            ((targetH / spec.baseH) * 0.55 + math.sqrt(scaleX * scaleZ) * 0.45)
+                .clamp(0.72, 1.32);
+        effW = spec.baseW * scaleX;
+        effD = spec.baseD * scaleZ;
+      }
+
+      final hw = effW * 0.54;
+      final hd = effD * 0.54;
+      final cosY = math.cos(yaw);
+      final sinY = math.sin(yaw);
+      var maxY = sampleGroundY(cx, cz);
+      const grid = [-1.0, -0.667, -0.333, 0.0, 0.333, 0.667, 1.0];
+      for (final sx in grid) {
+        for (final sz in grid) {
+          final px = cx + (sx * hw) * cosY + (sz * hd) * sinY;
+          final pz = cz - (sx * hw) * sinY + (sz * hd) * cosY;
+          final sy = sampleGroundY(px, pz);
+          if (sy > maxY) {
+            maxY = sy;
+          }
+        }
+      }
+      final y = maxY + 0.24 + (i % 13) * 0.015;
+      placements.add((
+        name: 'tsuma_bldg_${f.id}',
+        assetPath: spec.assetPath,
+        x: cx,
+        y: y,
+        z: cz,
+        yaw: yaw,
+        scaleX: scaleX,
+        scaleY: scaleY,
+        scaleZ: scaleZ,
+      ));
+    }
 
     return placements;
   }
 
   /// Continuous mitered Group G07 perimeter wall runs (`#062`-`#068`).
   static List<TsumaWallRunSpec> buildCompoundWallRunSpecs() {
+    const ws = TsumaTerrain.worldScale;
+    const gs = 1.25;
     final specs = <TsumaWallRunSpec>[];
     for (final w in walls) {
       if (!replacedCompoundWallRunIds.contains(w.id)) {
@@ -1607,57 +2605,57 @@ class TsumaCityPlan {
           widthScale: 1.0,
           exteriorNormalSign: -1.0,
           roundedCornerIndices: <int>[],
-          cornerFilletRadiusMeters: 8.0,
+          cornerFilletRadiusMeters: 8.0 * ws,
           stairFractions: <double>[],
           minTerraceHeightMeters: 4.8,
         ),
         'wall_magistrate_west_garden' => const (
           style: TsumaWallStyle.estateTsujibeiWainscot,
-          heightScale: 3.3 / 3.6,
-          widthScale: 1.0,
+          heightScale: (3.3 / 3.6) * gs,
+          widthScale: 1.0 * gs,
           exteriorNormalSign: 1.0,
           roundedCornerIndices: <int>[],
-          cornerFilletRadiusMeters: 8.0,
+          cornerFilletRadiusMeters: 8.0 * ws,
           stairFractions: <double>[],
           minTerraceHeightMeters: 4.8,
         ),
         'wall_kakita_north_wall' || 'wall_kakita_east_wall' => const (
           style: TsumaWallStyle.estateTsujibeiPlaster,
-          heightScale: 3.2 / 3.6,
-          widthScale: 0.94,
+          heightScale: (3.2 / 3.6) * gs,
+          widthScale: 0.94 * gs,
           exteriorNormalSign: 1.0,
           roundedCornerIndices: <int>[],
-          cornerFilletRadiusMeters: 8.0,
+          cornerFilletRadiusMeters: 8.0 * ws,
           stairFractions: <double>[],
           minTerraceHeightMeters: 4.8,
         ),
         'wall_academy_west_south' => const (
           style: TsumaWallStyle.academyPilingBoardwalk,
-          heightScale: 1.0,
-          widthScale: 1.0,
+          heightScale: 1.0 * gs,
+          widthScale: 1.0 * gs,
           exteriorNormalSign: -1.0,
           roundedCornerIndices: <int>[1, 2, 3],
-          cornerFilletRadiusMeters: 7.5,
+          cornerFilletRadiusMeters: 7.5 * ws,
           stairFractions: <double>[0.34, 0.70],
           minTerraceHeightMeters: 4.8,
         ),
         'wall_academy_north_east' => const (
           style: TsumaWallStyle.academyPilingBoardwalk,
-          heightScale: 1.0,
-          widthScale: 1.0,
+          heightScale: 1.0 * gs,
+          widthScale: 1.0 * gs,
           exteriorNormalSign: 1.0,
           roundedCornerIndices: <int>[2],
-          cornerFilletRadiusMeters: 6.5,
+          cornerFilletRadiusMeters: 6.5 * ws,
           stairFractions: <double>[0.42],
           minTerraceHeightMeters: 4.8,
         ),
         _ => const (
           style: TsumaWallStyle.estateTsujibeiPlaster,
-          heightScale: 1.0,
-          widthScale: 1.0,
+          heightScale: 1.0 * gs,
+          widthScale: 1.0 * gs,
           exteriorNormalSign: 1.0,
           roundedCornerIndices: <int>[],
-          cornerFilletRadiusMeters: 8.0,
+          cornerFilletRadiusMeters: 8.0 * ws,
           stairFractions: <double>[],
           minTerraceHeightMeters: 4.8,
         ),
@@ -1674,6 +2672,7 @@ class TsumaCityPlan {
           cornerFilletRadiusMeters: spec.cornerFilletRadiusMeters,
           stairFractions: spec.stairFractions,
           minTerraceHeightMeters: spec.minTerraceHeightMeters,
+          raisedTerraceBoardwalk: w.id == 'wall_academy_west_south',
         ),
       );
     }
@@ -1690,264 +2689,38 @@ class TsumaCityPlan {
     (0.438, 0.567, -0.35), // Grand Central Covered Bridge #011 west stairs
     (0.641, 0.653, -0.55), // East Gorge Covered Arch Bridge #012 NW approach
     (0.456, 0.789, 1.05), // Waterwheel Mill Bridge #013 NW quay approach
-    (0.3184, 0.4372, 0.9634), // Torii #1 foot right-of-center (3 abreast)
-    (0.3199, 0.4397, 0.9634), // Torii #1 foot centerline (3 abreast)
-    (0.3214, 0.4422, 0.9634), // Torii #1 foot left-of-center (3 abreast)
-    (0.3455, 0.3601, 0.9634), // Wide Left (NW) Level 1 walkable court SW
-    (0.3650, 0.3445, 0.9634), // Wide Left (NW) Level 1 walkable court N
-    (0.3636, 0.4047, 0.9634), // Level 2 forecourt past Torii #7 -> Sun Rotunda
-    (0.3655, 0.4308, 0.9634), // 4.2m small space between L1 SW wall & L2 cliff
-    (0.3707, 0.4395, 0.9634), // 4.2m small space near SW-SE Level 2 corner
-    (0.3613, 0.4246, 0.9634), // Level 1 top landing inside A-05 gatehouse
-    (0.4172, 0.4310, 0.9634), // Level 1 Outer Court by Octagonal Pavilion
-    (0.4271, 0.4156, 2.5341), // Foot of Broad SE Grand Upper Staircase
+    // M1: 6 humans abreast on flat L0 in front of T1
+    (0.31218, 0.43891, 0.9634),
+    (0.31331, 0.44078, 0.9634),
+    (0.31443, 0.44264, 0.9634),
+    (0.31556, 0.44451, 0.9634),
+    (0.31669, 0.44637, 0.9634),
+    (0.31781, 0.44824, 0.9634),
+    // M2: 6 humans abreast climbing Grand Staircase S1
+    (0.34770, 0.41094, 0.9634),
+    (0.34875, 0.41268, 0.9634),
+    (0.34980, 0.41442, 0.9634),
+    (0.35085, 0.41616, 0.9634),
+    (0.35190, 0.41791, 0.9634),
+    (0.35295, 0.41965, 0.9634),
+    // M3: 4 tiny scale specs in front of R1's twin arched doors on L2
+    (0.36460, 0.40018, 0.9634),
+    (0.36561, 0.40186, 0.9634),
+    (0.36659, 0.40347, 0.9634),
+    (0.36760, 0.40515, 0.9634),
+    // C1 inside NW Yard facing G1 3-Piece Belfry, C2 near P2, CL1 inside garth
+    (0.33435, 0.34689, -0.60),
+    (0.33223, 0.35135, -0.60),
+    (0.40521, 0.44701, 0.9634),
+    (0.40941, 0.44734, 0.9634),
+    (0.42675, 0.41501, 0.9634),
   ];
 
   // ===========================================================================
   // 1. ROADS, AVENUES & WATERFRONT QUAYS (Baked into terrain vertex mask)
   // ===========================================================================
   static const List<TsumaRoadSpline> roads = [
-    // Main West-to-East Spine: Gate of Tsuma -> Red Lotus -> Central Market
-    // -> Covered Canal Bridge -> Sake House -> Gate of Duels -> Academy
-    (
-      id: 'road_west_approach_outside',
-      pavedStone: false,
-      pointsUV: [(0.055, 0.592, 4.2), (0.095, 0.580, 4.0), (0.122, 0.572, 3.6)],
-    ),
-    (
-      id: 'road_main_west_to_central',
-      pavedStone: false,
-      pointsUV: [
-        (0.156, 0.568, 3.8),
-        (0.186, 0.566, 4.2),
-        (0.228, 0.560, 4.0),
-        (0.275, 0.556, 4.0),
-        (0.325, 0.554, 4.2),
-        (0.365, 0.556, 4.4),
-        (0.415, 0.562, 4.5),
-        (0.456, 0.566, 3.8),
-      ],
-    ),
-    (
-      id: 'road_central_to_gate_of_duels',
-      pavedStone: false,
-      pointsUV: [
-        (0.486, 0.572, 3.8),
-        (0.530, 0.568, 4.2),
-        (0.585, 0.574, 4.2),
-        (0.625, 0.576, 4.0),
-        (0.658, 0.576, 3.8),
-      ],
-    ),
-    (
-      id: 'road_duels_to_academy',
-      pavedStone: true,
-      pointsUV: [
-        (0.692, 0.580, 3.8),
-        (0.728, 0.584, 4.2),
-        (0.768, 0.566, 4.0),
-        (0.830, 0.556, 3.8),
-      ],
-    ),
-
-    // Magistrate's Estate & Kakita Estate Avenues (`grid_01`)
-    (
-      id: 'road_gate_to_magistrate',
-      pavedStone: false,
-      pointsUV: [
-        (0.168, 0.564, 3.8),
-        (0.185, 0.515, 3.8),
-        (0.212, 0.474, 4.5),
-        (0.258, 0.468, 4.4),
-        (0.305, 0.456, 4.5),
-      ],
-    ),
-    (
-      id: 'road_magistrate_east_flank',
-      pavedStone: false,
-      pointsUV: [(0.258, 0.468, 3.6), (0.256, 0.422, 3.4), (0.248, 0.376, 3.2)],
-    ),
-    (
-      id: 'road_kakita_west_south_lane',
-      pavedStone: false,
-      pointsUV: [(0.212, 0.474, 3.4), (0.236, 0.522, 3.4), (0.258, 0.552, 3.4)],
-    ),
-
-    // Sacred Torii Colonnade to Temple to Amaterasu (`grid_01` & `grid_04`)
-    (
-      id: 'road_amaterasu_torii_approach',
-      pavedStone: true,
-      pointsUV: [
-        (0.3112, 0.4466, 4.6),
-        (0.3204, 0.4393, 4.8),
-      ],
-    ),
-    (
-      id: 'road_amaterasu_south_promenade',
-      pavedStone: true,
-      pointsUV: [
-        (0.348, 0.542, 3.8),
-        (0.388, 0.516, 3.8),
-        (0.442, 0.496, 4.0),
-        (0.495, 0.498, 4.2),
-      ],
-    ),
-
-    // Shrine to the Fortunes & Gate of Horizons North Road (`grid_04`,
-    // `grid_06`)
-    (
-      id: 'road_shrine_upper_approach',
-      pavedStone: true,
-      pointsUV: [
-        (0.495, 0.498, 3.6),
-        (0.512, 0.480, 3.2),
-        (0.542, 0.470, 3.6),
-        (0.576, 0.466, 4.2),
-      ],
-    ),
-    (
-      id: 'road_shrine_south_to_horizons',
-      pavedStone: false,
-      pointsUV: [
-        (0.502, 0.502, 3.6),
-        (0.535, 0.508, 3.8),
-        (0.585, 0.506, 3.8),
-        (0.630, 0.494, 3.8),
-        (0.658, 0.468, 3.8),
-        (0.686, 0.458, 3.6),
-      ],
-    ),
-    (
-      id: 'road_horizons_to_ne_docks',
-      pavedStone: false,
-      pointsUV: [
-        (0.720, 0.468, 3.6),
-        (0.742, 0.482, 3.6),
-        (0.718, 0.518, 3.8),
-        (0.706, 0.562, 3.8),
-      ],
-    ),
-
-    // West Riverfront & Twin Bridges Road (`grid_02`)
-    (
-      id: 'road_west_riverfront_south',
-      pavedStone: false,
-      pointsUV: [
-        (0.168, 0.568, 3.6),
-        (0.172, 0.625, 3.6),
-        (0.205, 0.662, 3.6),
-        (0.248, 0.688, 3.8),
-        (0.285, 0.726, 3.8),
-        (0.312, 0.742, 3.6),
-      ],
-    ),
-    (
-      id: 'road_twin_bridges_west_bank',
-      pavedStone: false,
-      pointsUV: [(0.125, 0.736, 3.2), (0.118, 0.768, 3.4), (0.152, 0.766, 3.2)],
-    ),
-    (
-      id: 'road_brewery_to_laughing_carp',
-      pavedStone: false,
-      pointsUV: [
-        (0.205, 0.662, 3.6),
-        (0.268, 0.648, 4.0),
-        (0.328, 0.648, 4.0),
-        (0.372, 0.664, 3.6),
-      ],
-    ),
-
-    // Central Market -> Merchant House -> Little Khanbulak (`grid_03`,
-    // `grid_05`)
-    (
-      id: 'road_merchant_house_avenue',
-      pavedStone: false,
-      pointsUV: [(0.396, 0.680, 3.6), (0.382, 0.722, 3.8), (0.344, 0.752, 3.6)],
-    ),
-    (
-      id: 'road_little_khanbulak_quay',
-      pavedStone: false,
-      pointsUV: [(0.315, 0.752, 3.6), (0.278, 0.782, 3.4), (0.236, 0.774, 3.2)],
-    ),
-    (
-      id: 'road_sake_house_to_waterwheel',
-      pavedStone: false,
-      pointsUV: [
-        (0.504, 0.572, 3.8),
-        (0.506, 0.635, 3.8),
-        (0.488, 0.698, 4.0),
-        (0.474, 0.758, 4.0),
-        (0.464, 0.798, 3.8),
-      ],
-    ),
-
-    // Harbor Quays: North Harbor, Pagoda Peninsula, South Willow Dockland
-    (
-      id: 'road_north_harbor_quay',
-      pavedStone: true,
-      pointsUV: [
-        (0.328, 0.790, 3.8),
-        (0.365, 0.798, 4.0),
-        (0.408, 0.816, 4.0),
-        (0.445, 0.812, 3.8),
-        (0.464, 0.800, 3.6),
-      ],
-    ),
-    (
-      id: 'road_pagoda_peninsula_quay',
-      pavedStone: true,
-      pointsUV: [
-        (0.238, 0.858, 3.6),
-        (0.286, 0.856, 4.2),
-        (0.326, 0.848, 4.2),
-        (0.352, 0.834, 3.4),
-      ],
-    ),
-    (
-      id: 'road_south_dockland_quay',
-      pavedStone: false,
-      pointsUV: [
-        (0.362, 0.904, 3.8),
-        (0.415, 0.896, 4.2),
-        (0.462, 0.874, 4.2),
-        (0.486, 0.844, 4.2),
-        (0.538, 0.824, 4.2),
-        (0.592, 0.792, 4.0),
-      ],
-    ),
-
-    // East Inner Harbor North & South Wharves + Academy South Approach
-    (
-      id: 'road_east_inner_north_wharf',
-      pavedStone: false,
-      pointsUV: [
-        (0.488, 0.768, 3.6),
-        (0.542, 0.735, 3.8),
-        (0.582, 0.712, 3.8),
-        (0.625, 0.684, 3.6),
-        (0.648, 0.656, 3.6),
-      ],
-    ),
-    (
-      id: 'road_east_inner_south_to_academy',
-      pavedStone: false,
-      pointsUV: [
-        (0.604, 0.742, 3.8),
-        (0.652, 0.748, 4.2),
-        (0.692, 0.712, 4.2),
-        (0.674, 0.676, 3.8),
-      ],
-    ),
-    (
-      id: 'road_se_docks_lane',
-      pavedStone: false,
-      pointsUV: [
-        (0.592, 0.792, 3.6),
-        (0.635, 0.778, 3.8),
-        (0.688, 0.748, 3.6),
-        (0.738, 0.732, 3.4),
-      ],
-    ),
+    // Prior guessed roads cleared per interactive town layout review.
   ];
 
   // ===========================================================================
@@ -1972,11 +2745,11 @@ class TsumaCityPlan {
     ),
     (
       id: 'plaza_amaterasu_terrace',
-      u: 0.392,
-      v: 0.415,
-      radiusXMeters: 30.0,
-      radiusZMeters: 24.0,
-      yawRadians: -0.22,
+      u: 0.38684,
+      v: 0.38606,
+      radiusXMeters: 52.0,
+      radiusZMeters: 44.0,
+      yawRadians: 0.9634,
     ),
     (
       id: 'plaza_shrine_hilltop',
@@ -1985,22 +2758,6 @@ class TsumaCityPlan {
       radiusXMeters: 20.0,
       radiusZMeters: 15.0,
       yawRadians: 0.0,
-    ),
-    (
-      id: 'plaza_central_market',
-      u: 0.405,
-      v: 0.562,
-      radiusXMeters: 18.0,
-      radiusZMeters: 14.0,
-      yawRadians: 0.0,
-    ),
-    (
-      id: 'plaza_merchant_forecourt',
-      u: 0.432,
-      v: 0.732,
-      radiusXMeters: 16.0,
-      radiusZMeters: 14.0,
-      yawRadians: -0.25,
     ),
     (
       id: 'plaza_pagoda_peninsula',
@@ -2080,8 +2837,8 @@ class TsumaCityPlan {
       id: 'west_river_hut_south',
       district: 'Gate of Tsuma',
       kind: TsumaFoundationKind.house,
-      u: 0.153,
-      v: 0.535,
+      u: 0.155924,
+      v: 0.532755,
       widthMeters: 11.2,
       depthMeters: 5.6,
       yawRadians: 0.00,
@@ -2458,11 +3215,11 @@ class TsumaCityPlan {
       id: 'mag_annex_north',
       district: 'Town Magistrate Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.268,
-      v: 0.390,
+      u: 0.267025,
+      v: 0.385511,
       widthMeters: 12.8,
       depthMeters: 6.4,
-      yawRadians: -0.06,
+      yawRadians: -0.2967,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -2472,11 +3229,11 @@ class TsumaCityPlan {
       id: 'mag_annex_nw_diag',
       district: 'Town Magistrate Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.256,
-      v: 0.397,
+      u: 0.254051,
+      v: 0.390266,
       widthMeters: 13.0,
       depthMeters: 5.2,
-      yawRadians: 1.05,
+      yawRadians: 1.3614,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -2486,8 +3243,8 @@ class TsumaCityPlan {
       id: 'mag_annex_east_diag',
       district: 'Town Magistrate Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.287,
-      v: 0.402,
+      u: 0.285051,
+      v: 0.396389,
       widthMeters: 19.5,
       depthMeters: 5.8,
       yawRadians: 1.02,
@@ -2501,10 +3258,10 @@ class TsumaCityPlan {
       district: 'Town Magistrate Estate',
       kind: TsumaFoundationKind.house,
       u: 0.271,
-      v: 0.414,
+      v: 0.408388,
       widthMeters: 17.0,
       depthMeters: 6.4,
-      yawRadians: -0.08,
+      yawRadians: -0.3142,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -2514,8 +3271,8 @@ class TsumaCityPlan {
       id: 'mag_annex_west_diag',
       district: 'Town Magistrate Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.264,
-      v: 0.427,
+      u: 0.265950,
+      v: 0.423633,
       widthMeters: 15.5,
       depthMeters: 5.2,
       yawRadians: 1.02,
@@ -2528,67 +3285,95 @@ class TsumaCityPlan {
       id: 'mag_annex_south',
       district: 'Town Magistrate Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.284,
-      v: 0.439,
+      u: 0.282357,
+      v: 0.431273,
       widthMeters: 22.0,
-      depthMeters: 7.4,
-      yawRadians: -0.10,
+      depthMeters: 10.37,
+      yawRadians: -0.3491,
       wallHeightMeters: 4.8,
       roofHeightMeters: 2.2,
       tiers: 1,
       circular: false,
     ),
     (
-      id: 'torii_west_pavilion',
+      id: 'torii_wing_nw_front',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.house,
-      u: 0.3153,
-      v: 0.4175,
-      widthMeters: 6.4,
-      depthMeters: 10.0,
+      u: 0.30770,
+      v: 0.42220,
+      widthMeters: 10.5,
+      depthMeters: 6.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 4.6,
-      roofHeightMeters: 2.1,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.2,
       tiers: 1,
       circular: false,
     ),
     (
-      id: 'torii_south_shop_w',
+      id: 'torii_wing_nw_side',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.house,
-      u: 0.3356,
-      v: 0.4538,
-      widthMeters: 11.5,
-      depthMeters: 6.2,
+      u: 0.31681,
+      v: 0.41075,
+      widthMeters: 6.0,
+      depthMeters: 15.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 4.2,
-      roofHeightMeters: 1.9,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.2,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'torii_wing_se_front',
+      district: 'Temple to Amaterasu',
+      kind: TsumaFoundationKind.house,
+      u: 0.32986,
+      v: 0.45890,
+      widthMeters: 10.5,
+      depthMeters: 6.0,
+      yawRadians: 0.9634,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.2,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'torii_wing_se_side',
+      district: 'Temple to Amaterasu',
+      kind: TsumaFoundationKind.house,
+      u: 0.34289,
+      v: 0.45262,
+      widthMeters: 6.0,
+      depthMeters: 15.0,
+      yawRadians: 0.9634,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.2,
       tiers: 1,
       circular: false,
     ),
     (
       id: 'torii_east_gatehouse',
       district: 'Temple to Amaterasu',
-      kind: TsumaFoundationKind.house,
-      u: 0.3580,
-      v: 0.4273,
-      widthMeters: 7.2,
-      depthMeters: 2.4,
+      kind: TsumaFoundationKind.sacred,
+      u: 0.42979,
+      v: 0.36828,
+      widthMeters: 8.0,
+      depthMeters: 6.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 5.0,
-      roofHeightMeters: 2.2,
-      tiers: 1,
+      wallHeightMeters: 8.5,
+      roofHeightMeters: 2.8,
+      tiers: 2,
       circular: false,
     ),
     (
       id: 'kakita_west_hall',
       district: 'Kakita Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.253,
-      v: 0.489,
+      u: 0.248127,
+      v: 0.483388,
       widthMeters: 21.5,
       depthMeters: 7.6,
-      yawRadians: -0.06,
+      yawRadians: -0.2967,
       wallHeightMeters: 4.8,
       roofHeightMeters: 2.2,
       tiers: 1,
@@ -2598,11 +3383,11 @@ class TsumaCityPlan {
       id: 'kakita_west_wall_wing',
       district: 'Kakita Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.244,
-      v: 0.514,
-      widthMeters: 25.5,
+      u: 0.248017,
+      v: 0.512045,
+      widthMeters: 43.704,
       depthMeters: 5.8,
-      yawRadians: 1.04,
+      yawRadians: 1.1345,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -2612,8 +3397,8 @@ class TsumaCityPlan {
       id: 'kakita_south_long_wing',
       district: 'Kakita Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.290,
-      v: 0.537,
+      u: 0.285127,
+      v: 0.540367,
       widthMeters: 50.0,
       depthMeters: 6.0,
       yawRadians: -0.02,
@@ -2696,10 +3481,10 @@ class TsumaCityPlan {
       id: 'kakita_east_long_wing',
       district: 'Kakita Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.337,
-      v: 0.498,
-      widthMeters: 33.0,
-      depthMeters: 6.8,
+      u: 0.337067,
+      v: 0.500955,
+      widthMeters: 36.296,
+      depthMeters: 8.889,
       yawRadians: 0.98,
       wallHeightMeters: 4.8,
       roofHeightMeters: 2.2,
@@ -2710,8 +3495,8 @@ class TsumaCityPlan {
       id: 'kakita_outer_east_hall',
       district: 'Kakita Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.351,
-      v: 0.485,
+      u: 0.343203,
+      v: 0.481633,
       widthMeters: 15.0,
       depthMeters: 6.5,
       yawRadians: -0.20,
@@ -2724,11 +3509,11 @@ class TsumaCityPlan {
       id: 'kakita_se_inner_annex',
       district: 'Kakita Estate',
       kind: TsumaFoundationKind.house,
-      u: 0.323,
-      v: 0.524,
-      widthMeters: 12.0,
+      u: 0.323864,
+      v: 0.530124,
+      widthMeters: 28.148,
       depthMeters: 5.6,
-      yawRadians: -0.05,
+      yawRadians: -0.0349,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -2875,42 +3660,14 @@ class TsumaCityPlan {
       circular: false,
     ),
     (
-      id: 'west_mansion_main',
-      district: 'West Approach',
-      kind: TsumaFoundationKind.landmark,
-      u: 0.176,
-      v: 0.692,
-      widthMeters: 23.0,
-      depthMeters: 12.0,
-      yawRadians: 0.54,
-      wallHeightMeters: 6.8,
-      roofHeightMeters: 3.1,
-      tiers: 2,
-      circular: false,
-    ),
-    (
-      id: 'west_mansion_wing_nw',
-      district: 'West Approach',
-      kind: TsumaFoundationKind.landmark,
-      u: 0.165,
-      v: 0.683,
-      widthMeters: 12.0,
-      depthMeters: 8.5,
-      yawRadians: 0.54,
-      wallHeightMeters: 6.0,
-      roofHeightMeters: 2.7,
-      tiers: 2,
-      circular: false,
-    ),
-    (
       id: 'west_mansion_wing_sw',
       district: 'West Approach',
       kind: TsumaFoundationKind.landmark,
-      u: 0.177,
-      v: 0.709,
-      widthMeters: 18.0,
-      depthMeters: 8.0,
-      yawRadians: 0.52,
+      u: 0.179762,
+      v: 0.703376,
+      widthMeters: 37.037,
+      depthMeters: 24.444,
+      yawRadians: 0.6807,
       wallHeightMeters: 5.6,
       roofHeightMeters: 2.5,
       tiers: 2,
@@ -2920,11 +3677,11 @@ class TsumaCityPlan {
       id: 'west_mansion_wing_e',
       district: 'West Approach',
       kind: TsumaFoundationKind.landmark,
-      u: 0.198,
-      v: 0.706,
+      u: 0.205798,
+      v: 0.725080,
       widthMeters: 15.5,
       depthMeters: 8.5,
-      yawRadians: -0.35,
+      yawRadians: 0.5585,
       wallHeightMeters: 6.2,
       roofHeightMeters: 2.8,
       tiers: 2,
@@ -2934,10 +3691,10 @@ class TsumaCityPlan {
       id: 'west_river_pagoda',
       district: 'West Approach',
       kind: TsumaFoundationKind.landmark,
-      u: 0.224,
-      v: 0.718,
+      u: 0.220953,
+      v: 0.719645,
       widthMeters: 12.5,
-      depthMeters: 12.5,
+      depthMeters: 34.074,
       yawRadians: 0.06,
       wallHeightMeters: 11.0,
       roofHeightMeters: 5.0,
@@ -2990,8 +3747,8 @@ class TsumaCityPlan {
       id: 'red_lotus_mid_return',
       district: 'House of the Red Lotus',
       kind: TsumaFoundationKind.landmark,
-      u: 0.246,
-      v: 0.577,
+      u: 0.240152,
+      v: 0.582612,
       widthMeters: 13.0,
       depthMeters: 6.0,
       yawRadians: 1.00,
@@ -3032,8 +3789,8 @@ class TsumaCityPlan {
       id: 'red_lotus_east_corner',
       district: 'House of the Red Lotus',
       kind: TsumaFoundationKind.house,
-      u: 0.312,
-      v: 0.578,
+      u: 0.316873,
+      v: 0.579122,
       widthMeters: 14.5,
       depthMeters: 8.0,
       yawRadians: -0.32,
@@ -3074,11 +3831,11 @@ class TsumaCityPlan {
       id: 'maneki_neko_north_e',
       district: 'Maneki Neko Brewery',
       kind: TsumaFoundationKind.house,
-      u: 0.308,
-      v: 0.618,
+      u: 0.315798,
+      v: 0.607899,
       widthMeters: 15.0,
       depthMeters: 6.6,
-      yawRadians: -0.18,
+      yawRadians: -0.5236,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -3088,11 +3845,11 @@ class TsumaCityPlan {
       id: 'maneki_neko_row_w',
       district: 'Maneki Neko Brewery',
       kind: TsumaFoundationKind.house,
-      u: 0.252,
-      v: 0.654,
+      u: 0.241279,
+      v: 0.660734,
       widthMeters: 18.0,
       depthMeters: 7.2,
-      yawRadians: -0.38,
+      yawRadians: -0.5411,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -3102,11 +3859,11 @@ class TsumaCityPlan {
       id: 'maneki_neko_west_annex',
       district: 'Maneki Neko Brewery',
       kind: TsumaFoundationKind.house,
-      u: 0.234,
-      v: 0.665,
+      u: 0.235949,
+      v: 0.672856,
       widthMeters: 14.5,
       depthMeters: 6.8,
-      yawRadians: 0.22,
+      yawRadians: 0.384,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -3116,11 +3873,11 @@ class TsumaCityPlan {
       id: 'maneki_neko_row_m',
       district: 'Maneki Neko Brewery',
       kind: TsumaFoundationKind.house,
-      u: 0.244,
-      v: 0.686,
+      u: 0.238152,
+      v: 0.689367,
       widthMeters: 26.0,
       depthMeters: 9.0,
-      yawRadians: 0.12,
+      yawRadians: 0.3665,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -3130,11 +3887,11 @@ class TsumaCityPlan {
       id: 'maneki_neko_mid_shop',
       district: 'Maneki Neko Brewery',
       kind: TsumaFoundationKind.house,
-      u: 0.268,
-      v: 0.668,
+      u: 0.283595,
+      v: 0.670244,
       widthMeters: 15.5,
       depthMeters: 6.8,
-      yawRadians: -0.28,
+      yawRadians: -0.6283,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -3172,8 +3929,8 @@ class TsumaCityPlan {
       id: 'maneki_neko_south_e1',
       district: 'Maneki Neko Brewery',
       kind: TsumaFoundationKind.house,
-      u: 0.282,
-      v: 0.678,
+      u: 0.286873,
+      v: 0.691468,
       widthMeters: 14.5,
       depthMeters: 6.8,
       yawRadians: -0.36,
@@ -3187,10 +3944,10 @@ class TsumaCityPlan {
       district: 'Maneki Neko Brewery',
       kind: TsumaFoundationKind.house,
       u: 0.306,
-      v: 0.682,
+      v: 0.686489,
       widthMeters: 16.5,
       depthMeters: 7.0,
-      yawRadians: 0.08,
+      yawRadians: 0.2967,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -3200,9 +3957,9 @@ class TsumaCityPlan {
       id: 'maneki_neko_south_w',
       district: 'Maneki Neko Brewery',
       kind: TsumaFoundationKind.house,
-      u: 0.252,
-      v: 0.714,
-      widthMeters: 28.0,
+      u: 0.256158,
+      v: 0.710863,
+      widthMeters: 35.556,
       depthMeters: 8.5,
       yawRadians: -0.58,
       wallHeightMeters: 4.5,
@@ -3214,10 +3971,10 @@ class TsumaCityPlan {
       id: 'maneki_neko_south_m',
       district: 'Maneki Neko Brewery',
       kind: TsumaFoundationKind.house,
-      u: 0.276,
-      v: 0.722,
+      u: 0.277274,
+      v: 0.719530,
       widthMeters: 22.0,
-      depthMeters: 8.5,
+      depthMeters: 6.667,
       yawRadians: 0.25,
       wallHeightMeters: 4.5,
       roofHeightMeters: 2.0,
@@ -3228,10 +3985,10 @@ class TsumaCityPlan {
       id: 'maneki_neko_se_row',
       district: 'Maneki Neko Brewery',
       kind: TsumaFoundationKind.house,
-      u: 0.302,
-      v: 0.720,
-      widthMeters: 22.0,
-      depthMeters: 8.5,
+      u: 0.295840,
+      v: 0.722532,
+      widthMeters: 28.148,
+      depthMeters: 5.926,
       yawRadians: -0.68,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
@@ -3242,10 +3999,10 @@ class TsumaCityPlan {
       id: 'temple_amaterasu_sun_rotunda',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.sacred,
-      u: 0.3868,
-      v: 0.3861,
-      widthMeters: 33.0,
-      depthMeters: 33.0,
+      u: 0.38684,
+      v: 0.38606,
+      widthMeters: 36.5,
+      depthMeters: 36.5,
       yawRadians: 0.9634,
       wallHeightMeters: 13.5,
       roofHeightMeters: 6.1,
@@ -3256,12 +4013,12 @@ class TsumaCityPlan {
       id: 'temple_amaterasu_sw_turret',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.landmark,
-      u: 0.3777,
-      v: 0.4325,
-      widthMeters: 3.6,
-      depthMeters: 3.6,
+      u: 0.37741,
+      v: 0.43225,
+      widthMeters: 4.0,
+      depthMeters: 4.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 5.8,
+      wallHeightMeters: 5.0,
       roofHeightMeters: 2.2,
       tiers: 1,
       circular: false,
@@ -3270,12 +4027,12 @@ class TsumaCityPlan {
       id: 'temple_amaterasu_se_turret',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.landmark,
-      u: 0.4267,
-      v: 0.3932,
-      widthMeters: 3.6,
-      depthMeters: 3.6,
+      u: 0.42642,
+      v: 0.39295,
+      widthMeters: 4.0,
+      depthMeters: 3.8,
       yawRadians: 0.9634,
-      wallHeightMeters: 5.8,
+      wallHeightMeters: 5.0,
       roofHeightMeters: 2.2,
       tiers: 1,
       circular: false,
@@ -3284,12 +4041,12 @@ class TsumaCityPlan {
       id: 'temple_amaterasu_nw_stair_turret',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.landmark,
-      u: 0.3551,
-      v: 0.3958,
-      widthMeters: 3.6,
-      depthMeters: 3.6,
+      u: 0.34749,
+      v: 0.38148,
+      widthMeters: 4.0,
+      depthMeters: 4.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 5.8,
+      wallHeightMeters: 5.0,
       roofHeightMeters: 2.2,
       tiers: 1,
       circular: false,
@@ -3298,54 +4055,68 @@ class TsumaCityPlan {
       id: 'temple_amaterasu_west_cloister',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.sacred,
-      u: 0.3902,
-      v: 0.3345,
-      widthMeters: 16.0,
-      depthMeters: 6.5,
+      u: 0.41262,
+      v: 0.36522,
+      widthMeters: 39.5,
+      depthMeters: 2.5,
       yawRadians: 0.9634,
       wallHeightMeters: 5.2,
       roofHeightMeters: 2.3,
-      tiers: 2,
+      tiers: 1,
       circular: false,
     ),
     (
       id: 'temple_amaterasu_nw_gate',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.sacred,
-      u: 0.3781,
-      v: 0.3211,
-      widthMeters: 9.0,
-      depthMeters: 9.0,
+      u: 0.32618,
+      v: 0.33867,
+      widthMeters: 9.8,
+      depthMeters: 7.1,
       yawRadians: 0.9634,
-      wallHeightMeters: 5.4,
-      roofHeightMeters: 2.4,
-      tiers: 2,
+      wallHeightMeters: 16.0,
+      roofHeightMeters: 4.4,
+      tiers: 3,
       circular: false,
     ),
     (
       id: 'temple_amaterasu_nw_mid_gate',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.sacred,
-      u: 0.3397,
-      v: 0.3453,
-      widthMeters: 2.4,
-      depthMeters: 9.0,
+      u: 0.32762,
+      v: 0.40210,
+      widthMeters: 8.0,
+      depthMeters: 6.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 5.0,
-      roofHeightMeters: 2.2,
-      tiers: 1,
+      wallHeightMeters: 9.5,
+      roofHeightMeters: 3.0,
+      tiers: 2,
+      circular: false,
+    ),
+    (
+      id: 'temple_amaterasu_sw_gate',
+      district: 'Temple to Amaterasu',
+      kind: TsumaFoundationKind.sacred,
+      u: 0.35369,
+      v: 0.44397,
+      widthMeters: 7.5,
+      depthMeters: 6.0,
+      yawRadians: 0.9634,
+      wallHeightMeters: 9.2,
+      roofHeightMeters: 3.0,
+      tiers: 2,
       circular: false,
     ),
     (
       id: 'temple_amaterasu_north_annex1',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.house,
-      u: 0.4301,
-      v: 0.3330,
-      widthMeters: 7.0,
-      depthMeters: 14.0,
+      u: 0.42686,
+      v: 0.28114,
+      widthMeters: 6.0,
+      depthMeters: 13.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 4.4,
+      wallHeightMeters: 4.5,
       roofHeightMeters: 2.0,
       tiers: 1,
       circular: false,
@@ -3354,12 +4125,12 @@ class TsumaCityPlan {
       id: 'temple_amaterasu_north_annex2',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.house,
-      u: 0.4475,
-      v: 0.3486,
-      widthMeters: 7.0,
+      u: 0.40866,
+      v: 0.29478,
+      widthMeters: 6.0,
       depthMeters: 13.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 4.4,
+      wallHeightMeters: 4.5,
       roofHeightMeters: 2.0,
       tiers: 1,
       circular: false,
@@ -3368,13 +4139,83 @@ class TsumaCityPlan {
       id: 'temple_amaterasu_north_annex3',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.house,
-      u: 0.4632,
-      v: 0.3692,
-      widthMeters: 7.0,
-      depthMeters: 15.0,
+      u: 0.41989,
+      v: 0.24704,
+      widthMeters: 13.0,
+      depthMeters: 7.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 4.4,
+      wallHeightMeters: 4.5,
       roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'temple_amaterasu_ne_village_b1',
+      district: 'Temple to Amaterasu',
+      kind: TsumaFoundationKind.house,
+      u: 0.44069,
+      v: 0.28944,
+      widthMeters: 6.0,
+      depthMeters: 14.0,
+      yawRadians: 0.9634,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.2,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'temple_amaterasu_ne_village_b2',
+      district: 'Temple to Amaterasu',
+      kind: TsumaFoundationKind.house,
+      u: 0.42392,
+      v: 0.31209,
+      widthMeters: 14.0,
+      depthMeters: 8.0,
+      yawRadians: 0.9634,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.2,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'temple_amaterasu_ne_village_b3',
+      district: 'Temple to Amaterasu',
+      kind: TsumaFoundationKind.house,
+      u: 0.44289,
+      v: 0.31167,
+      widthMeters: 14.0,
+      depthMeters: 8.0,
+      yawRadians: 0.9634,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.2,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'temple_amaterasu_ne_village_b4',
+      district: 'Temple to Amaterasu',
+      kind: TsumaFoundationKind.house,
+      u: 0.43692,
+      v: 0.32567,
+      widthMeters: 5.0,
+      depthMeters: 9.0,
+      yawRadians: 0.9634,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.2,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'temple_amaterasu_ne_village_b5',
+      district: 'Temple to Amaterasu',
+      kind: TsumaFoundationKind.house,
+      u: 0.45190,
+      v: 0.32660,
+      widthMeters: 9.0,
+      depthMeters: 6.0,
+      yawRadians: 0.9634,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.2,
       tiers: 1,
       circular: false,
     ),
@@ -3382,54 +4223,68 @@ class TsumaCityPlan {
       id: 'temple_amaterasu_south_pav',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.sacred,
-      u: 0.4258,
-      v: 0.4241,
-      widthMeters: 10.5,
-      depthMeters: 10.5,
+      u: 0.41749,
+      v: 0.45010,
+      widthMeters: 10.4,
+      depthMeters: 10.4,
       yawRadians: 0.9634,
-      wallHeightMeters: 6.2,
-      roofHeightMeters: 2.8,
+      wallHeightMeters: 7.5,
+      roofHeightMeters: 3.0,
       tiers: 2,
       circular: true,
     ),
     (
       id: 'temple_amaterasu_east_hall',
       district: 'Temple to Amaterasu',
-      kind: TsumaFoundationKind.sacred,
-      u: 0.4475,
-      v: 0.3910,
-      widthMeters: 13.0,
-      depthMeters: 6.0,
+      kind: TsumaFoundationKind.house,
+      u: 0.48818,
+      v: 0.42119,
+      widthMeters: 8.0,
+      depthMeters: 13.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 5.6,
-      roofHeightMeters: 2.5,
-      tiers: 2,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.4,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'temple_amaterasu_se_outer_hall',
+      district: 'Temple to Amaterasu',
+      kind: TsumaFoundationKind.house,
+      u: 0.47504,
+      v: 0.47508,
+      widthMeters: 7.0,
+      depthMeters: 19.0,
+      yawRadians: 0.9634,
+      wallHeightMeters: 5.5,
+      roofHeightMeters: 2.4,
+      tiers: 1,
       circular: false,
     ),
     (
       id: 'temple_east_watchtower',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.landmark,
-      u: 0.4729,
-      v: 0.4159,
-      widthMeters: 11.5,
-      depthMeters: 11.5,
+      u: 0.46046,
+      v: 0.44430,
+      widthMeters: 10.0,
+      depthMeters: 10.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 9.5,
-      roofHeightMeters: 4.3,
-      tiers: 2,
+      wallHeightMeters: 17.0,
+      roofHeightMeters: 4.5,
+      tiers: 3,
       circular: false,
     ),
     (
       id: 'central_north_pagoda',
       district: 'Temple to Amaterasu',
       kind: TsumaFoundationKind.landmark,
-      u: 0.4482,
-      v: 0.4505,
-      widthMeters: 13.5,
-      depthMeters: 13.5,
+      u: 0.44246,
+      v: 0.50208,
+      widthMeters: 14.0,
+      depthMeters: 14.0,
       yawRadians: 0.9634,
-      wallHeightMeters: 12.0,
+      wallHeightMeters: 16.5,
       roofHeightMeters: 5.4,
       tiers: 3,
       circular: false,
@@ -3522,9 +4377,9 @@ class TsumaCityPlan {
       id: 'central_north_row_w',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.374,
-      v: 0.525,
-      widthMeters: 22.0,
+      u: 0.374360,
+      v: 0.527563,
+      widthMeters: 16.296,
       depthMeters: 8.0,
       yawRadians: -0.34,
       wallHeightMeters: 4.4,
@@ -3536,10 +4391,10 @@ class TsumaCityPlan {
       id: 'central_north_row_m',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.431,
-      v: 0.532,
+      u: 0.465004,
+      v: 0.533566,
       widthMeters: 18.0,
-      depthMeters: 8.0,
+      depthMeters: 5.926,
       yawRadians: 0.08,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
@@ -3550,8 +4405,8 @@ class TsumaCityPlan {
       id: 'central_north_row_s1',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.402,
-      v: 0.543,
+      u: 0.411747,
+      v: 0.544122,
       widthMeters: 20.0,
       depthMeters: 8.5,
       yawRadians: 0.00,
@@ -3564,11 +4419,11 @@ class TsumaCityPlan {
       id: 'central_north_row_s2',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.429,
-      v: 0.544,
-      widthMeters: 18.0,
+      u: 0.420614,
+      v: 0.528932,
+      widthMeters: 34.074,
       depthMeters: 8.0,
-      yawRadians: 0.00,
+      yawRadians: -0.5236,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -3578,11 +4433,11 @@ class TsumaCityPlan {
       id: 'central_north_row_s3',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.453,
-      v: 0.544,
-      widthMeters: 18.0,
+      u: 0.466497,
+      v: 0.550947,
+      widthMeters: 34.074,
       depthMeters: 8.0,
-      yawRadians: -0.10,
+      yawRadians: 0.1222,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -3592,8 +4447,8 @@ class TsumaCityPlan {
       id: 'central_north_row_ne',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.470,
-      v: 0.534,
+      u: 0.477797,
+      v: 0.535122,
       widthMeters: 24.0,
       depthMeters: 8.0,
       yawRadians: -0.60,
@@ -3606,11 +4461,11 @@ class TsumaCityPlan {
       id: 'shrine_south_row_1',
       district: 'Shrine to the Fortunes',
       kind: TsumaFoundationKind.house,
-      u: 0.537,
-      v: 0.524,
+      u: 0.524329,
+      v: 0.537468,
       widthMeters: 22.0,
       depthMeters: 8.5,
-      yawRadians: -0.58,
+      yawRadians: -1.1345,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -3620,11 +4475,11 @@ class TsumaCityPlan {
       id: 'shrine_south_row_2',
       district: 'Shrine to the Fortunes',
       kind: TsumaFoundationKind.house,
-      u: 0.553,
-      v: 0.517,
+      u: 0.552025,
+      v: 0.520367,
       widthMeters: 20.0,
       depthMeters: 8.0,
-      yawRadians: 0.04,
+      yawRadians: -0.1222,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -3648,8 +4503,8 @@ class TsumaCityPlan {
       id: 'shrine_south_row_4',
       district: 'Shrine to the Fortunes',
       kind: TsumaFoundationKind.house,
-      u: 0.525,
-      v: 0.554,
+      u: 0.518177,
+      v: 0.555122,
       widthMeters: 15.0,
       depthMeters: 8.5,
       yawRadians: 0.04,
@@ -3662,8 +4517,8 @@ class TsumaCityPlan {
       id: 'shrine_south_row_5',
       district: 'Shrine to the Fortunes',
       kind: TsumaFoundationKind.house,
-      u: 0.576,
-      v: 0.558,
+      u: 0.578924,
+      v: 0.556878,
       widthMeters: 22.0,
       depthMeters: 9.0,
       yawRadians: 0.04,
@@ -3676,8 +4531,8 @@ class TsumaCityPlan {
       id: 'shrine_south_row_6',
       district: 'Shrine to the Fortunes',
       kind: TsumaFoundationKind.house,
-      u: 0.616,
-      v: 0.527,
+      u: 0.618924,
+      v: 0.530367,
       widthMeters: 27.0,
       depthMeters: 9.0,
       yawRadians: 0.06,
@@ -3732,8 +4587,8 @@ class TsumaCityPlan {
       id: 'shrine_south_row_10',
       district: 'Shrine to the Fortunes',
       kind: TsumaFoundationKind.house,
-      u: 0.652,
-      v: 0.504,
+      u: 0.650051,
+      v: 0.508489,
       widthMeters: 20.0,
       depthMeters: 9.0,
       yawRadians: -0.18,
@@ -3746,8 +4601,8 @@ class TsumaCityPlan {
       id: 'shrine_south_row_11',
       district: 'Shrine to the Fortunes',
       kind: TsumaFoundationKind.house,
-      u: 0.652,
-      v: 0.483,
+      u: 0.646152,
+      v: 0.488612,
       widthMeters: 20.0,
       depthMeters: 8.5,
       yawRadians: -0.20,
@@ -3760,8 +4615,8 @@ class TsumaCityPlan {
       id: 'shrine_south_row_12',
       district: 'Shrine to the Fortunes',
       kind: TsumaFoundationKind.house,
-      u: 0.620,
-      v: 0.504,
+      u: 0.619025,
+      v: 0.508489,
       widthMeters: 21.0,
       depthMeters: 9.5,
       yawRadians: 0.34,
@@ -3788,8 +4643,8 @@ class TsumaCityPlan {
       id: 'central_west_row_2',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.376,
-      v: 0.570,
+      u: 0.387696,
+      v: 0.566633,
       widthMeters: 18.0,
       depthMeters: 6.8,
       yawRadians: 0.02,
@@ -3802,11 +4657,11 @@ class TsumaCityPlan {
       id: 'central_west_row_3',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.354,
-      v: 0.610,
-      widthMeters: 24.0,
+      u: 0.381406,
+      v: 0.587178,
+      widthMeters: 31.852,
       depthMeters: 7.4,
-      yawRadians: -0.52,
+      yawRadians: -0.733,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -3816,8 +4671,8 @@ class TsumaCityPlan {
       id: 'central_west_row_4',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.336,
-      v: 0.608,
+      u: 0.339899,
+      v: 0.602388,
       widthMeters: 18.0,
       depthMeters: 7.2,
       yawRadians: 0.22,
@@ -3831,7 +4686,7 @@ class TsumaCityPlan {
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
       u: 0.332,
-      v: 0.640,
+      v: 0.655713,
       widthMeters: 14.0,
       depthMeters: 7.0,
       yawRadians: 0.35,
@@ -3844,8 +4699,8 @@ class TsumaCityPlan {
       id: 'central_west_row_6',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.348,
-      v: 0.658,
+      u: 0.354823,
+      v: 0.661367,
       widthMeters: 16.0,
       depthMeters: 7.0,
       yawRadians: 0.08,
@@ -3858,8 +4713,8 @@ class TsumaCityPlan {
       id: 'central_west_row_7',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.334,
-      v: 0.684,
+      u: 0.335949,
+      v: 0.695223,
       widthMeters: 19.0,
       depthMeters: 7.0,
       yawRadians: 0.06,
@@ -3872,11 +4727,11 @@ class TsumaCityPlan {
       id: 'central_west_row_8',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.353,
-      v: 0.680,
-      widthMeters: 16.0,
+      u: 0.354238,
+      v: 0.677439,
+      widthMeters: 28.148,
       depthMeters: 7.0,
-      yawRadians: -0.52,
+      yawRadians: -0.8727,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -3886,8 +4741,8 @@ class TsumaCityPlan {
       id: 'central_market_monument',
       district: 'Central Market',
       kind: TsumaFoundationKind.monument,
-      u: 0.368,
-      v: 0.586,
+      u: 0.367026,
+      v: 0.569165,
       widthMeters: 4.8,
       depthMeters: 4.8,
       yawRadians: 0.00,
@@ -3900,8 +4755,8 @@ class TsumaCityPlan {
       id: 'central_market_hex_pav',
       district: 'Central Market',
       kind: TsumaFoundationKind.monument,
-      u: 0.414,
-      v: 0.573,
+      u: 0.424721,
+      v: 0.574122,
       widthMeters: 7.5,
       depthMeters: 7.5,
       yawRadians: 0.00,
@@ -3914,27 +4769,13 @@ class TsumaCityPlan {
       id: 'laughing_carp_main_inn',
       district: 'House of the Laughing Carp',
       kind: TsumaFoundationKind.landmark,
-      u: 0.402,
-      v: 0.608,
+      u: 0.401714,
+      v: 0.604776,
       widthMeters: 25.0,
-      depthMeters: 12.5,
-      yawRadians: -0.14,
+      depthMeters: 20.741,
+      yawRadians: -0.9774,
       wallHeightMeters: 7.0,
       roofHeightMeters: 3.1,
-      tiers: 2,
-      circular: false,
-    ),
-    (
-      id: 'laughing_carp_tower',
-      district: 'House of the Laughing Carp',
-      kind: TsumaFoundationKind.landmark,
-      u: 0.398,
-      v: 0.592,
-      widthMeters: 10.5,
-      depthMeters: 9.5,
-      yawRadians: -0.14,
-      wallHeightMeters: 9.2,
-      roofHeightMeters: 4.1,
       tiers: 2,
       circular: false,
     ),
@@ -3956,25 +4797,11 @@ class TsumaCityPlan {
       id: 'canal_east_row_1',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.477,
-      v: 0.602,
-      widthMeters: 24.0,
-      depthMeters: 8.5,
-      yawRadians: -0.64,
-      wallHeightMeters: 4.4,
-      roofHeightMeters: 2.0,
-      tiers: 1,
-      circular: false,
-    ),
-    (
-      id: 'canal_east_row_2',
-      district: 'Central Market',
-      kind: TsumaFoundationKind.house,
-      u: 0.462,
-      v: 0.616,
-      widthMeters: 14.0,
-      depthMeters: 7.5,
-      yawRadians: 0.08,
+      u: 0.487265,
+      v: 0.601180,
+      widthMeters: 25.926,
+      depthMeters: 5.185,
+      yawRadians: -0.925,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -3984,11 +4811,11 @@ class TsumaCityPlan {
       id: 'canal_east_row_3',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.456,
-      v: 0.638,
+      u: 0.469175,
+      v: 0.644557,
       widthMeters: 21.0,
-      depthMeters: 8.5,
-      yawRadians: -0.78,
+      depthMeters: 4.444,
+      yawRadians: -1.1345,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -3998,11 +4825,11 @@ class TsumaCityPlan {
       id: 'canal_east_row_4',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.487,
-      v: 0.638,
+      u: 0.487939,
+      v: 0.645273,
       widthMeters: 20.0,
-      depthMeters: 8.5,
-      yawRadians: -0.68,
+      depthMeters: 3.704,
+      yawRadians: -0.9076,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -4012,11 +4839,11 @@ class TsumaCityPlan {
       id: 'canal_east_row_5',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.499,
-      v: 0.606,
+      u: 0.507772,
+      v: 0.611611,
       widthMeters: 22.0,
       depthMeters: 9.5,
-      yawRadians: -0.64,
+      yawRadians: -1.117,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -4026,8 +4853,8 @@ class TsumaCityPlan {
       id: 'canal_east_row_6',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.517,
-      v: 0.576,
+      u: 0.521873,
+      v: 0.582734,
       widthMeters: 17.0,
       depthMeters: 8.5,
       yawRadians: 0.08,
@@ -4040,11 +4867,11 @@ class TsumaCityPlan {
       id: 'poisoned_water_sake_house',
       district: 'Poisoned Water Sake House',
       kind: TsumaFoundationKind.landmark,
-      u: 0.546,
-      v: 0.614,
-      widthMeters: 24.0,
-      depthMeters: 20.0,
-      yawRadians: 0.04,
+      u: 0.547586,
+      v: 0.620238,
+      widthMeters: 30.37,
+      depthMeters: 29.63,
+      yawRadians: -0.8029,
       wallHeightMeters: 9.8,
       roofHeightMeters: 4.4,
       tiers: 2,
@@ -4054,10 +4881,10 @@ class TsumaCityPlan {
       id: 'sake_house_south_l1',
       district: 'Poisoned Water Sake House',
       kind: TsumaFoundationKind.house,
-      u: 0.502,
-      v: 0.674,
+      u: 0.489607,
+      v: 0.676418,
       widthMeters: 20.0,
-      depthMeters: 7.2,
+      depthMeters: 7.407,
       yawRadians: 0.10,
       wallHeightMeters: 4.5,
       roofHeightMeters: 2.0,
@@ -4068,11 +4895,11 @@ class TsumaCityPlan {
       id: 'sake_house_south_l2',
       district: 'Poisoned Water Sake House',
       kind: TsumaFoundationKind.house,
-      u: 0.538,
-      v: 0.684,
+      u: 0.524491,
+      v: 0.679521,
       widthMeters: 22.0,
-      depthMeters: 7.4,
-      yawRadians: -0.10,
+      depthMeters: 4.444,
+      yawRadians: 0.0698,
       wallHeightMeters: 4.5,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -4096,11 +4923,11 @@ class TsumaCityPlan {
       id: 'sake_house_east_row_1',
       district: 'Poisoned Water Sake House',
       kind: TsumaFoundationKind.house,
-      u: 0.588,
-      v: 0.634,
-      widthMeters: 24.0,
+      u: 0.595186,
+      v: 0.631308,
+      widthMeters: 47.407,
       depthMeters: 8.5,
-      yawRadians: -0.88,
+      yawRadians: -1.0647,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -4110,11 +4937,11 @@ class TsumaCityPlan {
       id: 'sake_house_east_row_2',
       district: 'Poisoned Water Sake House',
       kind: TsumaFoundationKind.house,
-      u: 0.604,
-      v: 0.610,
+      u: 0.612772,
+      v: 0.630202,
       widthMeters: 17.0,
       depthMeters: 8.0,
-      yawRadians: -0.78,
+      yawRadians: -1.0996,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -4124,11 +4951,11 @@ class TsumaCityPlan {
       id: 'sake_house_se_row',
       district: 'Poisoned Water Sake House',
       kind: TsumaFoundationKind.house,
-      u: 0.613,
-      v: 0.660,
-      widthMeters: 21.0,
+      u: 0.621627,
+      v: 0.661505,
+      widthMeters: 17.778,
       depthMeters: 9.0,
-      yawRadians: 0.05,
+      yawRadians: -0.1571,
       wallHeightMeters: 4.5,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -4138,11 +4965,11 @@ class TsumaCityPlan {
       id: 'merchant_canal_row_w',
       district: 'Merchant House of the Exotic',
       kind: TsumaFoundationKind.house,
-      u: 0.388,
-      v: 0.700,
-      widthMeters: 30.0,
-      depthMeters: 8.5,
-      yawRadians: -0.82,
+      u: 0.394785,
+      v: 0.697680,
+      widthMeters: 36.296,
+      depthMeters: 7.407,
+      yawRadians: -0.9425,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -4152,27 +4979,13 @@ class TsumaCityPlan {
       id: 'merchant_house_main_hall',
       district: 'Merchant House of the Exotic',
       kind: TsumaFoundationKind.landmark,
-      u: 0.436,
-      v: 0.685,
+      u: 0.429307,
+      v: 0.701963,
       widthMeters: 34.0,
-      depthMeters: 19.0,
-      yawRadians: -0.52,
+      depthMeters: 26.667,
+      yawRadians: -0.925,
       wallHeightMeters: 9.8,
       roofHeightMeters: 4.4,
-      tiers: 2,
-      circular: false,
-    ),
-    (
-      id: 'merchant_house_west_wing',
-      district: 'Merchant House of the Exotic',
-      kind: TsumaFoundationKind.landmark,
-      u: 0.415,
-      v: 0.708,
-      widthMeters: 17.0,
-      depthMeters: 11.5,
-      yawRadians: -0.52,
-      wallHeightMeters: 7.2,
-      roofHeightMeters: 3.2,
       tiers: 2,
       circular: false,
     ),
@@ -4180,11 +4993,11 @@ class TsumaCityPlan {
       id: 'merchant_house_east_wing',
       district: 'Merchant House of the Exotic',
       kind: TsumaFoundationKind.house,
-      u: 0.460,
-      v: 0.713,
-      widthMeters: 24.0,
-      depthMeters: 9.0,
-      yawRadians: -0.68,
+      u: 0.460470,
+      v: 0.705102,
+      widthMeters: 17.778,
+      depthMeters: 5.185,
+      yawRadians: -0.9599,
       wallHeightMeters: 4.8,
       roofHeightMeters: 2.2,
       tiers: 1,
@@ -4194,8 +5007,8 @@ class TsumaCityPlan {
       id: 'merchant_house_se_hall',
       district: 'Merchant House of the Exotic',
       kind: TsumaFoundationKind.landmark,
-      u: 0.480,
-      v: 0.724,
+      u: 0.486823,
+      v: 0.736346,
       widthMeters: 22.0,
       depthMeters: 10.5,
       yawRadians: -0.52,
@@ -4208,8 +5021,8 @@ class TsumaCityPlan {
       id: 'merchant_house_e_row',
       district: 'Merchant House of the Exotic',
       kind: TsumaFoundationKind.house,
-      u: 0.494,
-      v: 0.728,
+      u: 0.494975,
+      v: 0.735856,
       widthMeters: 18.0,
       depthMeters: 7.4,
       yawRadians: -0.48,
@@ -4222,11 +5035,11 @@ class TsumaCityPlan {
       id: 'merchant_house_ne_row',
       district: 'Merchant House of the Exotic',
       kind: TsumaFoundationKind.house,
-      u: 0.482,
-      v: 0.697,
+      u: 0.498079,
+      v: 0.689015,
       widthMeters: 22.0,
-      depthMeters: 8.5,
-      yawRadians: -0.68,
+      depthMeters: 4.444,
+      yawRadians: -0.9425,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -4236,11 +5049,11 @@ class TsumaCityPlan {
       id: 'merchant_north_quay_annex',
       district: 'Merchant House of the Exotic',
       kind: TsumaFoundationKind.house,
-      u: 0.391,
-      v: 0.756,
+      u: 0.382399,
+      v: 0.755225,
       widthMeters: 18.0,
-      depthMeters: 9.0,
-      yawRadians: -0.35,
+      depthMeters: 7.407,
+      yawRadians: -0.9948,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -4250,11 +5063,11 @@ class TsumaCityPlan {
       id: 'merchant_north_quay_annex2',
       district: 'Merchant House of the Exotic',
       kind: TsumaFoundationKind.house,
-      u: 0.440,
-      v: 0.768,
+      u: 0.429279,
+      v: 0.770245,
       widthMeters: 22.0,
       depthMeters: 9.0,
-      yawRadians: -0.45,
+      yawRadians: -1.0297,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -4306,8 +5119,8 @@ class TsumaCityPlan {
       id: 'north_corner_pagoda',
       district: 'North Harbor Quay',
       kind: TsumaFoundationKind.landmark,
-      u: 0.332,
-      v: 0.782,
+      u: 0.327127,
+      v: 0.783122,
       widthMeters: 13.5,
       depthMeters: 13.5,
       yawRadians: 0.04,
@@ -4320,11 +5133,11 @@ class TsumaCityPlan {
       id: 'north_quay_back_shop_w',
       district: 'North Harbor Quay',
       kind: TsumaFoundationKind.house,
-      u: 0.356,
-      v: 0.762,
-      widthMeters: 12.0,
+      u: 0.356531,
+      v: 0.754051,
+      widthMeters: 27.407,
       depthMeters: 6.4,
-      yawRadians: 0.04,
+      yawRadians: -0.8901,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -4334,11 +5147,11 @@ class TsumaCityPlan {
       id: 'north_quay_back_shop_e',
       district: 'North Harbor Quay',
       kind: TsumaFoundationKind.house,
-      u: 0.376,
-      v: 0.762,
+      u: 0.375627,
+      v: 0.745295,
       widthMeters: 11.5,
-      depthMeters: 6.4,
-      yawRadians: 0.04,
+      depthMeters: 8.148,
+      yawRadians: 0.3316,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -4348,7 +5161,7 @@ class TsumaCityPlan {
       id: 'north_quay_shop_w',
       district: 'North Harbor Quay',
       kind: TsumaFoundationKind.house,
-      u: 0.350,
+      u: 0.349025,
       v: 0.783,
       widthMeters: 11.2,
       depthMeters: 6.4,
@@ -4362,8 +5175,8 @@ class TsumaCityPlan {
       id: 'north_quay_gate_shop',
       district: 'North Harbor Quay',
       kind: TsumaFoundationKind.house,
-      u: 0.368,
-      v: 0.784,
+      u: 0.365076,
+      v: 0.766043,
       widthMeters: 11.2,
       depthMeters: 6.4,
       yawRadians: 0.04,
@@ -4376,11 +5189,11 @@ class TsumaCityPlan {
       id: 'north_quay_hall',
       district: 'North Harbor Quay',
       kind: TsumaFoundationKind.landmark,
-      u: 0.391,
-      v: 0.793,
+      u: 0.387101,
+      v: 0.794123,
       widthMeters: 18.5,
       depthMeters: 10.5,
-      yawRadians: 0.24,
+      yawRadians: 0.5585,
       wallHeightMeters: 6.4,
       roofHeightMeters: 2.9,
       tiers: 2,
@@ -4390,11 +5203,11 @@ class TsumaCityPlan {
       id: 'north_quay_east_warehouse',
       district: 'North Harbor Quay',
       kind: TsumaFoundationKind.house,
-      u: 0.428,
-      v: 0.804,
+      u: 0.429949,
+      v: 0.800633,
       widthMeters: 23.0,
       depthMeters: 10.5,
-      yawRadians: -0.14,
+      yawRadians: -0.2618,
       wallHeightMeters: 6.4,
       roofHeightMeters: 2.9,
       tiers: 1,
@@ -4404,8 +5217,8 @@ class TsumaCityPlan {
       id: 'waterwheel_north_curved_row',
       district: 'North Harbor Quay',
       kind: TsumaFoundationKind.house,
-      u: 0.463,
-      v: 0.766,
+      u: 0.473721,
+      v: 0.769367,
       widthMeters: 22.0,
       depthMeters: 9.0,
       yawRadians: -0.58,
@@ -4460,9 +5273,9 @@ class TsumaCityPlan {
       id: 'peninsula_west_warehouse_row',
       district: 'Pagoda Peninsula',
       kind: TsumaFoundationKind.house,
-      u: 0.262,
-      v: 0.852,
-      widthMeters: 27.0,
+      u: 0.271504,
+      v: 0.854832,
+      widthMeters: 34.074,
       depthMeters: 7.4,
       yawRadians: -0.10,
       wallHeightMeters: 4.4,
@@ -4576,7 +5389,7 @@ class TsumaCityPlan {
       v: 0.924,
       widthMeters: 23.0,
       depthMeters: 8.2,
-      yawRadians: 0.68,
+      yawRadians: 0.9948,
       wallHeightMeters: 4.8,
       roofHeightMeters: 2.2,
       tiers: 1,
@@ -4600,11 +5413,11 @@ class TsumaCityPlan {
       id: 'south_dock_large_hall',
       district: 'South Willow Dockland',
       kind: TsumaFoundationKind.landmark,
-      u: 0.499,
-      v: 0.896,
+      u: 0.494851,
+      v: 0.905811,
       widthMeters: 26.0,
-      depthMeters: 14.0,
-      yawRadians: -0.18,
+      depthMeters: 15.556,
+      yawRadians: -0.7854,
       wallHeightMeters: 6.2,
       roofHeightMeters: 2.8,
       tiers: 2,
@@ -4656,10 +5469,10 @@ class TsumaCityPlan {
       id: 'gate_of_duels_west_court_n',
       district: 'Gate of Duels',
       kind: TsumaFoundationKind.house,
-      u: 0.630,
-      v: 0.605,
+      u: 0.637558,
+      v: 0.605073,
       widthMeters: 22.0,
-      depthMeters: 9.0,
+      depthMeters: 4.444,
       yawRadians: 0.08,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
@@ -4670,11 +5483,11 @@ class TsumaCityPlan {
       id: 'gate_of_duels_west_court_s',
       district: 'Gate of Duels',
       kind: TsumaFoundationKind.house,
-      u: 0.633,
-      v: 0.625,
-      widthMeters: 22.0,
-      depthMeters: 9.5,
-      yawRadians: 0.08,
+      u: 0.630531,
+      v: 0.628524,
+      widthMeters: 17.037,
+      depthMeters: 5.926,
+      yawRadians: -0.0873,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -4684,8 +5497,8 @@ class TsumaCityPlan {
       id: 'gate_of_duels_flank_n',
       district: 'Gate of Duels',
       kind: TsumaFoundationKind.house,
-      u: 0.651,
-      v: 0.552,
+      u: 0.651975,
+      v: 0.558734,
       widthMeters: 14.0,
       depthMeters: 7.5,
       yawRadians: 1.45,
@@ -4838,8 +5651,8 @@ class TsumaCityPlan {
       id: 'academy_south_west_wing',
       district: 'Kakita Dueling Academy',
       kind: TsumaFoundationKind.house,
-      u: 0.746,
-      v: 0.674,
+      u: 0.739177,
+      v: 0.689713,
       widthMeters: 9.5,
       depthMeters: 22.0,
       yawRadians: -0.45,
@@ -4880,11 +5693,11 @@ class TsumaCityPlan {
       id: 'east_inner_north_row_1',
       district: 'East Inner Harbor',
       kind: TsumaFoundationKind.house,
-      u: 0.526,
-      v: 0.718,
+      u: 0.520152,
+      v: 0.721367,
       widthMeters: 19.0,
       depthMeters: 7.5,
-      yawRadians: -0.34,
+      yawRadians: -0.4363,
       wallHeightMeters: 4.5,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -4908,11 +5721,11 @@ class TsumaCityPlan {
       id: 'east_inner_north_pav',
       district: 'East Inner Harbor',
       kind: TsumaFoundationKind.house,
-      u: 0.585,
-      v: 0.684,
-      widthMeters: 9.5,
-      depthMeters: 9.5,
-      yawRadians: 0.04,
+      u: 0.588637,
+      v: 0.683590,
+      widthMeters: 7.407,
+      depthMeters: 6.667,
+      yawRadians: 0.5236,
       wallHeightMeters: 5.4,
       roofHeightMeters: 2.4,
       tiers: 1,
@@ -4922,8 +5735,8 @@ class TsumaCityPlan {
       id: 'east_inner_south_wh_1',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
-      u: 0.558,
-      v: 0.806,
+      u: 0.552152,
+      v: 0.808245,
       widthMeters: 22.0,
       depthMeters: 8.2,
       yawRadians: -0.38,
@@ -4936,11 +5749,11 @@ class TsumaCityPlan {
       id: 'east_inner_south_wh_2',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
-      u: 0.584,
+      u: 0.582051,
       v: 0.832,
       widthMeters: 30.0,
       depthMeters: 7.8,
-      yawRadians: 0.72,
+      yawRadians: 0.8378,
       wallHeightMeters: 4.8,
       roofHeightMeters: 2.2,
       tiers: 1,
@@ -4950,11 +5763,11 @@ class TsumaCityPlan {
       id: 'east_inner_south_wh_3',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
-      u: 0.596,
+      u: 0.602823,
       v: 0.774,
       widthMeters: 25.0,
       depthMeters: 8.4,
-      yawRadians: 0.64,
+      yawRadians: 0.9076,
       wallHeightMeters: 4.8,
       roofHeightMeters: 2.2,
       tiers: 1,
@@ -4992,11 +5805,11 @@ class TsumaCityPlan {
       id: 'se_docks_main_hall',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.landmark,
-      u: 0.678,
-      v: 0.794,
-      widthMeters: 24.0,
+      u: 0.686220,
+      v: 0.798952,
+      widthMeters: 30.37,
       depthMeters: 10.5,
-      yawRadians: -0.42,
+      yawRadians: -0.6458,
       wallHeightMeters: 6.2,
       roofHeightMeters: 2.8,
       tiers: 2,
@@ -5020,11 +5833,11 @@ class TsumaCityPlan {
       id: 'se_docks_river_row_e',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
-      u: 0.662,
-      v: 0.742,
+      u: 0.662975,
+      v: 0.738633,
       widthMeters: 19.0,
       depthMeters: 7.8,
-      yawRadians: 0.58,
+      yawRadians: 0.8901,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -5034,11 +5847,11 @@ class TsumaCityPlan {
       id: 'se_docks_bridge_annex',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
-      u: 0.669,
-      v: 0.715,
+      u: 0.674848,
+      v: 0.723979,
       widthMeters: 22.0,
       depthMeters: 8.5,
-      yawRadians: 0.68,
+      yawRadians: 0.9599,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -5048,11 +5861,11 @@ class TsumaCityPlan {
       id: 'se_docks_south_row_1',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
-      u: 0.556,
+      u: 0.559899,
       v: 0.862,
       widthMeters: 22.0,
       depthMeters: 8.0,
-      yawRadians: -0.06,
+      yawRadians: -0.2094,
       wallHeightMeters: 4.6,
       roofHeightMeters: 2.1,
       tiers: 1,
@@ -5063,7 +5876,7 @@ class TsumaCityPlan {
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
       u: 0.588,
-      v: 0.860,
+      v: 0.849899,
       widthMeters: 16.0,
       depthMeters: 7.4,
       yawRadians: -0.22,
@@ -5080,7 +5893,7 @@ class TsumaCityPlan {
       v: 0.848,
       widthMeters: 16.5,
       depthMeters: 7.6,
-      yawRadians: 0.52,
+      yawRadians: 0.7854,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -5090,11 +5903,11 @@ class TsumaCityPlan {
       id: 'se_docks_south_cottage_2',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
-      u: 0.646,
-      v: 0.834,
+      u: 0.641126,
+      v: 0.837367,
       widthMeters: 15.0,
       depthMeters: 7.0,
-      yawRadians: 0.52,
+      yawRadians: 0.8378,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -5104,11 +5917,11 @@ class TsumaCityPlan {
       id: 'se_docks_south_cottage_3',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
-      u: 0.664,
-      v: 0.820,
+      u: 0.661076,
+      v: 0.827856,
       widthMeters: 14.0,
       depthMeters: 6.8,
-      yawRadians: -0.35,
+      yawRadians: -0.5061,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -5118,9 +5931,9 @@ class TsumaCityPlan {
       id: 'se_docks_south_cottage_4',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
-      u: 0.532,
-      v: 0.916,
-      widthMeters: 18.0,
+      u: 0.537461,
+      v: 0.916723,
+      widthMeters: 23.704,
       depthMeters: 7.4,
       yawRadians: -0.36,
       wallHeightMeters: 4.4,
@@ -5160,8 +5973,8 @@ class TsumaCityPlan {
       id: 'se_docks_yard_shed_1',
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
-      u: 0.588,
-      v: 0.805,
+      u: 0.593848,
+      v: 0.808367,
       widthMeters: 11.0,
       depthMeters: 6.5,
       yawRadians: -0.35,
@@ -5217,10 +6030,10 @@ class TsumaCityPlan {
       district: 'SE Docks & Warehouses',
       kind: TsumaFoundationKind.house,
       u: 0.528,
-      v: 0.818,
+      v: 0.815755,
       widthMeters: 12.0,
       depthMeters: 6.4,
-      yawRadians: 0.48,
+      yawRadians: 1.117,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -5230,11 +6043,11 @@ class TsumaCityPlan {
       id: 'east_inner_north_wharf_h1',
       district: 'East Inner Harbor',
       kind: TsumaFoundationKind.house,
-      u: 0.514,
-      v: 0.752,
+      u: 0.513025,
+      v: 0.758734,
       widthMeters: 13.0,
       depthMeters: 6.8,
-      yawRadians: -0.30,
+      yawRadians: -0.4538,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -5244,8 +6057,8 @@ class TsumaCityPlan {
       id: 'east_inner_north_wharf_h2',
       district: 'East Inner Harbor',
       kind: TsumaFoundationKind.house,
-      u: 0.548,
-      v: 0.734,
+      u: 0.543127,
+      v: 0.735122,
       widthMeters: 14.0,
       depthMeters: 6.8,
       yawRadians: -0.40,
@@ -5314,8 +6127,8 @@ class TsumaCityPlan {
       id: 'sw_bridge_north_row',
       district: 'SW Outer Bank',
       kind: TsumaFoundationKind.house,
-      u: 0.197,
-      v: 0.748,
+      u: 0.203823,
+      v: 0.753612,
       widthMeters: 21.0,
       depthMeters: 7.5,
       yawRadians: -0.64,
@@ -5342,25 +6155,11 @@ class TsumaCityPlan {
       id: 'little_khanbulak_court_s',
       district: 'Little Khanbulak',
       kind: TsumaFoundationKind.house,
-      u: 0.264,
-      v: 0.736,
+      u: 0.266800,
+      v: 0.737216,
       widthMeters: 23.0,
-      depthMeters: 8.5,
-      yawRadians: 0.06,
-      wallHeightMeters: 4.4,
-      roofHeightMeters: 2.0,
-      tiers: 1,
-      circular: false,
-    ),
-    (
-      id: 'little_khanbulak_court_se',
-      district: 'Little Khanbulak',
-      kind: TsumaFoundationKind.house,
-      u: 0.289,
-      v: 0.736,
-      widthMeters: 17.0,
-      depthMeters: 8.0,
-      yawRadians: -0.45,
+      depthMeters: 5.185,
+      yawRadians: 0.2967,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -5370,8 +6169,8 @@ class TsumaCityPlan {
       id: 'little_khanbulak_canal_row',
       district: 'Little Khanbulak',
       kind: TsumaFoundationKind.house,
-      u: 0.318,
-      v: 0.726,
+      u: 0.314101,
+      v: 0.729367,
       widthMeters: 26.0,
       depthMeters: 8.5,
       yawRadians: -0.76,
@@ -5381,28 +6180,14 @@ class TsumaCityPlan {
       circular: false,
     ),
     (
-      id: 'canal_east_row_1n',
-      district: 'Central Market',
-      kind: TsumaFoundationKind.house,
-      u: 0.491,
-      v: 0.600,
-      widthMeters: 13.5,
-      depthMeters: 7.0,
-      yawRadians: 0.00,
-      wallHeightMeters: 4.2,
-      roofHeightMeters: 1.9,
-      tiers: 1,
-      circular: false,
-    ),
-    (
       id: 'canal_east_row_4e',
       district: 'Central Market',
       kind: TsumaFoundationKind.house,
-      u: 0.496,
-      v: 0.653,
-      widthMeters: 18.0,
-      depthMeters: 7.5,
-      yawRadians: 0.10,
+      u: 0.499706,
+      v: 0.657528,
+      widthMeters: 25.926,
+      depthMeters: 8.148,
+      yawRadians: 0.2793,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -5412,11 +6197,11 @@ class TsumaCityPlan {
       id: 'merchant_canal_hut_sw',
       district: 'Merchant Quarter',
       kind: TsumaFoundationKind.house,
-      u: 0.373,
-      v: 0.728,
+      u: 0.382961,
+      v: 0.724994,
       widthMeters: 12.5,
-      depthMeters: 9.0,
-      yawRadians: 0.10,
+      depthMeters: 5.926,
+      yawRadians: 0.2443,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -5426,11 +6211,11 @@ class TsumaCityPlan {
       id: 'shrine_south_row_3e',
       district: 'Shrine Quarter',
       kind: TsumaFoundationKind.house,
-      u: 0.562,
-      v: 0.545,
+      u: 0.558101,
+      v: 0.542755,
       widthMeters: 22.0,
       depthMeters: 8.5,
-      yawRadians: -0.85,
+      yawRadians: -1.0297,
       wallHeightMeters: 4.4,
       roofHeightMeters: 2.0,
       tiers: 1,
@@ -5482,11 +6267,11 @@ class TsumaCityPlan {
       id: 'gate_of_duels_court_pav',
       district: 'Gate of Duels',
       kind: TsumaFoundationKind.house,
-      u: 0.599,
-      v: 0.596,
+      u: 0.603522,
+      v: 0.593069,
       widthMeters: 14.0,
-      depthMeters: 9.5,
-      yawRadians: 0.15,
+      depthMeters: 5.926,
+      yawRadians: 0.4712,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -5496,11 +6281,11 @@ class TsumaCityPlan {
       id: 'gate_of_duels_court_diag',
       district: 'Gate of Duels',
       kind: TsumaFoundationKind.house,
-      u: 0.583,
-      v: 0.615,
+      u: 0.584949,
+      v: 0.617245,
       widthMeters: 19.0,
       depthMeters: 8.5,
-      yawRadians: -0.82,
+      yawRadians: -1.0297,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
       tiers: 1,
@@ -5581,12 +6366,572 @@ class TsumaCityPlan {
       district: 'SE Docks',
       kind: TsumaFoundationKind.house,
       u: 0.577,
-      v: 0.905,
+      v: 0.910612,
       widthMeters: 16.0,
       depthMeters: 10.0,
-      yawRadians: -0.35,
+      yawRadians: -0.6632,
       wallHeightMeters: 4.2,
       roofHeightMeters: 1.9,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'canal_east_row_3_copy',
+      district: 'Central Market',
+      kind: TsumaFoundationKind.house,
+      u: 0.440240,
+      v: 0.638600,
+      widthMeters: 21.0,
+      depthMeters: 4.444,
+      yawRadians: -1.0123,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'canal_east_row_3_copy2',
+      district: 'Central Market',
+      kind: TsumaFoundationKind.house,
+      u: 0.452978,
+      v: 0.648032,
+      widthMeters: 15.556,
+      depthMeters: 6.667,
+      yawRadians: 0.2269,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'canal_east_row_1_copy',
+      district: 'Central Market',
+      kind: TsumaFoundationKind.house,
+      u: 0.472931,
+      v: 0.614287,
+      widthMeters: 11.111,
+      depthMeters: 5.185,
+      yawRadians: 0.0175,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'canal_east_row_1_copy2',
+      district: 'Central Market',
+      kind: TsumaFoundationKind.house,
+      u: 0.489804,
+      v: 0.585883,
+      widthMeters: 11.111,
+      depthMeters: 5.185,
+      yawRadians: 0.0175,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'sake_house_south_l2_copy',
+      district: 'Poisoned Water Sake House',
+      kind: TsumaFoundationKind.house,
+      u: 0.537441,
+      v: 0.690538,
+      widthMeters: 15.556,
+      depthMeters: 4.444,
+      yawRadians: -1.0996,
+      wallHeightMeters: 4.504,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'sake_house_south_l2_copy2',
+      district: 'Poisoned Water Sake House',
+      kind: TsumaFoundationKind.house,
+      u: 0.508505,
+      v: 0.689070,
+      widthMeters: 15.556,
+      depthMeters: 4.444,
+      yawRadians: -1.0996,
+      wallHeightMeters: 4.504,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'canal_east_row_4_copy',
+      district: 'Central Market',
+      kind: TsumaFoundationKind.house,
+      u: 0.514559,
+      v: 0.651661,
+      widthMeters: 20.0,
+      depthMeters: 3.704,
+      yawRadians: -0.9076,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'merchant_canal_hut_sw_copy',
+      district: 'Merchant Quarter',
+      kind: TsumaFoundationKind.house,
+      u: 0.413480,
+      v: 0.673021,
+      widthMeters: 12.504,
+      depthMeters: 5.926,
+      yawRadians: 0.2443,
+      wallHeightMeters: 4.2,
+      roofHeightMeters: 1.9,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'merchant_canal_hut_sw_copy2',
+      district: 'Merchant Quarter',
+      kind: TsumaFoundationKind.house,
+      u: 0.453745,
+      v: 0.725425,
+      widthMeters: 12.504,
+      depthMeters: 5.926,
+      yawRadians: 0.1571,
+      wallHeightMeters: 4.2,
+      roofHeightMeters: 1.9,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'merchant_north_quay_annex_copy',
+      district: 'Merchant House of the Exotic',
+      kind: TsumaFoundationKind.house,
+      u: 0.409393,
+      v: 0.763096,
+      widthMeters: 18.0,
+      depthMeters: 8.148,
+      yawRadians: -0.8727,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'merchant_north_quay_annex_copy2',
+      district: 'Merchant House of the Exotic',
+      kind: TsumaFoundationKind.house,
+      u: 0.398298,
+      v: 0.754879,
+      widthMeters: 18.0,
+      depthMeters: 7.407,
+      yawRadians: 0.2967,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'north_quay_shop_w_copy',
+      district: 'North Harbor Quay',
+      kind: TsumaFoundationKind.house,
+      u: 0.365898,
+      v: 0.784899,
+      widthMeters: 11.2,
+      depthMeters: 6.4,
+      yawRadians: 0.04,
+      wallHeightMeters: 4.2,
+      roofHeightMeters: 1.9,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'east_inner_north_wharf_h1_copy',
+      district: 'East Inner Harbor',
+      kind: TsumaFoundationKind.house,
+      u: 0.495785,
+      v: 0.764000,
+      widthMeters: 13.0,
+      depthMeters: 6.8,
+      yawRadians: -0.4538,
+      wallHeightMeters: 4.2,
+      roofHeightMeters: 1.9,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'east_inner_north_wharf_h2_copy',
+      district: 'East Inner Harbor',
+      kind: TsumaFoundationKind.house,
+      u: 0.562122,
+      v: 0.723167,
+      widthMeters: 8.889,
+      depthMeters: 6.8,
+      yawRadians: -0.4,
+      wallHeightMeters: 4.2,
+      roofHeightMeters: 1.9,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'merchant_house_e_row_copy',
+      district: 'Merchant House of the Exotic',
+      kind: TsumaFoundationKind.house,
+      u: 0.460191,
+      v: 0.751223,
+      widthMeters: 18.0,
+      depthMeters: 7.4,
+      yawRadians: -0.0175,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'sake_house_se_row_copy',
+      district: 'Poisoned Water Sake House',
+      kind: TsumaFoundationKind.house,
+      u: 0.602077,
+      v: 0.661153,
+      widthMeters: 17.778,
+      depthMeters: 5.185,
+      yawRadians: -1.1694,
+      wallHeightMeters: 4.504,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'gate_of_duels_west_court_n_copy',
+      district: 'Gate of Duels',
+      kind: TsumaFoundationKind.house,
+      u: 0.622265,
+      v: 0.609835,
+      widthMeters: 11.852,
+      depthMeters: 4.444,
+      yawRadians: 1.8675,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'gate_of_duels_west_court_s_copy',
+      district: 'Gate of Duels',
+      kind: TsumaFoundationKind.house,
+      u: 0.655720,
+      v: 0.626920,
+      widthMeters: 17.037,
+      depthMeters: 11.852,
+      yawRadians: -1.0821,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'shrine_south_row_11_copy',
+      district: 'Shrine to the Fortunes',
+      kind: TsumaFoundationKind.house,
+      u: 0.667899,
+      v: 0.443373,
+      widthMeters: 20.0,
+      depthMeters: 8.504,
+      yawRadians: 0.9076,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'gate_of_duels_court_diag_copy',
+      district: 'Gate of Duels',
+      kind: TsumaFoundationKind.house,
+      u: 0.572583,
+      v: 0.643835,
+      widthMeters: 19.0,
+      depthMeters: 8.504,
+      yawRadians: -1.0297,
+      wallHeightMeters: 4.2,
+      roofHeightMeters: 1.9,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'se_docks_waterfront_hut_copy',
+      district: 'SE Docks & Warehouses',
+      kind: TsumaFoundationKind.house,
+      u: 0.580935,
+      v: 0.768272,
+      widthMeters: 12.0,
+      depthMeters: 6.4,
+      yawRadians: -0.6458,
+      wallHeightMeters: 4.2,
+      roofHeightMeters: 1.9,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'se_docks_waterfront_hut_copy2',
+      district: 'SE Docks & Warehouses',
+      kind: TsumaFoundationKind.house,
+      u: 0.558822,
+      v: 0.789250,
+      widthMeters: 12.0,
+      depthMeters: 6.4,
+      yawRadians: 0.9599,
+      wallHeightMeters: 4.2,
+      roofHeightMeters: 1.9,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'se_docks_waterfront_hut_copy3',
+      district: 'SE Docks & Warehouses',
+      kind: TsumaFoundationKind.house,
+      u: 0.584467,
+      v: 0.796761,
+      widthMeters: 12.0,
+      depthMeters: 6.4,
+      yawRadians: -0.3491,
+      wallHeightMeters: 4.2,
+      roofHeightMeters: 1.9,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'se_docks_river_row_e_copy',
+      district: 'SE Docks & Warehouses',
+      kind: TsumaFoundationKind.house,
+      u: 0.646710,
+      v: 0.748388,
+      widthMeters: 19.0,
+      depthMeters: 7.8,
+      yawRadians: 0.8901,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'se_docks_river_row_e_copy2',
+      district: 'SE Docks & Warehouses',
+      kind: TsumaFoundationKind.house,
+      u: 0.674304,
+      v: 0.772733,
+      widthMeters: 19.0,
+      depthMeters: 7.8,
+      yawRadians: -0.384,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'se_docks_bridge_annex_copy',
+      district: 'SE Docks & Warehouses',
+      kind: TsumaFoundationKind.house,
+      u: 0.700493,
+      v: 0.751692,
+      widthMeters: 22.0,
+      depthMeters: 8.504,
+      yawRadians: 0.9599,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'maneki_neko_south_e2_copy',
+      district: 'Maneki Neko Brewery',
+      kind: TsumaFoundationKind.house,
+      u: 0.294608,
+      v: 0.705223,
+      widthMeters: 16.504,
+      depthMeters: 7.0,
+      yawRadians: 0.2967,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'maneki_neko_south_e2_copy2',
+      district: 'Maneki Neko Brewery',
+      kind: TsumaFoundationKind.house,
+      u: 0.329696,
+      v: 0.680532,
+      widthMeters: 16.504,
+      depthMeters: 7.0,
+      yawRadians: 2.1991,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'maneki_neko_south_e2_copy3',
+      district: 'Maneki Neko Brewery',
+      kind: TsumaFoundationKind.house,
+      u: 0.309532,
+      v: 0.671208,
+      widthMeters: 16.504,
+      depthMeters: 7.0,
+      yawRadians: 2.6529,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'maneki_neko_mid_shop_copy',
+      district: 'Maneki Neko Brewery',
+      kind: TsumaFoundationKind.house,
+      u: 0.266356,
+      v: 0.680000,
+      widthMeters: 15.504,
+      depthMeters: 6.8,
+      yawRadians: 0.2094,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'maneki_neko_mid_shop_copy2',
+      district: 'Maneki Neko Brewery',
+      kind: TsumaFoundationKind.house,
+      u: 0.255125,
+      v: 0.668161,
+      widthMeters: 6.667,
+      depthMeters: 6.8,
+      yawRadians: 0.2094,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'central_west_row_4_copy',
+      district: 'Central Market',
+      kind: TsumaFoundationKind.house,
+      u: 0.353848,
+      v: 0.616632,
+      widthMeters: 18.0,
+      depthMeters: 7.2,
+      yawRadians: -0.9076,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'central_west_row_4_copy2',
+      district: 'Central Market',
+      kind: TsumaFoundationKind.house,
+      u: 0.365848,
+      v: 0.628632,
+      widthMeters: 18.0,
+      depthMeters: 7.2,
+      yawRadians: -0.9076,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'central_west_row_4_copy3',
+      district: 'Central Market',
+      kind: TsumaFoundationKind.house,
+      u: 0.367088,
+      v: 0.588830,
+      widthMeters: 18.0,
+      depthMeters: 3.704,
+      yawRadians: 0.1745,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'maneki_neko_north_e_copy',
+      district: 'Maneki Neko Brewery',
+      kind: TsumaFoundationKind.house,
+      u: 0.305496,
+      v: 0.621650,
+      widthMeters: 15.0,
+      depthMeters: 5.926,
+      yawRadians: 0.2618,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'maneki_neko_north_e_copy2',
+      district: 'Maneki Neko Brewery',
+      kind: TsumaFoundationKind.house,
+      u: 0.318471,
+      v: 0.633650,
+      widthMeters: 15.0,
+      depthMeters: 5.926,
+      yawRadians: -0.4712,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'maneki_neko_north_e_copy3',
+      district: 'Maneki Neko Brewery',
+      kind: TsumaFoundationKind.house,
+      u: 0.340218,
+      v: 0.617592,
+      widthMeters: 15.0,
+      depthMeters: 5.926,
+      yawRadians: 0.5236,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'central_market_hex_pav_copy',
+      district: 'Central Market',
+      kind: TsumaFoundationKind.monument,
+      u: 0.342179,
+      v: 0.637749,
+      widthMeters: 7.504,
+      depthMeters: 7.504,
+      yawRadians: 0.0,
+      wallHeightMeters: 4.6,
+      roofHeightMeters: 2.1,
+      tiers: 1,
+      circular: true,
+    ),
+    (
+      id: 'central_north_row_s1_copy',
+      district: 'Central Market',
+      kind: TsumaFoundationKind.house,
+      u: 0.436906,
+      v: 0.547143,
+      widthMeters: 10.37,
+      depthMeters: 8.504,
+      yawRadians: 0.0,
+      wallHeightMeters: 4.4,
+      roofHeightMeters: 2.0,
+      tiers: 1,
+      circular: false,
+    ),
+    (
+      id: 'red_lotus_east_corner_copy',
+      district: 'House of the Red Lotus',
+      kind: TsumaFoundationKind.house,
+      u: 0.330239,
+      v: 0.566647,
+      widthMeters: 8.889,
+      depthMeters: 8.0,
+      yawRadians: -0.3199,
+      wallHeightMeters: 5.0,
+      roofHeightMeters: 2.2,
       tiers: 1,
       circular: false,
     ),
@@ -5661,10 +7006,10 @@ class TsumaCityPlan {
     ),
     (
       id: 'bridge_central_covered',
-      u0: 0.451,
-      v0: 0.570,
-      u1: 0.483,
-      v1: 0.584,
+      u0: 0.461014,
+      v0: 0.567654,
+      u1: 0.496101,
+      v1: 0.571021,
       widthMeters: 6.2,
       deckY: 3.0,
       covered: true,
@@ -5723,10 +7068,10 @@ class TsumaCityPlan {
     ),
     (
       id: 'bridge_east_covered_arch',
-      u0: 0.644,
-      v0: 0.654,
-      u1: 0.674,
-      v1: 0.676,
+      u0: 0.645224,
+      v0: 0.660808,
+      u1: 0.671076,
+      v1: 0.687224,
       widthMeters: 6.4,
       deckY: 3.6,
       covered: true,
@@ -5917,8 +7262,8 @@ class TsumaCityPlan {
     (
       id: 'gate_kakita_se',
       kind: TsumaGateKind.estateGate,
-      u: 0.343,
-      v: 0.535,
+      u: 0.352747,
+      v: 0.546223,
       widthMeters: 13.8,
       depthMeters: 8.4,
       heightMeters: 7.4,
@@ -5965,86 +7310,86 @@ class TsumaCityPlan {
       yawRadians: -0.35,
     ),
 
-    // Sacred Torii Colonnade to Temple to Amaterasu (7 tightly spaced 14.4m
-    // torii: #1 in front of stairs on Level 0, #2-#7 ascending staircase)
+    // Sacred Torii Colonnade to Temple to Amaterasu (7 wide-pillar gates:
+    // T1–T4 on flat Ground Level L0, T5–T7 ascending Staircase S1)
     (
       id: 'torii_amaterasu_1',
       kind: TsumaGateKind.torii,
-      u: 0.3199,
-      v: 0.4397,
-      widthMeters: 14.4,
-      depthMeters: 2.93,
-      heightMeters: 13.95,
+      u: 0.31770,
+      v: 0.44141,
+      widthMeters: 23.63,
+      depthMeters: 3.35,
+      heightMeters: 17.05,
       yawRadians: 0.9634,
     ),
     (
       id: 'torii_amaterasu_2',
       kind: TsumaGateKind.torii,
-      u: 0.3258,
-      v: 0.4349,
-      widthMeters: 14.4,
-      depthMeters: 2.93,
-      heightMeters: 13.95,
+      u: 0.32472,
+      v: 0.43579,
+      widthMeters: 23.63,
+      depthMeters: 3.35,
+      heightMeters: 17.05,
       yawRadians: 0.9634,
     ),
     (
       id: 'torii_amaterasu_3',
       kind: TsumaGateKind.torii,
-      u: 0.3317,
-      v: 0.4302,
-      widthMeters: 14.4,
-      depthMeters: 2.93,
-      heightMeters: 13.95,
+      u: 0.33174,
+      v: 0.43017,
+      widthMeters: 23.63,
+      depthMeters: 3.35,
+      heightMeters: 17.05,
       yawRadians: 0.9634,
     ),
     (
       id: 'torii_amaterasu_4',
       kind: TsumaGateKind.torii,
-      u: 0.3377,
-      v: 0.4254,
-      widthMeters: 14.4,
-      depthMeters: 2.93,
-      heightMeters: 13.95,
+      u: 0.34093,
+      v: 0.42282,
+      widthMeters: 23.63,
+      depthMeters: 3.35,
+      heightMeters: 17.05,
       yawRadians: 0.9634,
     ),
     (
       id: 'torii_amaterasu_5',
       kind: TsumaGateKind.torii,
-      u: 0.3436,
-      v: 0.4207,
-      widthMeters: 14.4,
-      depthMeters: 2.93,
-      heightMeters: 13.95,
+      u: 0.34741,
+      v: 0.41763,
+      widthMeters: 23.63,
+      depthMeters: 3.35,
+      heightMeters: 17.05,
       yawRadians: 0.9634,
     ),
     (
       id: 'torii_amaterasu_6',
       kind: TsumaGateKind.torii,
-      u: 0.3496,
-      v: 0.4159,
-      widthMeters: 14.4,
-      depthMeters: 2.93,
-      heightMeters: 13.95,
+      u: 0.35281,
+      v: 0.41330,
+      widthMeters: 23.63,
+      depthMeters: 3.35,
+      heightMeters: 17.05,
       yawRadians: 0.9634,
     ),
     (
       id: 'torii_amaterasu_7',
       kind: TsumaGateKind.torii,
-      u: 0.3555,
-      v: 0.4111,
-      widthMeters: 14.4,
-      depthMeters: 2.93,
-      heightMeters: 13.95,
+      u: 0.35821,
+      v: 0.40898,
+      widthMeters: 23.63,
+      depthMeters: 3.35,
+      heightMeters: 17.05,
       yawRadians: 0.9634,
     ),
     (
       id: 'torii_amaterasu_east',
       kind: TsumaGateKind.torii,
-      u: 0.4361,
-      v: 0.3724,
-      widthMeters: 6.0,
-      depthMeters: 1.4,
-      heightMeters: 5.8,
+      u: 0.43682,
+      v: 0.36266,
+      widthMeters: 9.45,
+      depthMeters: 1.89,
+      heightMeters: 8.10,
       yawRadians: 0.9634,
     ),
     // Shrine to the Fortunes Bridge Torii
@@ -6133,11 +7478,11 @@ class TsumaCityPlan {
       thicknessMeters: 1.2,
       isStoneSeawall: false,
       pointsUV: [
-        (0.712, 0.642),
-        (0.708, 0.672),
-        (0.730, 0.715),
-        (0.928, 0.704),
-        (0.930, 0.612),
+        (0.715899, 0.649856),
+        (0.711899, 0.679856),
+        (0.733899, 0.722856),
+        (0.931899, 0.711856),
+        (0.933899, 0.619856),
       ],
     ),
     (
@@ -6275,7 +7620,7 @@ class TsumaCityPlan {
           for (final p in r.pointsUV)
             Vector3(
               TsumaTerrain.mapUToX(p.$1),
-              p.$3,
+              p.$3 * TsumaTerrain.worldScale,
               TsumaTerrain.mapVToZ(p.$2),
             ),
         ],
@@ -6290,8 +7635,8 @@ class TsumaCityPlan {
       (
         cx: TsumaTerrain.mapUToX(p.u),
         cz: TsumaTerrain.mapVToZ(p.v),
-        rx: p.radiusXMeters,
-        rz: p.radiusZMeters,
+        rx: p.radiusXMeters * TsumaTerrain.worldScale,
+        rz: p.radiusZMeters * TsumaTerrain.worldScale,
         c: math.cos(p.yawRadians),
         s: math.sin(p.yawRadians),
       ),
@@ -6305,8 +7650,8 @@ class TsumaCityPlan {
       (
         cx: TsumaTerrain.mapUToX(f.u),
         cz: TsumaTerrain.mapVToZ(f.v),
-        hw: f.widthMeters * 0.5 + 2.2,
-        hd: f.depthMeters * 0.5 + 2.2,
+        hw: f.widthMeters * 0.5 * TsumaTerrain.worldScale + 2.2,
+        hd: f.depthMeters * 0.5 * TsumaTerrain.worldScale + 2.2,
         c: math.cos(f.yawRadians),
         s: math.sin(f.yawRadians),
       ),
@@ -6316,10 +7661,11 @@ class TsumaCityPlan {
     for (final w in walls)
       (
         halfClearance:
-            (w.id == 'wall_academy_west_south' ||
-                w.id == 'wall_academy_north_east')
-            ? 2.4
-            : 1.3,
+            ((w.id == 'wall_academy_west_south' ||
+                    w.id == 'wall_academy_north_east')
+                ? 2.4
+                : 1.3) *
+            TsumaTerrain.worldScale,
         pts: [
           for (final p in w.pointsUV)
             Vector2(TsumaTerrain.mapUToX(p.$1), TsumaTerrain.mapVToZ(p.$2)),
@@ -6412,6 +7758,11 @@ class TsumaCityPlan {
     );
     if (townFloor * 0.88 > road) {
       road = townFloor * 0.88;
+    }
+
+    if (TsumaAmaterasuLayout.isInsideAmaterasuCourtyard(x, z)) {
+      road = 1.0;
+      stone = 1.0;
     }
 
     return (roadFactor: road, stoneFactor: stone);
@@ -6706,14 +8057,22 @@ class TsumaCityPlan {
     // -------------------------------------------------------------------------
     // 1. BUILDING FOUNDATIONS (with stepped perimeter curb, zero coplanar)
     // -------------------------------------------------------------------------
+    const ws = TsumaTerrain.worldScale;
     for (var i = 0; i < foundations.length; i++) {
       final f = foundations[i];
+      if (replacedFoundationIds.contains(f.id)) {
+        continue;
+      }
       final cx = TsumaTerrain.mapUToX(f.u);
       final cz = TsumaTerrain.mapVToZ(f.v);
       final cosY = math.cos(f.yawRadians);
       final sinY = math.sin(f.yawRadians);
-      final hw = f.widthMeters * 0.5;
-      final hd = f.depthMeters * 0.5;
+      final fw = f.widthMeters * ws;
+      final fd = f.depthMeters * ws;
+      final fwh = f.wallHeightMeters * ws;
+      final frh = f.roofHeightMeters * ws;
+      final hw = fw * 0.5;
+      final hd = fd * 0.5;
       // Sample 5x5 grid across footprint so sloped/domed plots form true
       // stepped ishigaki stone terraces well clear of any terrain triangle.
       var gy = sampleGroundY(cx, cz);
@@ -6728,12 +8087,12 @@ class TsumaCityPlan {
       // Unique deterministic top & bottom elevation stagger prevents any
       // coplanar faces where attached L-wings & annexes meet!
       final padTopOffset = 0.88 + (i % 19) * 0.030;
-      final sinkDepth = 4.6 + (i % 11) * 0.11;
+      final sinkDepth = 7.5 + (i % 11) * 0.11;
       final padHeight = sinkDepth + padTopOffset;
 
       if (f.kind == TsumaFoundationKind.monument) {
         // Carved stone plaza monument / shrine lantern / well pedestal
-        final rad = math.max(f.widthMeters, f.depthMeters) * 0.42;
+        final rad = math.max(fw, fd) * 0.42;
         _addOctagonPlinth(
           seawallBuilder,
           cx: cx,
@@ -6749,7 +8108,7 @@ class TsumaCityPlan {
           baseY: gy + 0.52,
           cz: cz,
           radius: rad * 0.68,
-          height: math.max(1.2, f.wallHeightMeters * 0.65),
+          height: math.max(1.2, fwh * 0.65),
           sides: 8,
         );
         continue;
@@ -6762,19 +8121,19 @@ class TsumaCityPlan {
           cx: cx,
           baseY: gy - sinkDepth,
           cz: cz,
-          width: f.widthMeters,
-          height: sinkDepth + 2.6,
-          depth: math.min(1.4, f.depthMeters),
+          width: fw,
+          height: sinkDepth + 2.6 * ws,
+          depth: math.min(1.4 * ws, fd),
           yaw: f.yawRadians,
         );
         _addOrientedBox(
           wallCopingBuilder,
           cx: cx,
-          baseY: gy + 2.48,
+          baseY: gy + 2.48 * ws,
           cz: cz,
-          width: f.widthMeters + 0.3,
-          height: 0.36,
-          depth: math.min(1.8, f.depthMeters + 0.4),
+          width: fw + 0.3,
+          height: 0.36 * ws,
+          depth: math.min(1.8 * ws, fd + 0.4),
           yaw: f.yawRadians,
         );
         continue;
@@ -6787,9 +8146,9 @@ class TsumaCityPlan {
           cx: cx,
           baseY: gy - sinkDepth,
           cz: cz,
-          width: f.widthMeters + 1.2,
+          width: fw + 1.2,
           height: sinkDepth + 0.42,
-          depth: f.depthMeters + 1.2,
+          depth: fd + 1.2,
           yaw: f.yawRadians,
         );
         _addOrientedBox(
@@ -6797,9 +8156,9 @@ class TsumaCityPlan {
           cx: cx,
           baseY: gy + 0.30,
           cz: cz,
-          width: f.widthMeters - 0.6,
+          width: fw - 0.6,
           height: 0.22,
-          depth: f.depthMeters - 0.6,
+          depth: fd - 0.6,
           yaw: f.yawRadians,
         );
         continue;
@@ -6810,21 +8169,21 @@ class TsumaCityPlan {
         _addOrientedBox(
           bridgeDeckBuilder,
           cx: cx,
-          baseY: gy + 2.6,
+          baseY: gy + 2.6 * ws,
           cz: cz,
-          width: f.widthMeters,
-          height: 0.45,
-          depth: f.depthMeters,
+          width: fw,
+          height: 0.45 * ws,
+          depth: fd,
           yaw: f.yawRadians,
         );
         _addOrientedBox(
           bridgeRoofBuilder,
           cx: cx,
-          baseY: gy + 4.4,
+          baseY: gy + 4.4 * ws,
           cz: cz,
-          width: f.widthMeters + 0.6,
-          height: 0.85,
-          depth: f.depthMeters + 0.8,
+          width: fw + 0.6,
+          height: 0.85 * ws,
+          depth: fd + 0.8,
           yaw: f.yawRadians,
         );
         continue;
@@ -6840,7 +8199,7 @@ class TsumaCityPlan {
       final ridgeColor = Vector4(0.30, 0.37, 0.44, 1);
 
       if (f.circular) {
-        final rad = math.max(f.widthMeters, f.depthMeters) * 0.5;
+        final rad = math.max(fw, fd) * 0.5;
         _addOctagonPlinth(
           housePadBuilder,
           cx: cx,
@@ -6868,9 +8227,9 @@ class TsumaCityPlan {
           cx: cx,
           baseY: gy - sinkDepth,
           cz: cz,
-          width: f.widthMeters + 0.5,
+          width: fw + 0.5,
           height: padHeight,
-          depth: f.depthMeters + 0.5,
+          depth: fd + 0.5,
           yaw: f.yawRadians,
           color: padColor,
         );
@@ -6881,9 +8240,9 @@ class TsumaCityPlan {
           cx: cx,
           baseY: gy + padTopOffset,
           cz: cz,
-          width: math.max(2, f.widthMeters - 0.9),
+          width: math.max(2, fw - 0.9),
           height: 0.22,
-          depth: math.max(2, f.depthMeters - 0.9),
+          depth: math.max(2, fd - 0.9),
           yaw: f.yawRadians,
           color: sillColor,
           includeBottom: false,
@@ -6893,9 +8252,9 @@ class TsumaCityPlan {
           cx: cx,
           baseY: gy + padTopOffset + 0.22,
           cz: cz,
-          width: math.max(1.8, f.widthMeters - 2.2),
+          width: math.max(1.8, fw - 2.2),
           height: 0.18,
-          depth: math.min(1.4, f.depthMeters * 0.24),
+          depth: math.min(1.4, fd * 0.24),
           yaw: f.yawRadians,
           color: ridgeColor,
           includeBottom: false,
@@ -6911,29 +8270,29 @@ class TsumaCityPlan {
             cx: cx,
             baseY: plinthTop,
             cz: cz,
-            width: f.widthMeters,
-            height: f.wallHeightMeters,
-            depth: f.depthMeters,
+            width: fw,
+            height: fwh,
+            depth: fd,
             yaw: f.yawRadians,
           );
           _addOrientedBox(
             whiteboxRoofBuilder,
             cx: cx,
-            baseY: plinthTop + f.wallHeightMeters + 0.04,
+            baseY: plinthTop + fwh + 0.04,
             cz: cz,
-            width: f.widthMeters + 1.4,
-            height: f.roofHeightMeters * 0.5,
-            depth: f.depthMeters + 1.4,
+            width: fw + 1.4,
+            height: frh * 0.5,
+            depth: fd + 1.4,
             yaw: f.yawRadians,
           );
         } else {
           var cursorY = plinthTop;
-          final tierWallH = f.wallHeightMeters / f.tiers;
-          final tierRoofH = f.roofHeightMeters / f.tiers;
+          final tierWallH = fwh / f.tiers;
+          final tierRoofH = frh / f.tiers;
           for (var t = 0; t < f.tiers; t++) {
             final shrink = 1.0 - t * 0.18;
-            final tw = f.widthMeters * shrink;
-            final td = f.depthMeters * shrink;
+            final tw = fw * shrink;
+            final td = fd * shrink;
             _addOrientedBox(
               whiteboxWallBuilder,
               cx: cx,
@@ -7460,80 +8819,70 @@ class TsumaCityPlan {
       addQuad(b1, t1, t2, b2, color);
     }
 
-    // 1. Level 2 Upper Acropolis inset pale stone plaza deck (top 14.14 m,
-    // sitting 8 cm below the 14.22 m 100% Tripo coping perimeter)
-    // plus solid stone stair-landing aprons at the 3 staircase openings.
-    final plazaCol = Vector4(0.86, 0.84, 0.79, 1);
+    const s = TsumaAmaterasuLayout.scale;
+    const l0Y = TsumaAmaterasuLayout.level0Y;
+    const l2Y = TsumaAmaterasuLayout.level2Y;
+
+    // 1. Level 2 Elevated Inner Structure P1 upper stone plaza deck (top
+    // 12.96 m, sitting 4 cm below the 13.00 m parapet base) plus solid stone
+    // stair-landing aprons bridging S1, S2, and S3 into P1. Flat L0 courtyards
+    // (C1, C2, C3, C4, CL1) render directly via warm tiled terrain sandstone.
+    final plazaCol = Vector4(0.78, 0.75, 0.69, 1);
     addBoxFR(
-      fMin: -23.35,
-      fMax: 22.35,
-      rMin: -18.85,
-      rMax: 21.35,
-      baseY: 13.94,
+      fMin: TsumaAmaterasuLayout.p1FMin + 1.45,
+      fMax: TsumaAmaterasuLayout.p1FMax - 1.45,
+      rMin: TsumaAmaterasuLayout.p1RMin + 1.45,
+      rMax: TsumaAmaterasuLayout.p1RMax - 1.45,
+      baseY: l2Y - 0.24,
       height: 0.20,
       color: plazaCol,
     );
-    // Giant Staircase top landing apron (2 cm clear of stair end at -25.50).
+    // S1 Grand Staircase top landing apron.
     addBoxFR(
-      fMin: -25.48,
-      fMax: -23.36,
-      rMin: -5.85,
-      rMax: 5.85,
-      baseY: 8.30,
-      height: 5.84,
+      fMin: TsumaAmaterasuLayout.giantStairEndF + 0.02,
+      fMax: TsumaAmaterasuLayout.p1FMin + 1.43,
+      rMin: -TsumaAmaterasuLayout.giantStairOuterHalfR,
+      rMax: TsumaAmaterasuLayout.giantStairOuterHalfR,
+      baseY: l0Y - 0.12,
+      height: l2Y - l0Y + 0.10,
       color: plazaCol,
     );
-    // Twin Upper SE Staircase top landing aprons
-    // (2 cm clear of stair top at 23.50).
+    // S2 and S3 upper SE stair landing aprons.
+    const s2HalfSpan =
+        TsumaAmaterasuLayout.s2TreadWidth * 0.5 +
+        TsumaAmaterasuLayout.s2CurbWidth;
     addBoxFR(
-      fMin: -8.52,
-      fMax: -3.48,
-      rMin: 21.36,
-      rMax: 23.48,
-      baseY: 8.30,
-      height: 5.84,
+      fMin: TsumaAmaterasuLayout.s2BaseF * s - s2HalfSpan,
+      fMax: TsumaAmaterasuLayout.s2BaseF * s + s2HalfSpan,
+      rMin: TsumaAmaterasuLayout.p1RMax - 1.43,
+      rMax: TsumaAmaterasuLayout.s2RTop - 0.02,
+      baseY: l0Y - 0.14,
+      height: l2Y - l0Y + 0.12,
       color: plazaCol,
     );
+    const s3HalfSpan =
+        TsumaAmaterasuLayout.s3TreadWidth * 0.5 +
+        TsumaAmaterasuLayout.s3CurbWidth;
     addBoxFR(
-      fMin: 10.41,
-      fMax: 17.59,
-      rMin: 21.36,
-      rMax: 23.48,
-      baseY: 8.30,
-      height: 5.84,
+      fMin: TsumaAmaterasuLayout.s3BaseF * s - s3HalfSpan,
+      fMax: TsumaAmaterasuLayout.s3BaseF * s + s3HalfSpan,
+      rMin: TsumaAmaterasuLayout.p1RMax - 1.43,
+      rMax: TsumaAmaterasuLayout.s3RTop - 0.02,
+      baseY: l0Y - 0.16,
+      height: l2Y - l0Y + 0.14,
       color: plazaCol,
     );
 
-    // 2. 4.91m Small-Space Clearance Walkway Pads between Level 1 SW walls
-    // and Level 2 cliff base toes (both SE and NW flanks), clearing the Level 1
-    // SW wall plumb back at -31.50 by 6 cm.
-    addBoxFR(
-      fMin: -31.44,
-      fMax: -26.62,
-      rMin: 6.3,
-      rMax: 26,
-      baseY: 8.30,
-      height: 0.14,
-      color: Vector4(0.82, 0.78, 0.70, 1),
-    );
-    addBoxFR(
-      fMin: -31.44,
-      fMax: -26.62,
-      rMin: -23.4,
-      rMax: -6.3,
-      baseY: 8.30,
-      height: 0.14,
-      color: Vector4(0.82, 0.78, 0.70, 1),
-    );
-
-    // 7. Single-Mesh Giant Ceremonial Torii Staircase (Direct Level 0 -> 2).
-    const stairSteps = 34;
+    // 2. Single-Mesh Grand Ceremonial Staircase S1 (L0 3.80 m -> L2 13.00 m).
+    const stairSteps = 36;
     const stairSpan =
         TsumaAmaterasuLayout.giantStairEndF -
         TsumaAmaterasuLayout.giantStairStartF;
     const stepLen = stairSpan / stairSteps;
-    final treadCol = Vector4(0.88, 0.87, 0.82, 1);
-    final curbCol = Vector4(0.66, 0.68, 0.70, 1);
+    const treadHalfR = TsumaAmaterasuLayout.giantStairTreadWidth * 0.5;
+    const outerHalfR = TsumaAmaterasuLayout.giantStairOuterHalfR;
+    final treadCol = Vector4(0.76, 0.73, 0.67, 1);
+    final curbCol = Vector4(0.58, 0.60, 0.61, 1);
 
     for (var k = 0; k < stairSteps; k++) {
       final fA = TsumaAmaterasuLayout.giantStairStartF + k * stepLen;
@@ -7542,55 +8891,75 @@ class TsumaCityPlan {
           TsumaAmaterasuLayout.giantStairSurfaceY(fA) - (k == 0 ? 0.30 : 0.0);
       final y1 = TsumaAmaterasuLayout.giantStairSurfaceY(fB);
       addQuad(
-        pt(fA, y0, -4.6),
-        pt(fA, y1, -4.6),
-        pt(fA, y1, 4.6),
-        pt(fA, y0, 4.6),
+        pt(fA, y0, -treadHalfR),
+        pt(fA, y1, -treadHalfR),
+        pt(fA, y1, treadHalfR),
+        pt(fA, y0, treadHalfR),
         treadCol,
       );
       addQuad(
-        pt(fA, y1, -4.6),
-        pt(fB, y1, -4.6),
-        pt(fB, y1, 4.6),
-        pt(fA, y1, 4.6),
+        pt(fA, y1, -treadHalfR),
+        pt(fB, y1, -treadHalfR),
+        pt(fB, y1, treadHalfR),
+        pt(fA, y1, treadHalfR),
         treadCol,
       );
     }
     addSlopedBeamFR(
       f0: TsumaAmaterasuLayout.giantStairStartF,
       f1: TsumaAmaterasuLayout.giantStairEndF,
-      r0: -5.85,
-      r1: -4.60,
-      y0Bot: 2,
-      y0Top: 4.35,
-      y1Bot: 2,
-      y1Top: 14.55,
+      r0: -outerHalfR,
+      r1: -treadHalfR,
+      y0Bot: l0Y - 0.45,
+      y0Top: l0Y + 0.55,
+      y1Bot: l0Y - 0.45,
+      y1Top: l2Y + 0.55,
       color: curbCol,
     );
     addSlopedBeamFR(
       f0: TsumaAmaterasuLayout.giantStairStartF,
       f1: TsumaAmaterasuLayout.giantStairEndF,
-      r0: 4.60,
-      r1: 5.85,
-      y0Bot: 2,
-      y0Top: 4.35,
-      y1Bot: 2,
-      y1Top: 14.55,
+      r0: treadHalfR,
+      r1: outerHalfR,
+      y0Bot: l0Y - 0.45,
+      y0Top: l0Y + 0.55,
+      y1Bot: l0Y - 0.45,
+      y1Top: l2Y + 0.55,
       color: curbCol,
     );
 
-    // 8. Single-Mesh Twin Upper Staircases on Upper Stonework #2 (L1 -> L2).
+    // Stepped stone cheek plinths grounding wide-pillar T5, T6, T7 feet on S1.
+    for (var i = 4; i <= 6; i++) {
+      final toriiF = TsumaAmaterasuLayout.toriiGateF[i];
+      final plinthTopY = TsumaAmaterasuLayout.giantStairSurfaceY(toriiF) + 0.02;
+      final baseY = l0Y - 0.38 - (i - 4) * 0.03;
+      final height = plinthTopY - baseY;
+      for (final side in const [-1.0, 1.0]) {
+        addBoxFR(
+          fMin: toriiF - 1.65,
+          fMax: toriiF + 1.65,
+          rMin: side < 0 ? -9.35 : 6.85,
+          rMax: side < 0 ? -6.85 : 9.35,
+          baseY: baseY,
+          height: height,
+          color: curbCol,
+        );
+      }
+    }
+
+    // 4. Compact SE Staircases S2 (into broad C2) and S3 (into cloister CL1).
     void addUpperStairInNegR({
       required double fCenter,
       required double treadWidth,
       required double curbWidth,
       required double rFoot,
       required double rTop,
+      required double baseBottomOffset,
     }) {
-      const upperSteps = 16;
+      const upperSteps = 22;
       final rSpan = rFoot - rTop;
       final dr = rSpan / upperSteps;
-      const dy = (14.02 - 8.40) / upperSteps;
+      const dy = (l2Y - l0Y) / upperSteps;
       final halfW = treadWidth * 0.5;
       final fMin = fCenter - halfW;
       final fMax = fCenter + halfW;
@@ -7598,8 +8967,8 @@ class TsumaCityPlan {
       for (var k = 0; k < upperSteps; k++) {
         final r0 = rFoot - k * dr;
         final r1 = rFoot - (k + 1) * dr;
-        final y0 = 8.40 + k * dy - (k == 0 ? 0.30 : 0.0);
-        final y1 = 8.40 + (k + 1) * dy;
+        final y0 = l0Y + k * dy - (k == 0 ? 0.30 : 0.0);
+        final y1 = l0Y + (k + 1) * dy;
         addQuad(
           pt(fMin, y0, r0),
           pt(fMin, y1, r0),
@@ -7621,10 +8990,10 @@ class TsumaCityPlan {
         f1: fMin,
         rTop: rTop,
         rFoot: rFoot,
-        yTopBot: 8,
-        yTopTop: 14.50,
-        yFootBot: 8,
-        yFootTop: 8.88,
+        yTopBot: l0Y - baseBottomOffset,
+        yTopTop: l2Y + 0.48,
+        yFootBot: l0Y - baseBottomOffset,
+        yFootTop: l0Y + 0.48,
         color: curbCol,
       );
       addSlopedBeamNegR(
@@ -7632,27 +9001,29 @@ class TsumaCityPlan {
         f1: fMax + curbWidth,
         rTop: rTop,
         rFoot: rFoot,
-        yTopBot: 8,
-        yTopTop: 14.50,
-        yFootBot: 8,
-        yFootTop: 8.88,
+        yTopBot: l0Y - baseBottomOffset,
+        yTopTop: l2Y + 0.48,
+        yFootBot: l0Y - baseBottomOffset,
+        yFootTop: l0Y + 0.48,
         color: curbCol,
       );
     }
 
     addUpperStairInNegR(
-      fCenter: -6,
-      treadWidth: 4,
-      curbWidth: 0.55,
-      rFoot: 30.5,
-      rTop: 23.5,
+      fCenter: TsumaAmaterasuLayout.s2BaseF * s,
+      treadWidth: TsumaAmaterasuLayout.s2TreadWidth,
+      curbWidth: TsumaAmaterasuLayout.s2CurbWidth,
+      rFoot: TsumaAmaterasuLayout.s2RFoot,
+      rTop: TsumaAmaterasuLayout.s2RTop,
+      baseBottomOffset: 0.42,
     );
     addUpperStairInNegR(
-      fCenter: 14,
-      treadWidth: 6,
-      curbWidth: 0.62,
-      rFoot: 31.2,
-      rTop: 23.5,
+      fCenter: TsumaAmaterasuLayout.s3BaseF * s,
+      treadWidth: TsumaAmaterasuLayout.s3TreadWidth,
+      curbWidth: TsumaAmaterasuLayout.s3CurbWidth,
+      rFoot: TsumaAmaterasuLayout.s3RFoot,
+      rTop: TsumaAmaterasuLayout.s3RTop,
+      baseBottomOffset: 0.46,
     );
   }
 }

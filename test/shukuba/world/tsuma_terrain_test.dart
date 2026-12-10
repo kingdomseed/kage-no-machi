@@ -70,9 +70,10 @@ void main() {
     });
 
     test('keeps Pagoda Peninsula north channel open and unpinched', () {
-      // West River at Jason's 8 m reference skiff (u=0.275): ~15-17 m wide
+      const s = TsumaTerrain.worldScale;
+      // West River at Jason's 8 m reference skiff (u=0.275): ~15-17 m * 1.35
       final westRiverWidth = measureOpenWaterMeters(0.275, 0.784, 0.275, 0.812);
-      expect(westRiverWidth, greaterThanOrEqualTo(13.5));
+      expect(westRiverWidth, greaterThanOrEqualTo(13.5 * s));
 
       // Channel north of Pagoda Peninsula (must NEVER pinch like v2!)
       final northChannelWest = measureOpenWaterMeters(
@@ -93,16 +94,20 @@ void main() {
         0.355,
         0.828,
       );
-      expect(northChannelWest, greaterThanOrEqualTo(24.0));
-      expect(northChannelMid, greaterThanOrEqualTo(16.0));
-      expect(northChannelEast, greaterThanOrEqualTo(13.0));
+      expect(northChannelWest, greaterThanOrEqualTo(24.0 * s));
+      expect(northChannelMid, greaterThanOrEqualTo(16.0 * s));
+      expect(northChannelEast, greaterThanOrEqualTo(13.0 * s));
 
-      // Broad Central Harbor Basin (u=0.390): ~44-50 m wide
+      // Broad Central Harbor Basin (u=0.390): ~44-50 m * 1.35 wide
       final harborWidth = measureOpenWaterMeters(0.390, 0.815, 0.390, 0.900);
-      expect(harborWidth, greaterThanOrEqualTo(42.0));
+      expect(harborWidth, greaterThanOrEqualTo(42.0 * s));
     });
 
     test('preserves Pagoda Peninsula, South Dockland, plateaus & spires', () {
+      expect(TsumaTerrain.worldScale, 1.35);
+      expect(TsumaTerrain.mapSpanX, closeTo(1026.0, 1e-6));
+      expect(TsumaTerrain.mapSpanZ, closeTo(891.0, 1e-6));
+
       final pagodaPeninsulaY = terrain.sampleRawTerrain(
         TsumaTerrain.mapUToX(0.296),
         TsumaTerrain.mapVToZ(0.838),
@@ -125,13 +130,13 @@ void main() {
         TsumaTerrain.mapUToX(0.392),
         TsumaTerrain.mapVToZ(0.382),
       );
-      expect(templeY, greaterThan(12.0));
+      expect(templeY, greaterThan(11.5));
 
       final northSpireY = terrain.sampleRawTerrain(
         TsumaTerrain.mapUToX(0.418),
         TsumaTerrain.mapVToZ(0.145),
       );
-      expect(northSpireY, greaterThan(110.0));
+      expect(northSpireY, greaterThan(140.0));
     });
 
     test('every greybox building & human fits on dry land and every boat in '
@@ -214,7 +219,7 @@ void main() {
       expect(TsumaCityPlan.spans.length, greaterThanOrEqualTo(18));
       expect(TsumaCityPlan.gates.length, greaterThanOrEqualTo(14));
       expect(TsumaCityPlan.walls.length, greaterThanOrEqualTo(10));
-      expect(TsumaCityPlan.roads.length, greaterThanOrEqualTo(20));
+      expect(TsumaCityPlan.roads, isEmpty);
 
       final wetFoundations = <String>[];
       for (final f in TsumaCityPlan.foundations) {
@@ -313,233 +318,353 @@ void main() {
           TacticalCameraRig(initialPreset: CameraPreset.tsumaMapOverview)
             ..configureForRealm(ShowcaseRealm.tsuma)
             ..applyPreset(CameraPreset.tsumaMapOverview);
-      expect(rig.distanceMeters, greaterThan(550));
-      expect(rig.activeMaxDistanceMeters, greaterThanOrEqualTo(900));
-      expect(rig.activePanBoundsMeters, greaterThanOrEqualTo(400));
-    });
-
-    test('Amaterasu two-level hill layout preserves all 3 Torii variants, '
-        '7 tightly spaced gates (1 front + 6 stair), 34.0m stair run, 18.31m '
-        'NW court, 4.91m L1/L2 gap, and monotonic staircase', () {
-      expect(TsumaToriiScaleVariant.values, hasLength(3));
-      expect(
-        TsumaAmaterasuLayout.activeToriiVariant,
-        TsumaToriiScaleVariant.colossalOtorii,
-      );
-      expect(TsumaAmaterasuLayout.activeToriiVariant.widthMeters, 14.4);
-      expect(
-        TsumaAmaterasuLayout.giantStairEndF -
-            TsumaAmaterasuLayout.giantStairStartF,
-        closeTo(34.0, 1e-6),
-      );
-      expect(TsumaAmaterasuLayout.toriiGateF, hasLength(7));
-      expect(
-        TsumaAmaterasuLayout.toriiGateF.first,
-        lessThan(TsumaAmaterasuLayout.giantStairStartF),
-      );
-      for (var i = 1; i < TsumaAmaterasuLayout.toriiGateF.length; i++) {
-        expect(
-          TsumaAmaterasuLayout.toriiGateF[i],
-          inInclusiveRange(
-            TsumaAmaterasuLayout.giantStairStartF,
-            TsumaAmaterasuLayout.giantStairEndF,
-          ),
-        );
-      }
-      for (var i = 0; i < TsumaAmaterasuLayout.toriiGateF.length - 1; i++) {
-        expect(
-          TsumaAmaterasuLayout.toriiGateF[i + 1] -
-              TsumaAmaterasuLayout.toriiGateF[i],
-          closeTo(5.5, 1e-6),
-        );
-      }
-
-      const expectedGap =
-          (TsumaAmaterasuLayout.l2FMin - TsumaAmaterasuLayout.l2Batter) -
-          (TsumaAmaterasuLayout.l1FMin +
-              TsumaAmaterasuLayout.outerWallDepthMeters);
-      expect(expectedGap, closeTo(4.91, 1e-6));
-      expect(TsumaAmaterasuLayout.smallGapMeters, closeTo(4.91, 1e-6));
-
-      const expectedNwCourtWidth =
-          (TsumaAmaterasuLayout.l2RMin - TsumaAmaterasuLayout.l2Batter) -
-          (TsumaAmaterasuLayout.l1NwRMin +
-              TsumaAmaterasuLayout.outerWallDepthMeters);
-      expect(expectedNwCourtWidth, closeTo(18.31, 1e-6));
-      expect(TsumaAmaterasuLayout.nwCourtWidthMeters, closeTo(18.31, 1e-6));
-
-      final l0 = TsumaAmaterasuLayout.frToXZ(-62, 0);
-      final underStair = TsumaAmaterasuLayout.frToXZ(-46, 0);
-      final besideStair = TsumaAmaterasuLayout.frToXZ(-46, 6.2);
-      final gap = TsumaAmaterasuLayout.frToXZ(-30.2, 15);
-      final nwOuterApron = TsumaAmaterasuLayout.frToXZ(-10, -47);
-      final nwCourt = TsumaAmaterasuLayout.frToXZ(-16, -32);
-      final court = TsumaAmaterasuLayout.frToXZ(2, 37.5);
-      final l2 = TsumaAmaterasuLayout.frToXZ(0, 0);
-      final eastGateExit = TsumaAmaterasuLayout.frToXZ(40, 14);
-      final northAnnex1 = TsumaAmaterasuLayout.frToXZ(47, -10);
-      final behindNwGate = TsumaAmaterasuLayout.frToXZ(36, -36);
-
-      final y0 = terrain.sampleRawTerrain(l0.x, l0.z);
-      final yUnderStair = terrain.sampleRawTerrain(underStair.x, underStair.z);
-      final yBesideStair = terrain.sampleRawTerrain(
-        besideStair.x,
-        besideStair.z,
-      );
-      final yGap = terrain.sampleRawTerrain(gap.x, gap.z);
-      final yNwOuter = terrain.sampleRawTerrain(nwOuterApron.x, nwOuterApron.z);
-      final yNwCourt = terrain.sampleRawTerrain(nwCourt.x, nwCourt.z);
-      final yCourt = terrain.sampleRawTerrain(court.x, court.z);
-      final y2 = terrain.sampleRawTerrain(l2.x, l2.z);
-      final yEastGateExit = terrain.sampleRawTerrain(
-        eastGateExit.x,
-        eastGateExit.z,
-      );
-      final yNorthAnnex1 = terrain.sampleRawTerrain(
-        northAnnex1.x,
-        northAnnex1.z,
-      );
-      final yBehindNwGate = terrain.sampleRawTerrain(
-        behindNwGate.x,
-        behindNwGate.z,
-      );
-
-      expect(y0, lessThan(4.5));
-      expect(yUnderStair, closeTo(3.8, 0.5));
-      expect(yBesideStair, closeTo(3.8, 0.5));
-      expect(yGap, closeTo(8.4, 0.6));
-      expect(yNwOuter, lessThan(7.9));
-      expect(yNwCourt, closeTo(8.4, 0.6));
-      expect(yCourt, closeTo(8.4, 0.6));
-      expect(y2, closeTo(14.0, 0.6));
-      expect(yEastGateExit, greaterThanOrEqualTo(8.2));
-      expect(yNorthAnnex1, greaterThan(10.0));
-      expect(yBehindNwGate, greaterThan(10.0));
-
-      var prevY = -1.0;
-      for (
-        var f = TsumaAmaterasuLayout.giantStairStartF;
-        f <= TsumaAmaterasuLayout.giantStairEndF + 1e-6;
-        f += 2.0
-      ) {
-        final sy = TsumaAmaterasuLayout.giantStairSurfaceY(f);
-        expect(sy, greaterThan(prevY));
-        prevY = sy;
-      }
-      expect(
-        TsumaAmaterasuLayout.giantStairSurfaceY(
-          TsumaAmaterasuLayout.giantStairStartF,
-        ),
-        closeTo(3.8, 1e-6),
-      );
-      expect(
-        TsumaAmaterasuLayout.giantStairSurfaceY(
-          TsumaAmaterasuLayout.giantStairEndF,
-        ),
-        closeTo(14.0, 1e-6),
-      );
+      expect(rig.distanceMeters, greaterThan(740));
+      expect(rig.activeMaxDistanceMeters, greaterThanOrEqualTo(1200));
+      expect(rig.activePanBoundsMeters, greaterThanOrEqualTo(540));
     });
 
     test(
-      'mounts 2K shikkui retaining walls on Amaterasu L1 & L2 while preserving '
-      'both dressed-stone and plaster kits',
+      'Amaterasu 1.35x layout keeps flat L0 courtyards, elevated P1, '
+      'S1 starting inside W2 behind T4, and Option A wide Torii T1-T7',
+      () {
+        expect(TsumaAmaterasuLayout.scale, 1.35);
+        expect(TsumaAmaterasuLayout.level0Y, 3.80);
+        expect(TsumaAmaterasuLayout.level2Y, 13.00);
+        expect(TsumaAmaterasuLayout.outerBaseTopY, closeTo(10.01, 1e-4));
+        expect(TsumaAmaterasuLayout.outerGalleryTopY, closeTo(15.95, 1e-4));
+        expect(
+          TsumaAmaterasuLayout.toriiWideInnerHalfSpanMeters,
+          greaterThan(TsumaAmaterasuLayout.giantStairOuterHalfR),
+        );
+
+        expect(TsumaAmaterasuLayout.toriiGateF, hasLength(7));
+        for (var i = 0; i < 4; i++) {
+          expect(
+            TsumaAmaterasuLayout.toriiGateF[i],
+            lessThan(TsumaAmaterasuLayout.giantStairStartF),
+            reason: 'T${i + 1} must stand on flat ground L0 ahead of S1',
+          );
+        }
+        for (var i = 4; i < 7; i++) {
+          expect(
+            TsumaAmaterasuLayout.toriiGateF[i],
+            inInclusiveRange(
+              TsumaAmaterasuLayout.giantStairStartF,
+              TsumaAmaterasuLayout.giantStairEndF,
+            ),
+            reason: 'T${i + 1} must ascend staircase S1',
+          );
+        }
+
+        // Verify flat L0 terrain across interior courtyards C1, C2, C3, C4, CL1
+        // and P1 elevated plateau.
+        for (final c in const [
+          (name: 'C1', f: -5.0, r: -35.5),
+          (name: 'C2', f: -5.0, r: 42.0),
+          (name: 'C3', f: -32.0, r: 12.0),
+          (name: 'C4', f: 28.0, r: 0.0),
+          (name: 'CL1', f: 14.0, r: 31.0),
+        ]) {
+          final xz = TsumaAmaterasuLayout.baseFRToXZ(c.f, c.r);
+          expect(
+            terrain.sampleRawTerrain(xz.x, xz.z),
+            closeTo(TsumaAmaterasuLayout.level0Y, 0.35),
+            reason: '${c.name} should be flat at L0',
+          );
+        }
+
+        final p1Center = TsumaAmaterasuLayout.baseFRToXZ(0, 0);
+        expect(
+          terrain.sampleRawTerrain(p1Center.x, p1Center.z),
+          closeTo(TsumaAmaterasuLayout.level2Y - 0.80, 0.35),
+        );
+
+        for (final yard in const [
+          (name: 'C1', f: -5.0, r: -35.5),
+          (name: 'C2', f: -5.0, r: 42.0),
+        ]) {
+          final xz = TsumaAmaterasuLayout.baseFRToXZ(yard.f, yard.r);
+          expect(
+            TsumaCityPlan.sampleRoadAndPlazaMask(xz.x, xz.z).stoneFactor,
+            greaterThan(0.8),
+            reason: '${yard.name} should use sandstone courtyard shading',
+          );
+        }
+
+        final p1Walk = TsumaAmaterasuLayout.baseFRToXZ(0, 0);
+        expect(
+          TsumaAmaterasuLayout.sampleWalkableSurfaceY(
+            p1Walk.x,
+            p1Walk.z,
+            TsumaAmaterasuLayout.level2Y,
+          ),
+          closeTo(TsumaAmaterasuLayout.level2Y, 1e-6),
+        );
+        final s1Mid = TsumaAmaterasuLayout.baseFRToXZ(-31.5, 0);
+        expect(
+          TsumaAmaterasuLayout.sampleWalkableSurfaceY(
+            s1Mid.x,
+            s1Mid.z,
+            TsumaAmaterasuLayout.level0Y,
+          ),
+          greaterThan(TsumaAmaterasuLayout.level0Y + 1.0),
+        );
+
+        var prevY = -1.0;
+        for (
+          var f = TsumaAmaterasuLayout.giantStairStartF;
+          f <= TsumaAmaterasuLayout.giantStairEndF + 1e-6;
+          f += 2.0
+        ) {
+          final sy = TsumaAmaterasuLayout.giantStairSurfaceY(f);
+          expect(sy, greaterThan(prevY));
+          prevY = sy;
+        }
+        expect(
+          TsumaAmaterasuLayout.giantStairSurfaceY(
+            TsumaAmaterasuLayout.giantStairStartF,
+          ),
+          closeTo(TsumaAmaterasuLayout.level0Y, 1e-6),
+        );
+        expect(
+          TsumaAmaterasuLayout.giantStairSurfaceY(
+            TsumaAmaterasuLayout.giantStairEndF,
+          ),
+          closeTo(TsumaAmaterasuLayout.level2Y, 1e-6),
+        );
+      },
+    );
+
+    test(
+      'mounts 4-sided freestanding outer shikkui walls, P1 retaining walls, '
+      'and Option A wide Torii assets cleanly without encroachments',
       () {
         for (final asset in const [
-          TsumaCityPlan.ishigakiStraightAAssetPath,
-          TsumaCityPlan.ishigakiStraightBAssetPath,
-          TsumaCityPlan.ishigakiCornerOuterAssetPath,
+          TsumaCityPlan.shikkuiFreestandingAAssetPath,
+          TsumaCityPlan.shikkuiFreestandingBAssetPath,
+          TsumaCityPlan.shikkuiFreestandingCornerAssetPath,
+          TsumaCityPlan.amaterasuW107NwBelfry3PieceAssetPath,
+          TsumaCityPlan.toriiAmaterasuWideAssetPath,
           TsumaCityPlan.shikkuiStraightAAssetPath,
           TsumaCityPlan.shikkuiStraightBAssetPath,
           TsumaCityPlan.shikkuiCornerOuterAssetPath,
         ]) {
-          expect(File(asset).existsSync(), isTrue, reason: 'Missing $asset');
+          final f = File(asset);
+          expect(f.existsSync(), isTrue, reason: 'Missing $asset');
+          expect(f.lengthSync(), lessThan(15 * 1024 * 1024));
         }
 
         final placements = TsumaCityPlan.buildCustomModelPlacements(
           terrain.sampleRawTerrain,
         );
-        final ishigaki = placements
-            .where((p) => p.name.startsWith('tsuma_amaterasu_l'))
+
+        final outerCorners = placements
+            .where((p) => p.name.startsWith('tsuma_amaterasu_outer_corner_'))
             .toList();
+        expect(outerCorners, hasLength(4));
+        for (final c in outerCorners) {
+          expect(
+            c.assetPath,
+            TsumaCityPlan.shikkuiFreestandingCornerAssetPath,
+          );
+          expect(c.y, closeTo(TsumaAmaterasuLayout.level0Y, 1e-6));
+        }
 
-        final assets = ishigaki.map((p) => p.assetPath).toSet();
-        expect(assets, contains(TsumaCityPlan.shikkuiStraightAAssetPath));
-        expect(assets, contains(TsumaCityPlan.shikkuiStraightBAssetPath));
-        expect(assets, contains(TsumaCityPlan.shikkuiCornerOuterAssetPath));
-
-        final corners = ishigaki
+        final p1Walls = placements
+            .where((p) => p.name.startsWith('tsuma_amaterasu_p1_'))
+            .toList();
+        final p1Corners = p1Walls
             .where(
               (p) =>
                   p.assetPath == TsumaCityPlan.shikkuiCornerOuterAssetPath,
             )
             .toList();
-        final l1Corners = corners.where((p) => p.scaleY == 1.0).toList();
-        final l2Corners = corners
-            .where((p) => (p.scaleY - 5.60 / 4.60).abs() < 1e-6)
-            .toList();
-        expect(l1Corners, hasLength(4));
-        expect(l2Corners, hasLength(4));
-        for (final c in l1Corners) {
-          expect(c.y, closeTo(3.93, 1e-6));
-          expect(c.scaleX, closeTo(1.0, 1e-6));
-          expect(c.scaleZ, closeTo(1.0, 1e-6));
-        }
-        for (final c in l2Corners) {
-          expect(c.y, closeTo(8.63, 1e-6));
-          expect(c.scaleX, closeTo(0.50, 1e-6));
-          expect(c.scaleZ, closeTo(0.50, 1e-6));
-        }
-
-        final straights = ishigaki
-            .where(
-              (p) =>
-                  p.assetPath == TsumaCityPlan.shikkuiStraightAAssetPath ||
-                  p.assetPath == TsumaCityPlan.shikkuiStraightBAssetPath,
-            )
-            .toList();
-        final l1Straights = straights.where((p) => p.y < 5.0).toList();
-        final l2Straights = straights.where((p) => p.y > 7.0).toList();
-        expect(l1Straights, isNotEmpty);
-        expect(l2Straights, isNotEmpty);
-        for (final s in l1Straights) {
-          expect(s.y, closeTo(3.92, 1e-6));
-          expect(s.scaleZ, closeTo(1.0, 1e-6));
-        }
-        for (final s in l2Straights) {
-          expect(s.y, closeTo(8.62, 1e-6));
-          expect(s.scaleY, closeTo(5.60 / 4.60, 1e-6));
-          expect(s.scaleZ, closeTo(0.50, 1e-6));
-        }
-
-        // Verify no SW wall bay or corner encroaches on the Giant Staircase
-        // (R in [-5.85, +5.85]), and no Level 2 SE wall encroaches on either
-        // Twin Upper Staircase opening
-        // (F in [-8.55, -3.45] or [+10.38, +17.62]).
-        for (final p in ishigaki) {
+        expect(p1Corners, hasLength(4));
+        for (final p in p1Walls) {
+          expect(p.y, closeTo(TsumaAmaterasuLayout.level0Y, 1e-6));
           final fr = TsumaAmaterasuLayout.xzToFR(p.x, p.z);
           final isCorner =
               p.assetPath == TsumaCityPlan.shikkuiCornerOuterAssetPath;
           final halfX = isCorner ? 3.29 * p.scaleX : 4.00 * p.scaleX;
-          if (p.name.contains('_sw_') || p.name.contains('_corner_sw_')) {
+          if (p.name.contains('_p1_sw_') && !isCorner) {
             final rDistFromStair = fr.r >= 0
-                ? fr.r - halfX - 5.85
-                : -5.85 - (fr.r + halfX);
+                ? fr.r - halfX - TsumaAmaterasuLayout.giantStairOuterHalfR
+                : -TsumaAmaterasuLayout.giantStairOuterHalfR - (fr.r + halfX);
             expect(rDistFromStair, greaterThanOrEqualTo(0.0));
           }
-          if (p.name.contains('l2_se_')) {
-            final minF = fr.f - halfX;
-            final maxF = fr.f + halfX;
-            expect(
-              maxF <= -8.55 || minF >= -3.45,
-              isTrue,
-              reason: '${p.name} overlaps SE stair 1 F=[-8.55, -3.45]',
-            );
-            expect(
-              maxF <= 10.38 || minF >= 17.62,
-              isTrue,
-              reason: '${p.name} overlaps SE stair 2 F=[10.38, 17.62]',
-            );
-          }
+        }
+      },
+    );
+
+    test(
+      'mounts 66-piece Amaterasu complex (G1 3-piece belfry, K1 before East '
+      'Corner, centered G4, CL1 cloister, T10/T11 portals, 1.35x R1, zero T9)',
+      () {
+        const expectedAssets = <String>[
+          TsumaCityPlan.amaterasuW101GalleryStraightAssetPath,
+          TsumaCityPlan.amaterasuW102GalleryDoorwayAssetPath,
+          TsumaCityPlan.amaterasuW103GalleryCornerAssetPath,
+          TsumaCityPlan.amaterasuW104GalleryEndcapAssetPath,
+          TsumaCityPlan.amaterasuW105SwGatehouseAssetPath,
+          TsumaCityPlan.amaterasuW106NwMidGateAssetPath,
+          TsumaCityPlan.amaterasuW107NwBelfry3PieceAssetPath,
+          TsumaCityPlan.amaterasuW108EastPortalGateAssetPath,
+          TsumaCityPlan.amaterasuW109SeKeepAssetPath,
+          TsumaCityPlan.amaterasuW110ForecourtWallAssetPath,
+          TsumaCityPlan.amaterasuW110ForecourtCornerAssetPath,
+          TsumaCityPlan.amaterasuW201ParapetStraightAssetPath,
+          TsumaCityPlan.amaterasuW203ParapetEndpierAssetPath,
+          TsumaCityPlan.amaterasuW204CornerTurretAssetPath,
+          TsumaCityPlan.amaterasuW205StairPortalAssetPath,
+          TsumaCityPlan.amaterasuW206RearCloisterAssetPath,
+        ];
+
+        for (final asset in expectedAssets) {
+          final file = File(asset);
+          expect(file.existsSync(), isTrue, reason: 'Missing $asset');
+          expect(file.lengthSync(), lessThan(15 * 1024 * 1024));
+        }
+
+        final placements = TsumaCityPlan.buildCustomModelPlacements(
+          terrain.sampleRawTerrain,
+        );
+        final wallTops = placements
+            .where(
+              (p) =>
+                  p.name.startsWith('tsuma_amaterasu_w1_') ||
+                  p.name.startsWith('tsuma_amaterasu_w2_'),
+            )
+            .toList();
+        expect(wallTops.length, greaterThanOrEqualTo(50));
+
+        final emittedAssets = wallTops.map((p) => p.assetPath).toSet();
+        for (final asset in expectedAssets) {
+          expect(emittedAssets, contains(asset), reason: 'Unused $asset');
+        }
+
+        // G1 3-piece NW corner belfry stands from L0 on W1.
+        final g1 = placements.firstWhere(
+          (p) => p.name == 'tsuma_amaterasu_w1_nw_belfry_gate',
+        );
+        expect(
+          g1.assetPath,
+          TsumaCityPlan.amaterasuW107NwBelfry3PieceAssetPath,
+        );
+        expect(g1.y, closeTo(TsumaAmaterasuLayout.level0Y, 1e-6));
+        final g1BaseFR = TsumaAmaterasuLayout.xzToBaseFR(g1.x, g1.z);
+        expect(g1BaseFR.f, closeTo(-20.0, 0.1));
+        expect(g1BaseFR.r, closeTo(TsumaAmaterasuLayout.w1BaseR, 0.1));
+
+        // K1 SE fortress keep sits before East Corner next to short wall.
+        final k1 = placements.firstWhere(
+          (p) => p.name == 'tsuma_amaterasu_w1_se_keep',
+        );
+        final k1BaseFR = TsumaAmaterasuLayout.xzToBaseFR(k1.x, k1.z);
+        expect(k1BaseFR.r, closeTo(TsumaAmaterasuLayout.w3BaseR, 0.1));
+        expect(k1BaseFR.f, lessThan(TsumaAmaterasuLayout.w4BaseF - 5.0));
+
+        // Centered G4 with open L0 ground piers & portal out to T8.
+        final g4 = placements.firstWhere(
+          (p) => p.name == 'tsuma_amaterasu_w1_east_portal_gate',
+        );
+        final g4BaseFR = TsumaAmaterasuLayout.xzToBaseFR(g4.x, g4.z);
+        expect(g4BaseFR.f, closeTo(TsumaAmaterasuLayout.w4BaseF, 0.1));
+        expect(g4BaseFR.r, closeTo(9.0, 0.1));
+
+        // Enclosed cloister garth CL1 & open C2 doorway.
+        expect(
+          placements.any(
+            (p) => p.name == 'tsuma_amaterasu_w1_cloister_door_pier_w',
+          ),
+          isTrue,
+        );
+        expect(
+          placements.any(
+            (p) => p.name == 'tsuma_amaterasu_w1_cloister_door_pier_e',
+          ),
+          isTrue,
+        );
+
+        // T10 and T11 stair portals atop S2 & S3.
+        final t10 = placements.firstWhere(
+          (p) => p.name == 'tsuma_amaterasu_w2_stair_portal_s2',
+        );
+        final t11 = placements.firstWhere(
+          (p) => p.name == 'tsuma_amaterasu_w2_stair_portal_s3',
+        );
+        expect(t10.assetPath, TsumaCityPlan.amaterasuW205StairPortalAssetPath);
+        expect(t11.assetPath, TsumaCityPlan.amaterasuW205StairPortalAssetPath);
+        expect(t10.y, closeTo(TsumaAmaterasuLayout.level2Y, 1e-6));
+        expect(t11.y, closeTo(TsumaAmaterasuLayout.level2Y, 1e-6));
+
+        // R1 Sun Rotunda scaled 1.35x atop P1, and zero T9.
+        final rotunda = placements.firstWhere(
+          (p) => p.name == 'tsuma_amaterasu_a16_sun_rotunda',
+        );
+        expect(rotunda.assetPath, TsumaCityPlan.amaterasuSunRotundaAssetPath);
+        expect(rotunda.scaleX, closeTo(1.35, 1e-6));
+        expect(rotunda.y, closeTo(TsumaAmaterasuLayout.level2Y, 0.01));
+        expect(
+          placements.where((p) => p.name.contains('t9')),
+          isEmpty,
+        );
+      },
+    );
+
+    test(
+      'mounts all 10 normalized Tripo Batch 1 building GLBs across 59 '
+      'replaced town foundations cleanly',
+      () {
+        const expectedAssets = <String>[
+          TsumaCityPlan.shrineFortunesSanctuaryAssetPath,
+          TsumaCityPlan.shrineEastPriestHallAssetPath,
+          TsumaCityPlan.magistrateWatchtowerAssetPath,
+          TsumaCityPlan.redLotusGrandHallAssetPath,
+          TsumaCityPlan.magistrateMainHallAssetPath,
+          TsumaCityPlan.kakitaMainHallAssetPath,
+          TsumaCityPlan.redLotusMidReturnAssetPath,
+          TsumaCityPlan.gateOfDuelsCourtAssetPath,
+          TsumaCityPlan.shrineQuarterHallAssetPath,
+          TsumaCityPlan.centralMarketShopAssetPath,
+        ];
+
+        for (final asset in expectedAssets) {
+          final file = File(asset);
+          expect(file.existsSync(), isTrue, reason: 'Missing $asset');
+          expect(file.lengthSync(), lessThan(15 * 1024 * 1024));
+        }
+
+        const expectedIds = TsumaCityPlan.batch1BuildingAssetByFoundationId;
+        expect(expectedIds, hasLength(59));
+        for (final id in expectedIds.keys) {
+          expect(
+            TsumaCityPlan.replacedFoundationIds,
+            contains(id),
+            reason: 'Missing $id in replacedFoundationIds',
+          );
+        }
+
+        final placements = TsumaCityPlan.buildCustomModelPlacements(
+          terrain.sampleRawTerrain,
+        );
+        final batch1 = placements
+            .where((p) => p.name.startsWith('tsuma_bldg_'))
+            .toList();
+        expect(batch1, hasLength(59));
+
+        final names = batch1.map((p) => p.name).toSet();
+        expect(names, hasLength(59));
+
+        final usedAssets = batch1.map((p) => p.assetPath).toSet();
+        for (final asset in expectedAssets) {
+          expect(usedAssets, contains(asset), reason: 'Unused $asset');
+        }
+
+        for (final p in batch1) {
+          expect(p.y.isFinite, isTrue, reason: '${p.name} y is not finite');
+          expect(p.scaleX, greaterThan(0));
+          expect(p.scaleY, greaterThan(0));
+          expect(p.scaleZ, greaterThan(0));
         }
       },
     );

@@ -36,10 +36,10 @@ class TacticalCameraRig {
 
   void configureForRealm(ShowcaseRealm realm) {
     if (realm == ShowcaseRealm.tsuma) {
-      _maxDistanceMeters = 960;
-      _panBoundsMeters = 420;
-      _raycastMaxDistance = 1400;
-      _raycastBoundsMeters = 480;
+      _maxDistanceMeters = 1300;
+      _panBoundsMeters = 570;
+      _raycastMaxDistance = 1900;
+      _raycastBoundsMeters = 650;
     } else {
       _maxDistanceMeters = maxDistanceMeters;
       _panBoundsMeters = panBoundsMeters;

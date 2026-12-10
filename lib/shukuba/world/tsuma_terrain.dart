@@ -40,21 +40,23 @@ import 'package:vector_math/vector_math.dart';
 class TsumaTerrain {
   const new();
 
-  static const double minX = -490;
-  static const double maxX = 490;
-  static const double minZ = -390;
-  static const double maxZ = 430;
+  static const double worldScale = 1.35;
+
+  static const double minX = -490 * worldScale;
+  static const double maxX = 490 * worldScale;
+  static const double minZ = -390 * worldScale;
+  static const double maxZ = 430 * worldScale;
   static const double width = maxX - minX;
   static const double depth = maxZ - minZ;
 
-  static const double mapSpanX = 760;
-  static const double mapSpanZ = 660;
+  static const double mapSpanX = 760 * worldScale;
+  static const double mapSpanZ = 660 * worldScale;
 
   static const int chunkGridX = 6;
   static const int chunkGridZ = 6;
   static const int chunkCount = chunkGridX * chunkGridZ;
-  static const int chunkCellsX = 76;
-  static const int chunkCellsZ = 70;
+  static const int chunkCellsX = 84;
+  static const int chunkCellsZ = 78;
 
   static const double waterSurfaceY = 0;
 
@@ -175,10 +177,10 @@ class TsumaTerrain {
     (0.704, 0.465, 9.4), // Gate of Horizons bridge
     (0.686, 0.498, 10.4),
     (0.676, 0.535, 11.0), // West of NE Docks
-    (0.674, 0.578, 11.0), // Gate of Duels bridge
-    (0.668, 0.625, 11.2),
-    (0.658, 0.665, 11.5), // Tall covered arch bridge
-    (0.636, 0.696, 12.2), // Upper East Inner Harbor Basin
+    (0.678, 0.578, 10.2), // Gate of Duels bridge
+    (0.679, 0.625, 9.8), // Curves east of Gate of Duels west courtyard
+    (0.666, 0.665, 10.6), // Tall covered arch bridge
+    (0.640, 0.696, 12.0), // Upper East Inner Harbor Basin
     (0.608, 0.715, 11.4),
     (0.592, 0.726, 9.6), // Mid arched stone bridge pinch
     (0.568, 0.746, 13.6), // Middle East Inner Harbor Basin
@@ -242,7 +244,8 @@ class TsumaTerrain {
   ];
 
   static List<Vector3> _toWorldSpline(List<(double, double, double)> uv) => [
-    for (final p in uv) Vector3(mapUToX(p.$1), p.$3, mapVToZ(p.$2)),
+    for (final p in uv)
+      Vector3(mapUToX(p.$1), p.$3 * worldScale, mapVToZ(p.$2)),
   ];
 
   static List<Vector2> _toWorldPoly(List<(double, double)> uv) => [
@@ -386,7 +389,14 @@ class TsumaTerrain {
   static final List<(double, double, double, double, double, double)>
   _mountainSpires = [
     for (final s in _mountainSpiresUV)
-      (mapUToX(s.$1), mapVToZ(s.$2), s.$3, s.$4, s.$5, s.$6),
+      (
+        mapUToX(s.$1),
+        mapVToZ(s.$2),
+        s.$3 * worldScale,
+        s.$4 * worldScale,
+        s.$5 * worldScale,
+        s.$6,
+      ),
   ];
 
   // Terraced urban & sacred plateaus `(u, v, targetY, rx, rz)` scaled for
@@ -401,7 +411,13 @@ class TsumaTerrain {
 
   static final List<(double, double, double, double, double)> _plateaus = [
     for (final p in _plateausUV)
-      (mapUToX(p.$1), mapVToZ(p.$2), p.$3, p.$4, p.$5),
+      (
+        mapUToX(p.$1),
+        mapVToZ(p.$2),
+        p.$3,
+        p.$4 * worldScale,
+        p.$5 * worldScale,
+      ),
   ];
 
   /// Computes snow/mist factor (`[0..1]`) for vertex alpha (NW snowy shoulder +
@@ -414,7 +430,11 @@ class TsumaTerrain {
     final nwSnow =
         math.exp(-(sdx * sdx + sdz * sdz) * 1.45) *
         _quintic(((y - 10.0) / 22.0).clamp(0.0, 1.0));
-    final peakMist = _quintic(((y - 84.0) / 52.0).clamp(0.0, 1.0)) * 0.55;
+    final peakMist =
+        _quintic(
+          ((y - 84.0 * worldScale) / (52.0 * worldScale)).clamp(0.0, 1.0),
+        ) *
+        0.55;
     return math.max(nwSnow, peakMist).clamp(0.0, 1.0);
   }
 
@@ -422,7 +442,9 @@ class TsumaTerrain {
   /// Water surface sits cleanly at `y = 0.0`.
   double sampleRawTerrain(double x, double z) {
     // 1. Gentle valley baseline rising subtly from south docks toward north
-    final northSlopeT = _quintic(((z + 180.0) / 420.0).clamp(0.0, 1.0));
+    final northSlopeT = _quintic(
+      ((z + 180.0 * worldScale) / (420.0 * worldScale)).clamp(0.0, 1.0),
+    );
     final microRoll = _fbm(x * 0.012 + 3.1, z * 0.012 - 1.7) * 0.46;
     var landY = 1.45 + northSlopeT * 2.25 + microRoll;
 
@@ -457,43 +479,50 @@ class TsumaTerrain {
         }
       }
     }
-    // Seamless misty rolling mountain backdrop far north (`z > 250 m`)
-    final farNorthT = _quintic(((z - 250.0) / 160.0).clamp(0.0, 1.0));
+    // Seamless misty rolling mountain backdrop far north (`z > 250 m * scale`)
+    final farNorthT = _quintic(
+      ((z - 250.0 * worldScale) / (160.0 * worldScale)).clamp(0.0, 1.0),
+    );
     if (farNorthT > 0) {
       final backCurtain =
-          farNorthT * (30.0 + 26.0 * ridgeStrata + 9.0 * math.sin(x * 0.012));
+          farNorthT *
+          (30.0 + 26.0 * ridgeStrata + 9.0 * math.sin(x * 0.012)) *
+          worldScale;
       if (backCurtain > mountainH) {
         mountainH = backCurtain;
       }
     }
-    // Gentle outer west/east hillside framing beyond active town (`|x| > 340m`)
-    final farSideT = _quintic(((x.abs() - 340.0) / 160.0).clamp(0.0, 1.0));
-    if (farSideT > 0 && z > -140.0) {
-      final sideMask = _quintic(((z + 140.0) / 210.0).clamp(0.0, 1.0));
-      final sideHill = farSideT * sideMask * (16.0 + 14.0 * ridgeStrata);
+    // Gentle outer west/east hillside framing beyond active town
+    final farSideT = _quintic(
+      ((x.abs() - 340.0 * worldScale) / (160.0 * worldScale)).clamp(0.0, 1.0),
+    );
+    if (farSideT > 0 && z > -140.0 * worldScale) {
+      final sideMask = _quintic(
+        ((z + 140.0 * worldScale) / (210.0 * worldScale)).clamp(0.0, 1.0),
+      );
+      final sideHill =
+          farSideT * sideMask * (16.0 + 14.0 * ridgeStrata) * worldScale;
       if (sideHill > mountainH) {
         mountainH = sideHill;
       }
     }
     landY += mountainH;
 
-    // 3b. Compact two-level Temple to Amaterasu hill terraces & staircase bed
-    // applied after mountain skirt rolloff so spire feet cannot intrude into
-    // Level 1 or Level 2 courtyards.
+    // 3b. Temple to Amaterasu flat ground compound + central P1 podium core
     landY = TsumaAmaterasuLayout.applyTwoLevelHillTerrain(x, z, landY);
 
     // Distinct SW coastal granite crag mound (`ms_03_sw_river_crag`:
     // u=0.205, v=0.830)
-    final cragDx = (x - mapUToX(0.205)) / 16.0;
-    final cragDz = (z - mapVToZ(0.830)) / 12.0;
+    final cragDx = (x - mapUToX(0.205)) / (16.0 * worldScale);
+    final cragDz = (z - mapVToZ(0.830)) / (12.0 * worldScale);
     final cragR2 = cragDx * cragDx + cragDz * cragDz;
     if (cragR2 < 2.2) {
       landY += 7.5 * math.exp(-cragR2 * 1.6) * (0.75 + 0.45 * fineCrag);
     }
 
     // Marshy reed-flat north of Kakita Dueling Academy (`ms_06_east_gorge`)
-    final marshDx = (x - mapUToX(0.795)) / 66.0;
-    final marshDz = (z - mapVToZ(0.515)) / 34.0;
+    final marshDx = (x - mapUToX(0.795)) / (66.0 * worldScale);
+    final marshDz = (z - mapVToZ(0.515)) / (34.0 * worldScale);
     final marshR2 = marshDx * marshDx + marshDz * marshDz;
     if (marshR2 < 1.8) {
       final marshW = 1.0 - _quintic((marshR2 / 1.8).clamp(0.0, 1.0));
@@ -503,12 +532,12 @@ class TsumaTerrain {
 
     // Outer south marsh swale strictly outside the Academy piling boardwalk
     final southMarshV = zToMapV(z);
-    if (southMarshV > 0.708 && x > mapUToX(0.705) && x < mapUToX(0.960)) {
-      final sDx = (x - mapUToX(0.835)) / 78.0;
-      final sDz = (z - mapVToZ(0.742)) / 24.0;
+    if (southMarshV > 0.728 && x > mapUToX(0.705) && x < mapUToX(0.960)) {
+      final sDx = (x - mapUToX(0.835)) / (78.0 * worldScale);
+      final sDz = (z - mapVToZ(0.758)) / (24.0 * worldScale);
       final sR2 = sDx * sDx + sDz * sDz;
       if (sR2 < 1.8) {
-        final vMask = _quintic(((southMarshV - 0.708) / 0.025).clamp(0.0, 1.0));
+        final vMask = _quintic(((southMarshV - 0.728) / 0.025).clamp(0.0, 1.0));
         final sW = (1.0 - _quintic((sR2 / 1.8).clamp(0.0, 1.0))) * vMask;
         final sTarget = math.max(
           1.35,
@@ -522,12 +551,18 @@ class TsumaTerrain {
     final wf = sampleWaterField(x, z);
     final d = wf.signedDist;
     final bedNoise = 0.22 * _fbm(x * 0.048, z * 0.048);
-    const bankSlopeWidth = 3.6;
-    const shoalWidth = 3.8;
+    const bankSlopeWidth = 3.6 * worldScale;
+    const shoalWidth = 3.8 * worldScale;
 
     if (d <= -shoalWidth) {
-      final headwaterLift = (z > 130.0 && x < -80.0)
-          ? _quintic(((z - 130.0) / 90.0).clamp(0.0, 1.0)) * 1.8
+      final headwaterLift = (z > 130.0 * worldScale && x < -80.0 * worldScale)
+          ? _quintic(
+                  ((z - 130.0 * worldScale) / (90.0 * worldScale)).clamp(
+                    0.0,
+                    1.0,
+                  ),
+                ) *
+                1.8
           : 0.0;
       return -wf.bedDepth + bedNoise + headwaterLift;
     }
@@ -562,9 +597,9 @@ class TsumaTerrain {
         final builder = GeometryBuilder();
 
         for (var iz = 0; iz <= chunkCellsZ; iz++) {
-          final z = z0 + iz * stepZ;
+          final z = iz == chunkCellsZ ? z0 + chunkSpanZ : z0 + iz * stepZ;
           for (var ix = 0; ix <= chunkCellsX; ix++) {
-            final x = x0 + ix * stepX;
+            final x = ix == chunkCellsX ? x0 + chunkSpanX : x0 + ix * stepX;
             final y = sampleRawTerrain(x, z);
             const eps = 1.65;
             final yL = sampleRawTerrain(x - eps, z);
@@ -577,7 +612,11 @@ class TsumaTerrain {
             final inTown =
                 1.0 -
                 _quintic(
-                  ((math.max((x / 345.0).abs(), (z / 260.0).abs()) - 0.72) /
+                  ((math.max(
+                                (x / (345.0 * worldScale)).abs(),
+                                (z / (260.0 * worldScale)).abs(),
+                              ) -
+                              0.72) /
                           0.45)
                       .clamp(0.0, 1.0),
                 );
@@ -626,10 +665,10 @@ class TsumaTerrain {
     final builder = GeometryBuilder();
     const segsX = 64;
     const segsZ = 56;
-    const wMinX = -490.0;
-    const wMaxX = 490.0;
-    const wMinZ = -390.0;
-    const wMaxZ = 360.0;
+    const wMinX = minX;
+    const wMaxX = maxX;
+    const wMinZ = minZ;
+    const wMaxZ = 360.0 * worldScale;
     const stepX = (wMaxX - wMinX) / segsX;
     const stepZ = (wMaxZ - wMinZ) / segsZ;
     const cols = segsX + 1;
@@ -685,7 +724,12 @@ class TsumaTerrain {
       double minWaterDist = 3.2,
       double sink = 0.25,
     }) {
-      if (x < -390 || x > 390 || z < -300 || z > 340) return;
+      if (x < -390 * worldScale ||
+          x > 390 * worldScale ||
+          z < -300 * worldScale ||
+          z > 340 * worldScale) {
+        return;
+      }
       final wf = sampleWaterField(x, z);
       if (wf.signedDist < minWaterDist) return;
       if (TsumaCityPlan.isBlockedForFlora(x, z)) return;
@@ -730,12 +774,12 @@ class TsumaTerrain {
         y: cy - 0.85,
         z: cz,
         yaw: c.$4,
-        scale: c.$3,
+        scale: c.$3 * worldScale,
       ));
     }
 
     // 2. Sculpted Japanese Black Pines (`tsuma_crag_pine.glb`) —
-    // true real-world height `9.5–14.5 m` (matches ~50-65 px trees on PDF).
+    // calibrated 1.12x mature height alongside 1.85 m humans and 1.35x town.
     const pineGrovesUV = <(double, double, int, double)>[
       (0.165, 0.345, 7, 30.0), // NW snowy foothills behind Magistrate's Estate
       (0.245, 0.315, 6, 30.0),
@@ -752,15 +796,15 @@ class TsumaTerrain {
       final gz = mapVToZ(g.$2);
       for (var i = 0; i < g.$3; i++) {
         final ang = rng.nextDouble() * math.pi * 2;
-        final rad = math.sqrt(rng.nextDouble()) * g.$4;
+        final rad = math.sqrt(rng.nextDouble()) * g.$4 * worldScale;
         addIfValid(
           kind: 'tsuma_pine',
           assetPath: 'assets/models/tsuma_crag_pine.glb',
           x: gx + math.cos(ang) * rad,
           z: gz + math.sin(ang) * rad,
           minY: 1,
-          maxY: 56,
-          scale: 9.5 + rng.nextDouble() * 4.8,
+          maxY: 56 * worldScale,
+          scale: (9.5 + rng.nextDouble() * 4.8) * 1.12,
           maxSlope: 0.65,
         );
       }
@@ -780,13 +824,13 @@ class TsumaTerrain {
         z: mapVToZ(p.$2),
         minY: 0.6,
         maxY: 10,
-        scale: p.$3,
+        scale: p.$3 * 1.12,
         minWaterDist: 2.2,
       );
     }
 
     // 3. Red-Blossom Trees (`tsuma_blossom_tree.glb`) matching map blossom
-    // zones (`8.0–11.5 m` true scale).
+    // zones (`9.0–12.8 m` scaled cleanly).
     const blossomGrovesUV = <(double, double, int, double)>[
       (0.095, 0.455, 5, 20.0), // NW rapids red-blossom bank (`ms_02`)
       (0.568, 0.506, 4, 16.0), // Shrine moat south rim pink-blossom cluster
@@ -799,7 +843,7 @@ class TsumaTerrain {
       final bz = mapVToZ(b.$2);
       for (var i = 0; i < b.$3; i++) {
         final ang = rng.nextDouble() * math.pi * 2;
-        final rad = math.sqrt(rng.nextDouble()) * b.$4;
+        final rad = math.sqrt(rng.nextDouble()) * b.$4 * worldScale;
         addIfValid(
           kind: 'tsuma_blossom',
           assetPath: 'assets/models/tsuma_blossom_tree.glb',
@@ -807,7 +851,7 @@ class TsumaTerrain {
           z: bz + math.sin(ang) * rad,
           minY: 0.8,
           maxY: 24,
-          scale: 8.0 + rng.nextDouble() * 3.4,
+          scale: (8.0 + rng.nextDouble() * 3.4) * 1.12,
           maxSlope: 0.48,
           sink: 0.36,
         );
@@ -815,7 +859,6 @@ class TsumaTerrain {
     }
 
     // 4. Weeping Willows (`tsuma_river_willow.glb`) at exact willow banks
-    // (`7.5–10.0 m` true height matching `45–55 px` on `scale_ruler_harbor`).
     const willowSpotsUV = <(double, double)>[
       (0.352, 0.908), // South Willow-Lined Dockland (`ms_01`!)
       (0.365, 0.902),
@@ -837,7 +880,7 @@ class TsumaTerrain {
         z: mapVToZ(w.$2),
         minY: 0.5,
         maxY: 6.5,
-        scale: 7.5 + rng.nextDouble() * 2.4,
+        scale: (7.5 + rng.nextDouble() * 2.4) * 1.12,
         maxSlope: 0.48,
         minWaterDist: 2,
         sink: w.$1 > 0.55 ? 0.42 : 0.20,

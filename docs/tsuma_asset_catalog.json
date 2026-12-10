@@ -2345,7 +2345,8 @@
           "lengthMeters": 163.5,
           "vertices": 144520,
           "heightScale": 1.0,
-          "widthScale": 1.0
+          "widthScale": 1.0,
+          "note": "Upgraded to 2K textured shikkui plaster retaining wall kit + 17-shape wall-top kit (W1-01..W1-10, W2-01..W2-06); 54/54 Metal PASS"
         },
         {
           "number": "#066",
@@ -2378,7 +2379,8 @@
           "lengthMeters": 27.1,
           "vertices": 24988,
           "heightScale": 1.0,
-          "widthScale": 1.0
+          "widthScale": 1.0,
+          "note": "Upgraded to 2K textured shikkui plaster retaining wall kit + 17-shape wall-top kit (W1-01..W1-10, W2-01..W2-06); 54/54 Metal PASS"
         },
         {
           "number": "#067",
@@ -2450,16 +2452,38 @@
           "id": "temple_amaterasu_sun_rotunda",
           "name": "Temple Amaterasu Sun Rotunda",
           "district": "Temple to Amaterasu",
-          "dims": "30.0 m \u00d7 30.0 m \u00b7 2T \u00b7 13.5 m wall",
-          "u": 0.388,
-          "v": 0.376,
-          "status": "not_started",
+          "dims": "36.5 m \u00d7 36.5 m \u00b7 3T \u00b7 26.2 m peak (4-layer cutaway)",
+          "u": 0.3868,
+          "v": 0.3861,
+          "status": "verified",
           "archetype": "SACRED-HERO",
           "buildRole": "unique_hero",
-          "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
-          "faceBudget": "14k-25k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "tripoPath": "Hybrid Precision Blender 4-Layer + Path B Tripo Hero Props (sun_orb, shinkyo_mirror, toro_lantern, tsuridorou)",
+          "faceBudget": "55.6k tris (3-story rotunda + instanced sanctuary props)",
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_069_amaterasu_sun_rotunda.glb",
+          "triangles": 55624,
+          "glbBytes": 10747904,
+          "bboxMeters": [
+            36.5,
+            26.2,
+            36.5
+          ],
+          "tripoPropPbrModelIds": {
+            "sun_orb": "01a23c25-31dc-7e60-b985-9b8ca8ac4321",
+            "shinkyo_mirror": "01a23c25-3f37-7408-95fa-91b1830a9aac",
+            "toro_lantern": "01a23c29-38c0-70ab-8fe2-d3c4ef9856f9",
+            "tsuridorou": "01a23c29-388f-7074-a5ae-1267782c298a"
+          },
+          "conceptArt": [
+            "assets/concept_art/g08_amaterasu/a16_sun_rotunda/01_exterior_hero_iso.png",
+            "assets/concept_art/g08_amaterasu/a16_sun_rotunda/02_inside_out_cutaway_iso.png",
+            "assets/concept_art/g08_amaterasu/a16_sun_rotunda/03_topdown_floorplan_cutaway.png",
+            "assets/concept_art/g08_amaterasu/a16_sun_rotunda/04_interior_sanctum_vista.png",
+            "assets/concept_art/g08_amaterasu/a16_sun_rotunda/05_interior_ambulatory_gallery.png",
+            "assets/concept_art/g08_amaterasu/a16_sun_rotunda/06_exploded_4layer_cutaway.png"
+          ]
         },
         {
           "number": "#070",
@@ -2469,13 +2493,15 @@
           "dims": "24.0 m \u00d7 8.5 m \u00b7 2T \u00b7 5.2 m wall",
           "u": 0.326,
           "v": 0.362,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "SACRED-HERO",
           "buildRole": "unique_hero",
           "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
           "faceBudget": "14k-25k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_w2_06_rear_cloister.glb",
+          "note": "Replaced live by Temple to Amaterasu 17-shape wall-top kit (W1-01..W1-06 galleries + W2-06 rear cloister)"
         },
         {
           "number": "#071",
@@ -2485,13 +2511,15 @@
           "dims": "12.0 m \u00d7 6.8 m \u00b7 2T \u00b7 5.4 m wall",
           "u": 0.305,
           "v": 0.378,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "SACRED-HERO",
           "buildRole": "unique_hero",
           "tripoPath": "Path B: HD v3.1 untextured -> Remesh",
           "faceBudget": "14k-25k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_w1_07_nw_belfry_gate.glb",
+          "note": "Replaced live by lifted W1-07 NW Belfry Gate (10.90m)"
         },
         {
           "number": "#072",
@@ -2812,13 +2840,15 @@
           "dims": "11.5 m \u00d7 11.5 m \u00b7 2T \u00b7 9.5 m wall",
           "u": 0.476,
           "v": 0.464,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "LANDMARK-HERO",
           "buildRole": "unique_hero",
           "tripoPath": "Path B + Blender cutaway pass",
           "faceBudget": "12k-25k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_w1_09_se_keep.glb",
+          "note": "Replaced live by W1-09 SE Keep"
         },
         {
           "number": "#092",
@@ -5795,13 +5825,15 @@
           "dims": "11.0 m \u00d7 6.6 m \u00b7 1T \u00b7 5.0 m wall",
           "u": 0.348,
           "v": 0.434,
-          "status": "not_started",
+          "status": "verified",
           "archetype": "HOUSE-KIT",
           "buildRole": "kit_instance",
           "tripoPath": "Path B modular machiya/wing/warehouse kit",
           "faceBudget": "6k-12k tris",
-          "clayStatus": "not_started",
-          "textureStatus": "not_started"
+          "clayStatus": "verified",
+          "textureStatus": "verified",
+          "assetPath": "assets/models/tsuma_w1_05_sw_gatehouse.glb",
+          "note": "Replaced live by W1-05 2-tier yaguramon SW Gatehouse"
         },
         {
           "number": "#278",

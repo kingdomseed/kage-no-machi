@@ -8,6 +8,7 @@ import 'package:flutter_scene/scene.dart'
     show
         Animation,
         AnimationClip,
+        GaussianSplats,
         GeometryBuilder,
         Material,
         Mesh,
@@ -15,6 +16,7 @@ import 'package:flutter_scene/scene.dart'
         PhysicallyBasedMaterial,
         Scene,
         ShadowCastingMode,
+        SplatComponent,
         loadScene,
         releaseScene;
 import 'package:kage_no_machi/shukuba/model/shukuba_types.dart'
@@ -55,6 +57,12 @@ import 'package:kage_no_machi/shukuba/world/tsuma_wall_chain.dart'
     show buildMiteredWallsNode;
 import 'package:vector_math/vector_math.dart'
     show Aabb2, Quaternion, Vector2, Vector3;
+
+const bool kShukubaAmaterasuSplat = bool.fromEnvironment(
+  'SHUKUBA_AMATERASU_SPLAT',
+);
+const String _kAmaterasuRotundaSplatAssetPath =
+    'assets/splats/tsuma_069_amaterasu_splat.ply';
 
 class _AgentRig {
   new({
@@ -270,6 +278,7 @@ class EdoWorldDriver implements ShukubaWorldDriver {
   Node? _mitsukeNode;
   final Map<EntityId, ({PlacedStructure data, Node node})> _structureNodes = {};
   final Map<EntityId, _BuildingPeekRig> _buildingPeekRigs = {};
+  final List<_BuildingPeekRig> _tsumaPeekRigs = [];
   final Set<EntityId> _peekedStructureIds = {};
   bool _peekAllHouses = false;
   List<RoadSpline>? _builtRoads;
@@ -441,6 +450,9 @@ class EdoWorldDriver implements ShukubaWorldDriver {
   void _refreshAllPeekRigs() {
     for (final entry in _buildingPeekRigs.entries) {
       _applyPeekStateToRig(entry.value, isStructurePeeked(entry.key));
+    }
+    for (final rig in _tsumaPeekRigs) {
+      _applyPeekStateToRig(rig, _peekAllHouses);
     }
   }
 
@@ -778,6 +790,7 @@ class EdoWorldDriver implements ShukubaWorldDriver {
     }
     _structureNodes.clear();
     _buildingPeekRigs.clear();
+    _tsumaPeekRigs.clear();
     _structureTreeRigs.clear();
     _propTreeRigs.clear();
     _vesselRigs.clear();
@@ -2378,7 +2391,10 @@ class EdoWorldDriver implements ShukubaWorldDriver {
         'assets/models/sky_cloud_dome.glb',
         TsumaCityPlan.heroCharacterAssetPath,
         for (final item in tsumaPlacements) item.assetPath,
-        for (final item in tsumaCustomModels) item.assetPath,
+        for (final item in tsumaCustomModels)
+          if (!(kShukubaAmaterasuSplat &&
+              item.name == 'tsuma_amaterasu_a16_sun_rotunda'))
+            item.assetPath,
       ];
       final keepLoading = await _preloadGlbPrototypes(
         assetsToPreload,
@@ -2397,7 +2413,8 @@ class EdoWorldDriver implements ShukubaWorldDriver {
         return;
       }
       if (skyCloudProto != null) {
-        final skyCloudDome = skyCloudProto.clone()..scale = Vector3.all(5.6);
+        final skyCloudDome = skyCloudProto.clone()
+          ..scale = Vector3.all(5.6 * TsumaTerrain.worldScale);
         _overrideSubtreeMaterial(
           skyCloudDome,
           _resolveMaterial(ShukubaSurfaceRole.paintedClouds),
@@ -2427,7 +2444,11 @@ class EdoWorldDriver implements ShukubaWorldDriver {
           final spot = TsumaCityPlan.heroCharacterSpotsUV[i];
           final hx = TsumaTerrain.mapUToX(spot.$1);
           final hz = TsumaTerrain.mapVToZ(spot.$2);
-          final hy = sampleGroundHeight(hx, hz);
+          final hy = TsumaAmaterasuLayout.sampleWalkableSurfaceY(
+            hx,
+            hz,
+            sampleGroundHeight(hx, hz),
+          );
           final heroNode = Node(name: 'tsuma_hero_akodo_masako_$i')
             ..position = Vector3(hx, hy, hz)
             ..rotation = Quaternion.axisAngle(Vector3(0, 1, 0), spot.$3)
@@ -2437,6 +2458,22 @@ class EdoWorldDriver implements ShukubaWorldDriver {
       }
 
       for (final model in tsumaCustomModels) {
+        if (kShukubaAmaterasuSplat &&
+            model.name == 'tsuma_amaterasu_a16_sun_rotunda') {
+          final splats = await GaussianSplats.fromAsset(
+            _kAmaterasuRotundaSplatAssetPath,
+          );
+          if (_isStaleAttach(capturedEpoch, capturedRealm, capturedScene)) {
+            return;
+          }
+          final splatNode = Node(name: model.name)
+            ..position = Vector3(model.x, model.y, model.z)
+            ..rotation = Quaternion.axisAngle(Vector3(0, 1, 0), model.yaw)
+            ..scale = Vector3.all(model.scaleX)
+            ..addComponent(SplatComponent(splats));
+          _heroPropsNode.add(splatNode);
+          continue;
+        }
         final proto = await _loadCachedGlbPrototype(model.assetPath);
         if (_isStaleAttach(capturedEpoch, capturedRealm, capturedScene)) {
           return;
@@ -2466,6 +2503,29 @@ class EdoWorldDriver implements ShukubaWorldDriver {
           );
         } else {
           markSubtreeShadowStatic(archNode);
+          final peekRig = _collectPeekRig(archNode);
+          if (peekRig.isPeekable) {
+            for (final roof in peekRig.roofNodes) {
+              markSubtreeShadowStatic(roof, shadowStatic: false);
+            }
+            for (final interior in peekRig.interiorNodes) {
+              markSubtreeShadowStatic(interior, shadowStatic: false);
+            }
+            _tsumaPeekRigs.add(peekRig);
+            _applyPeekStateToRig(peekRig, _peekAllHouses);
+          }
+        }
+        if (model.name == 'tsuma_amaterasu_a16_sun_rotunda') {
+          final glassRing = _findNamedNode(archNode, 'a16_window_glass_ring');
+          if (glassRing != null) {
+            _setSubtreeShadowCasting(glassRing, ShadowCastingMode.off);
+            final glassMesh = glassRing.mesh;
+            if (glassMesh != null) {
+              for (final prim in glassMesh.primitives) {
+                prim.material.depthLayer = -1;
+              }
+            }
+          }
         }
         _heroPropsNode.add(archNode);
       }

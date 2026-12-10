@@ -3,6 +3,7 @@
 This document is the living production map for building **Tsuma** (`ShowcaseRealm.tsuma`) one untextured, high-quality 3D model at a time — starting with small pieces first (**G01 Open Bridges -> G02 Covered Bridges -> G03 Docks & Quays**) and working upward to landmarks and modular district houses.
 
 - **Visual 305-Item Cutout Gallery & Locator Maps:** https://scratch.binaryloom.io/tsuma-asset-catalog/
+- **Whole-City Numbered Progress Map (`#001`–`#305`):** https://scratch.binaryloom.io/tsuma-city-progress-map/
 - **Machine-Readable Catalog & Status Manifest:** [tsuma_asset_catalog.json](tsuma_asset_catalog.json)
 - **Tripo Workflow Reference:** https://scratch.binaryloom.io/tripo-game-assets/
 
@@ -64,9 +65,9 @@ Instead of generating 305 separate meshes, repeated architectural forms share a 
 | **5** | **G05 — Torii, Estate Gates & City Gates** (`#032`–`#048`) | 17 | **8 gate GLBs (6 Tripo masters + 2 Blender variants)** | Path B (`HD v3.1` -> `Remesh` -> `2K Delit PBR`) + Blender variants | 5k–14k tris | **Verified (17/17 Live)** |
 | **6** | **G06 — Monuments, Wells, Koi Pond & Skybridge** (`#049`–`#061`) | 13 | **6 accent props** | Path B / Path A (`P2 symmetry`) | 2.5k–8k tris | Queued |
 | **7** | **G07 — Compound Walls, Sanctuary Terrace & Academy Boardwalk** (`#062`–`#068`) | 7 | **4 continuous architectural styles in pure Dart** (`lib/shukuba/world/tsuma_wall_chain.dart`, 9 shadow-static 2K PBR buckets, 0 GLBs) | Headless Blender 5.3.0 look-dev (`prototype_g07_v2_compare.py`) + pure-Dart smooth terrain-following horizontal-curve & vertical-elevation-sweep `GeometryBuilder` (`steppedFlights: false` default, `steppedFlights: true` preserved for explicit exceptions) | `137.7k` tris total (`7` smooth runs / `~723.3 m`) | **Verified (`7/7` Runs, `~723.3 m` Live)** |
-| **8** | **G08 — Sacred Sanctuaries** (`#069`–`#075`) | 7 | **5 sacred heroes** | Path B (`HD v3.1` -> `Remesh`) | 14k–25k tris | Queued |
-| **9** | **G09 — Hero Landmarks, Inns, Estates & Pagodas** (`#076`–`#113`) | 38 | **~24 hero landmarks** | Path B + Blender cutaway pass | 12k–25k tris | Queued |
-| **10** | **G10 — Houses, Machiya, Wings & Warehouses** (`#114`–`#305`) | 192 | **~18 modular kit variants** | Path B + Blender cutaway kit | 6k–12k tris | Queued |
+| **8** | **G08 — Sacred Sanctuaries** (`#069`–`#075`) | 7 | **5 sacred heroes** + **17 wall-top kit GLBs** | Hybrid Blender 4-Layer + Path B Tripo Props / 17-Shape Kit | 14k–55.6k tris | **In Progress — Amaterasu Retaining Walls, 17-Shape Wall-Top Kit & A-16 (#069) 3-Story Central Sun Rotunda Live (`60/305` verified); 3/7 G08 items done (`#069`–`#071`), 4 remaining (`#072`–`#075`)** |
+| **9** | **G09 — Hero Landmarks, Inns, Estates & Pagodas** (`#076`–`#113`) | 38 | **~24 hero landmarks** | Path B + Blender cutaway pass | 12k–25k tris | **1/38 done (`#091` SE Keep), 37 queued** |
+| **10** | **G10 — Houses, Machiya, Wings & Warehouses** (`#114`–`#305`) | 192 | **~18 modular kit variants** | Path B + Blender cutaway kit | 6k–12k tris | **1/192 done (`#277` SW Gatehouse), 191 queued** |
 | | **TOTAL** | **305** | **~74 unique assets** | | | |
 
 ---
@@ -171,6 +172,11 @@ Redesigned in G07 v2 as **smooth terrain-following continuous horizontal curves 
 4. **`Kit B3` Kakita Dueling Academy Curved Piling Boardwalk (`444.3 m` across `#067`–`#068`, `22,620` tris):**
    - Continuous `2.8 m`-wide weathered timber plank promenade (`harbor_planks.png`) carried on marsh pilings, bolted X-braced bents, exterior *ran-kan* railings, iron-capped newels, rounded corners sweeping cleanly outside the west round tower and Academy buildings, and integrated open-head marsh access stairs. Live on **`#067` Academy West-South Boardwalk** (`264.4 m`, `13,600` tris) and **`#068` Academy North-East Boardwalk** (`179.9 m`, `9,020` tris).
 - Public review gallery: https://scratch.binaryloom.io/tsuma-g07-walls/
+
+### G08 (In Progress) — Temple to Amaterasu Phase 1 & 2 (Retaining Walls + 17-Shape Wall-Top Kit)
+Two-level hillside retaining walls and the **17-shape wall-top kit (`tsuma_w1_01`..`tsuma_w2_06`)** are verified live across `54/54` Tsuma Metal presets (`coplanarOverlapCount == 0`, `depthConflictCount == 0`; v6 public review: https://scratch.binaryloom.io/tsuma-amaterasu-walls-v6/):
+- **Done in Amaterasu precinct:** **`#069` Temple to Amaterasu 3-Story Central Sun Rotunda** (`assets/models/tsuma_069_amaterasu_sun_rotunda.glb`, 4-layer cutaway compatible with `I` Interiors toggle, `55,624` tris, `10.25 MB`, `36.5 m` diameter × `16.0 m` oculus crown / `26.2 m` orb peak — taller than Colossal Torii `#7`, twin equal SW arched doors facing the 7-torii staircase, unbroken 360° triple-tiered *kawara* ring with ~57% open oculus, *Gejin* ambulatory & curved stairs, *Niwa* jade reflecting moat & bronze sunbeams, 3-story open *Honden* with Tripo *shinkyō* mirror, sun-fire orb finial, 4 granite *tōrō* & 8 bronze *tsuridōrō*); upgraded `#065` & `#066` bastions to 2K textured shikkui retaining walls + 17-shape wall-top kit; replaced `#070` West Cloister, `#071` NW Belfry Gate (lifted `10.90 m`), `#091` SE Keep (`W1-09`), `#277` SW Gatehouse (2-tier *yaguramon* `W1-05`), plus the 7-torii grand staircase (`#032`–`#035` + colonnade).
+- **Remaining in G08:** `#072` **South Pavilion**, `#073` **East Hall**, auxiliary precinct annexes (`#275`–`#276`, `#278`–`#280`), then `#074`–`#075` (**Shrine to the Fortunes**).
 
 #### Future Craftsmanship Backlog Notes (from Jason — Post-G07 & Cross-Cutting Ground-to-Structure Polish)
 1. **Eliminate the razor-straight terrain-to-wall / terrain-to-building seam (5-layer grounding pass across walls, gates, and buildings):**
